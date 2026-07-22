@@ -25,3 +25,13 @@ topics:
       - The child describes the "friend" in detail, and the description matches someone who used to live in the house.
       - The parents already know about the friend and have a strict rule about never saying its name out loud.
       - The babysitter starts hearing the same voice the child talks to, from a room she knows is empty.
+  - premise: A man discovers that people all over his town have started mistaking a stranger for him, greeting him by name and referencing conversations he never had.
+    substories:
+      - He finally corners someone who insists they just spoke to him five minutes ago, in a place he's never set foot in his life.
+      - A photo surfaces of the stranger wearing his exact clothes, taken the same day he was home sick in bed.
+      - He starts leaving deliberately wrong details in conversations to see if they come back to him secondhand, and one does.
+  - premise: A family's new smart home camera keeps saving a clip of an empty room at exactly 3:14 a.m. every night, even on the nights they turn it off.
+    substories:
+      - They find an identical unlisted clip already saved in the camera's memory, dated weeks before they ever installed it.
+      - The clip's silence has one frame of buried audio, and slowing it down reveals a voice repeating their home address.
+      - They swap the camera for a completely different brand, and the same clip still appears at the same time that night.

@@ -25,3 +25,13 @@ topics:
       - The contract's fine print contains a clause the vendor forgot they agreed to, which caps exactly this kind of last-minute charge.
       - The best man traces the same scam across three other weddings and connects the victims before the vendor can do it again.
       - The chargeback is airtight because the best man insisted on paying by card specifically in case something like this happened.
+  - premise: A retail manager requires written approval for every single break an employee takes, so the employee starts requesting written approval for everything else the handbook technically requires too.
+    substories:
+      - The paperwork backlog forces the store to hire a second manager just to keep up with the sign-offs the original one demanded.
+      - Corporate discovers the manager had been skipping those same approvals for himself for years, once the new process makes the gap visible.
+      - The employee's meticulous request log becomes the only paper trail that clears them when the manager later accuses them of no-call-no-show.
+  - premise: An HOA president fines a homeowner over a made-up violation, not realizing the homeowner sits on the state board that licenses HOA management companies.
+    substories:
+      - The homeowner requests the HOA's financial records exactly as the bylaws allow, and the numbers don't add up.
+      - The fine turns out to be the fourth one issued that week, each to a homeowner who recently disagreed with the president at a meeting.
+      - The president's own house turns out to violate the exact rule he's been fining everyone else for.

@@ -26,3 +26,13 @@ topics:
       - The secret is about the identity of the bride's real father, revealed by a relative who assumed she already knew.
       - The mother finally explains why, and the reason is more sympathetic than the bride expected -- but the trust is still broken.
       - The father in question shows up to the wedding anyway, having been invited by someone else in the family entirely.
+  - premise: A husband finds a second bank account his wife has been quietly funding for years, and the reason has nothing to do with an affair.
+    substories:
+      - The account turns out to be for her sibling's secret medical bills, part of a family pact he was never let in on.
+      - She'd been building an exit fund years ago, back when an earlier version of the marriage was worse than he remembers it being.
+      - The account was for him -- a surprise she'd been saving toward that the discovery ruins before she can explain it.
+  - premise: A groom adds his mother to the wedding party without asking, and she uses the toast to announce something the bride never agreed to share.
+    substories:
+      - The announcement is a pregnancy the couple hadn't told anyone about yet, forced out in front of both families at once.
+      - The groom's mother uses the toast to explain why she never liked the bride, in front of the entire venue.
+      - The bride learns afterward that the groom knew exactly what his mother planned to say, and let it happen anyway.
