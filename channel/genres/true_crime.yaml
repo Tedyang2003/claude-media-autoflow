@@ -25,3 +25,13 @@ topics:
       - The handwriting is confirmed to match the missing person's, but the letter is dated for a time after they vanished.
       - The letter references a detail about the case that was never made public.
       - Following the postmark leads investigators to a location the missing person had no known connection to.
+  - premise: A woman disappears from her own home, but her doorbell camera keeps logging motion alerts from inside the house for weeks after she's reported missing.
+    substories:
+      - Investigators find the alerts always trigger at the exact time she used to walk her dog, and the dog is never found either.
+      - One alert captures a single frame of a hand adjusting the camera's angle from inside the empty house.
+      - The pattern of alerts stops the same week a name surfaces in an unrelated cold case file two counties over.
+  - premise: A DNA kit mailed in for casual ancestry research quietly matches a decades-old unidentified body to a family that insists no one is missing.
+    substories:
+      - An aunt eventually reveals a relative was written out of every family record on purpose, decades before the match came back.
+      - The lab flags the same unidentified profile against two other cold cases filed in different states.
+      - The final identification doesn't match the family at all -- it matches someone who took that identity decades earlier.
