@@ -1,0 +1,27 @@
+name: horror
+tone: >
+  Eerie, slow-building dread that escalates without becoming cartoonish. Grounded
+  in mundane settings (a job, an apartment, a routine) so the wrongness feels
+  intrusive rather than expected. Avoid jump-scare cliches in the writing itself
+  -- the horror comes from wrongness and inevitability, not gore.
+hook_style: >
+  Curiosity gap. State a specific, unsettling fact as already true without yet
+  explaining it (e.g. "the same person shows up in every recording, but no one
+  has ever seen them arrive").
+
+topics:
+  - premise: A night shift worker notices the same figure in security footage every night, but the building is provably empty each time they check.
+    substories:
+      - The figure never moves until the one night the worker decides to leave a note for it.
+      - The worker starts leaving objects to see if the figure reacts, and one night an object goes missing.
+      - The figure is only ever visible on one specific camera, and that camera was installed after someone died on that spot.
+  - premise: A person moves into a new apartment and finds something left behind by the previous tenant that they were clearly not supposed to find.
+    substories:
+      - A journal under the floorboards written by someone with the new tenant's exact name and handwriting.
+      - A voicemail box still active with messages addressed to them personally, dated before they moved in.
+      - A locked room the landlord swears doesn't exist, but the new tenant can hear it being lived in at night.
+  - premise: A babysitter starts noticing the child she's watching is talking to someone who isn't there.
+    substories:
+      - The child describes the "friend" in detail, and the description matches someone who used to live in the house.
+      - The parents already know about the friend and have a strict rule about never saying its name out loud.
+      - The babysitter starts hearing the same voice the child talks to, from a room she knows is empty.

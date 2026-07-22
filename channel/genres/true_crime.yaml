@@ -1,0 +1,27 @@
+name: true_crime
+tone: >
+  Grounded, procedural, suspenseful -- told like a real case being recounted,
+  not embellished fiction. Favor specific concrete details (times, objects,
+  small inconsistencies) over vague dread. Stay ambiguous or unresolved where
+  a real cold case would be, rather than inventing a neat solution.
+hook_style: >
+  Jarring detail or intriguing question. Open with the single strangest
+  concrete fact of the case (e.g. "her car was found running, doors locked,
+  with no sign of her for eleven years").
+
+topics:
+  - premise: A small town's only late-night gas station clerk vanishes without a trace, and the only clue is a receipt left behind with a message no one can explain.
+    substories:
+      - The message on the receipt turns out to match handwriting from a decades-old missing persons case in the same town.
+      - The register shows a transaction logged for a time after the clerk was already confirmed missing.
+      - A trucker who passed through that night remembers seeing the clerk get into a car that matches no one ever questioned.
+  - premise: A hiker finds a locked box buried just off a popular trail with a note inside warning the next person who finds it.
+    substories:
+      - The box contains items that match evidence missing from an unsolved case filed years earlier.
+      - Following the note's instructions leads to a second box, and a third, each with a different warning.
+      - The hiker reports it, and investigators reveal this isn't the first box like it they've found in that county.
+  - premise: Police reopen a decades-old missing persons case after a letter arrives at the station postmarked from a town that no longer exists.
+    substories:
+      - The handwriting is confirmed to match the missing person's, but the letter is dated for a time after they vanished.
+      - The letter references a detail about the case that was never made public.
+      - Following the postmark leads investigators to a location the missing person had no known connection to.

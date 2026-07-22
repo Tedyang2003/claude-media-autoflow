@@ -1,0 +1,27 @@
+name: revenge
+tone: >
+  Satisfying and karmic. The protagonist is calm, methodical, and technically
+  correct throughout -- the payoff comes from competence and patience, not
+  anger. The antagonist's downfall should feel earned and proportionate,
+  engineered by the rules they themselves tried to exploit.
+hook_style: >
+  Impossible-result / payoff tease. State the outcome as already true and
+  let the story explain how (e.g. "she got her landlord's illegal eviction
+  thrown out using the exact loophole he tried to use on her").
+
+topics:
+  - premise: An employee is denied a reasonable request and told to follow the rules exactly as written, so they do exactly that and it costs the company far more than the request would have.
+    substories:
+      - Following the literal safety procedure to the letter shuts down an entire shift right before the busiest day of the year.
+      - Malicious compliance with an email-only policy buries management in a paper trail that surfaces in a lawsuit months later.
+      - Refusing to work "off the clock" per policy exposes years of unpaid overtime across the whole department.
+  - premise: A landlord tries to illegally evict a tenant days before the tenant's lease protections legally kick in, not realizing the tenant works in housing law.
+    substories:
+      - The tenant lets the illegal notice proceed just far enough to create an airtight paper trail before filing.
+      - The landlord's own lease violates a disclosure law the tenant recognizes immediately, flipping the leverage entirely.
+      - The eviction attempt turns out to be the landlord's fourth illegal one this year, and the tenant isn't the first to notice.
+  - premise: A wedding vendor overcharges a couple at the last minute, assuming they have no leverage days before the event, so the best man -- an accountant -- makes sure it comes back around.
+    substories:
+      - The contract's fine print contains a clause the vendor forgot they agreed to, which caps exactly this kind of last-minute charge.
+      - The best man traces the same scam across three other weddings and connects the victims before the vendor can do it again.
+      - The chargeback is airtight because the best man insisted on paying by card specifically in case something like this happened.

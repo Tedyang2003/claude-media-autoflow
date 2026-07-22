@@ -1,0 +1,28 @@
+name: relationship_drama
+tone: >
+  Interpersonal and specific -- small emotional moments and quiet
+  betrayals rather than melodrama. The conflict should feel like something
+  that could genuinely happen, driven by a believable, petty, or slow-building
+  human failure (dishonesty, avoidance, favoritism) rather than a cartoonish
+  villain.
+hook_style: >
+  Direct address or problem punch. State the betrayal or breach of trust as
+  a plain fact the listener will immediately recognize the sting of (e.g.
+  "my fiance had been video calling his ex every night for three months").
+
+topics:
+  - premise: A woman discovers her fiance has been secretly video calling his ex every night for months, and what she finds when she finally answers his phone changes everything.
+    substories:
+      - The ex isn't who she expected -- it's someone from his family he'd been hiding an entire relationship history with.
+      - The calls turn out to be about something he was too ashamed to tell her directly, and the reveal recontextualizes their whole engagement.
+      - She answers expecting an affair and finds something worse: he'd been planning to leave months ago and hadn't told her.
+  - premise: A man finds out his "dream job" offer was actually his best friend turning it down and never mentioning it happened.
+    substories:
+      - He finds out by accident, from the recruiter, at the worst possible moment -- his friend's engagement party.
+      - His friend turned it down to protect him from a boss with a reputation, but never explained why, so it just looked like a betrayal.
+      - The friendship survives the confrontation, but only after a much older, uglier pattern between them comes out too.
+  - premise: A bride uninvites her own mother from her wedding after learning a secret her mother kept for twenty years.
+    substories:
+      - The secret is about the identity of the bride's real father, revealed by a relative who assumed she already knew.
+      - The mother finally explains why, and the reason is more sympathetic than the bride expected -- but the trust is still broken.
+      - The father in question shows up to the wedding anyway, having been invited by someone else in the family entirely.
