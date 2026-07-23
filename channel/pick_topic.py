@@ -21,6 +21,9 @@ Tracks used combinations in channel/.state/used_stories.json so a batch run
 this exits with an error instead of resetting/repeating - add more stories
 (via the weekly research routine's PR or by hand) to keep going.
 
+Consumed scripts are moved (not deleted) from channel/scripts_pending/ to
+channel/scripts_used/ as a local record of what's already been rendered.
+
 Pass a genre name as the first argument (e.g. `python pick_topic.py horror`)
 to restrict picking to that genre only - use this to keep a channel focused
 on a single consistent genre instead of mixing tones across uploads.
@@ -36,6 +39,7 @@ import yaml
 CHANNEL_DIR = Path(__file__).resolve().parent
 GENRES_DIR = CHANNEL_DIR / "genres"
 PENDING_DIR = CHANNEL_DIR / "scripts_pending"
+USED_SCRIPTS_DIR = CHANNEL_DIR / "scripts_used"
 STATE_PATH = CHANNEL_DIR / ".state" / "used_stories.json"
 
 
@@ -143,7 +147,12 @@ def main():
 
     used.add(key)
     save_used(used)
-    pending_file.unlink()
+
+    USED_SCRIPTS_DIR.mkdir(parents=True, exist_ok=True)
+    used_path = USED_SCRIPTS_DIR / pending_file.name
+    if used_path.exists():
+        used_path = USED_SCRIPTS_DIR / f"{pending_file.stem}-{used_path.stat().st_mtime_ns}{pending_file.suffix}"
+    pending_file.rename(used_path)
 
     subject = " ".join(f"{story['premise']} Specifically: {story['substory']}".split())
     script = script.strip()
