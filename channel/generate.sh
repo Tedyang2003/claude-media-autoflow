@@ -25,10 +25,16 @@
 # pool is exhausted, pick_topic.py exits with an error instead of repeating -
 # add more stories (weekly routine PR, or by hand) to keep generating.
 #
-# Usage: ./channel/generate.sh
-#   No arguments, ever - this always asks interactively (genre, count, then
-#   full video or script-only preview). Must be run in a real terminal;
-#   there is no positional-argument shortcut for scripting/automation.
+# Usage: ./channel/generate.sh [count] [stop-at-stage] [genre]
+#   Run with no arguments and it asks interactively (genre, then count -
+#   which defaults to however many scripts are actually available - then
+#   full video vs script-only preview). Or pass any/all of them directly to
+#   skip the corresponding prompt, e.g. for scripting or quick testing:
+#     count - how many videos. stop-at-stage - "video" (full pipeline,
+#     default) or "script" to just validate script + pick a clip without
+#     spending time on TTS/render. genre - restrict story picking to that
+#     genre only (horror, true_crime, revenge, relationship_drama) - a
+#     channel should stick to one genre, so set this for a real run.
 set -euo pipefail
 
 # Prevent Windows Git Bash from mangling absolute container paths (e.g.
@@ -37,36 +43,55 @@ export MSYS_NO_PATHCONV=1
 
 cd "$(dirname "$0")/.."
 
-if [ ! -t 0 ]; then
-  echo "generate.sh only runs interactively - no positional-argument shortcut. Run it directly in a real terminal (Git Bash)." >&2
-  exit 1
+COUNT="${1:-}"
+STOP_AT="${2:-}"
+GENRE_FILTER="${3:-}"
+
+if [ -z "$GENRE_FILTER" ] && [ -t 0 ]; then
+  echo "Which genre? (horror / true_crime / revenge / relationship_drama, blank = any genre)"
+  read -r -p "> " GENRE_FILTER
 fi
 
-echo "Which genre? (horror / true_crime / revenge / relationship_drama, blank = any genre)"
-read -r -p "> " GENRE_FILTER
-
-read -r -p "How many videos? [12] " COUNT
-COUNT="${COUNT:-12}"
-
-read -r -p "Full video or just preview the script? [video/script] [video] " STOP_AT
-STOP_AT="${STOP_AT:-video}"
-
-# Pre-flight: check how many stories are actually available before starting,
-# instead of discovering mid-batch that we run out and hard-failing partway
-# through. If fewer than requested, ask whether to generate what's available
-# instead.
+# Check availability up front so the count prompt can show a real, useful
+# default instead of a made-up number.
 AVAILABLE="$(docker compose exec -T api python channel/pick_topic.py --count $GENRE_FILTER)"
 SCOPE="${GENRE_FILTER:-any genre}"
 if [ "$AVAILABLE" -eq 0 ]; then
   echo "No pre-written scripts available for $SCOPE. See channel/scripts_pending/README.md." >&2
   exit 1
-elif [ "$AVAILABLE" -lt "$COUNT" ]; then
-  echo "Only $AVAILABLE script(s) available for $SCOPE, but $COUNT were requested."
-  read -r -p "Generate $AVAILABLE instead? [y/N] " ANSWER
-  case "$ANSWER" in
-    [Yy]*) COUNT="$AVAILABLE" ;;
-    *) echo "Aborted."; exit 1 ;;
-  esac
+fi
+
+if [ -z "$COUNT" ]; then
+  if [ -t 0 ]; then
+    echo "$AVAILABLE script(s) available for $SCOPE."
+    read -r -p "How many videos? [$AVAILABLE] " COUNT
+    COUNT="${COUNT:-$AVAILABLE}"
+  else
+    echo "No count given and not running in a terminal to ask - pass one explicitly (e.g. generate.sh 1 script $GENRE_FILTER) rather than silently generating all $AVAILABLE available." >&2
+    exit 1
+  fi
+fi
+
+if [ -z "$STOP_AT" ]; then
+  if [ -t 0 ]; then
+    read -r -p "Full video or just preview the script? [video/script] [video] " STOP_AT
+  fi
+  STOP_AT="${STOP_AT:-video}"
+fi
+
+# Safety net in case more were requested (via arg or prompt) than available.
+if [ "$COUNT" -gt "$AVAILABLE" ]; then
+  if [ -t 0 ]; then
+    echo "Only $AVAILABLE script(s) available for $SCOPE, but $COUNT were requested."
+    read -r -p "Generate $AVAILABLE instead? [y/N] " ANSWER
+    case "$ANSWER" in
+      [Yy]*) COUNT="$AVAILABLE" ;;
+      *) echo "Aborted."; exit 1 ;;
+    esac
+  else
+    echo "Only $AVAILABLE script(s) available for $SCOPE, but $COUNT were requested. Not running in a terminal, so aborting instead of prompting." >&2
+    exit 1
+  fi
 fi
 
 for i in $(seq 1 "$COUNT"); do
