@@ -5,7 +5,6 @@
 # script (inside the api container). For each raw file it produces:
 #   raw_sliced/<name>_partNN.mp4       - raw file cut into fixed-length segments (fast, stream-copy)
 #   vertical_sliced/<name>_partNN.mp4  - each segment cropped/scaled to 9:16 (what generate.sh uses)
-#   vertical/<name>.mp4                - whole raw file cropped/scaled to 9:16 (reference/preview only)
 #
 # Idempotent: skips any output file that already exists, so it's safe to
 # re-run after dropping in new raw files.
@@ -20,16 +19,15 @@ cd "$(dirname "$0")/.."
 SEGMENT_SECONDS="${1:-180}"
 BASE="storage/local_videos"
 RAW_DIR="$BASE/raw"
-VERTICAL_DIR="$BASE/vertical"
 RAW_SLICED_DIR="$BASE/raw_sliced"
 VERTICAL_SLICED_DIR="$BASE/vertical_sliced"
 
-mkdir -p "$VERTICAL_DIR" "$RAW_SLICED_DIR" "$VERTICAL_SLICED_DIR"
+mkdir -p "$RAW_SLICED_DIR" "$VERTICAL_SLICED_DIR"
 
 verticalize() {
   # $1 = input file, $2 = output file
   local width height crop_w crop_x
-  read -r width height <<< "$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0:s=' ' "$1")"
+  IFS=',' read -r width height <<< "$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=p=0 "$1")"
 
   if [ "$height" -gt "$width" ]; then
     # already vertical (or square-ish), just scale/pad to 1080x1920 without cropping content away
@@ -50,22 +48,25 @@ for raw_file in "$RAW_DIR"/*.mp4 "$RAW_DIR"/*.mov "$RAW_DIR"/*.mkv "$RAW_DIR"/*.
 
   echo "=== Processing: $base ==="
 
-  # 1. Whole-file vertical reference copy
-  vertical_out="$VERTICAL_DIR/$base.mp4"
-  if [ ! -f "$vertical_out" ]; then
-    echo "  -> verticalizing full file"
-    verticalize "$raw_file" "$vertical_out"
-  fi
-
-  # 2. Slice raw into fixed-length segments (fast stream copy, no re-encode)
+  # 1. Slice raw into fixed-length segments (fast stream copy, no re-encode)
   existing_segments=("$RAW_SLICED_DIR/${base}_part"*.mp4)
   if [ ! -e "${existing_segments[0]:-}" ]; then
     echo "  -> slicing raw into ${SEGMENT_SECONDS}s segments"
     ffmpeg -y -i "$raw_file" -c copy -map 0 -f segment -segment_time "$SEGMENT_SECONDS" \
       -reset_timestamps 1 "$RAW_SLICED_DIR/${base}_part%03d.mp4"
+
+    # Drop the first and last segment - these usually contain recording
+    # start/stop noise (intro fumbling, outro/stop-recording clicks etc).
+    segments=("$RAW_SLICED_DIR/${base}_part"*.mp4)
+    if [ "${#segments[@]}" -gt 2 ]; then
+      echo "  -> discarding first and last segment: ${segments[0]}, ${segments[-1]}"
+      rm -f "${segments[0]}" "${segments[-1]}"
+    else
+      echo "  -> only ${#segments[@]} segment(s) produced, keeping all (too short to trim ends)"
+    fi
   fi
 
-  # 3. Verticalize each raw segment
+  # 2. Verticalize each remaining raw segment
   for segment in "$RAW_SLICED_DIR/${base}_part"*.mp4; do
     [ -e "$segment" ] || continue
     seg_base="$(basename "${segment%.*}")"

@@ -1,17 +1,31 @@
 #!/usr/bin/env python3
 """
-Picks one unused (genre, topic, substory) combination from channel/genres/*.yaml,
-assembles the full script prompt (style_base.txt + genre tone + hook style),
-and prints it as tab-separated KEY<TAB>VALUE lines for generate.sh to parse:
+Picks one unused (genre, topic, substory) combination from channel/genres/*.yaml
+that has a pre-written, ready-to-render script waiting in
+channel/scripts_pending/*.json, and prints it as tab-separated KEY<TAB>VALUE
+lines for generate.sh to parse:
 
     SUBJECT<TAB>...
     GENRE<TAB>...
-    SCRIPT_PROMPT<TAB>...
+    VOICE<TAB>...
+    SCRIPT<TAB>...
+
+Scripts are written by Claude (via the weekly research cloud routine, or by
+hand) rather than the local Ollama model - see channel/scripts_pending/README.md
+for the expected file format. This script deliberately does NOT fall back to
+generating a script itself: if no pre-written script is available for any
+unused story, it exits with an error rather than silently degrading quality.
 
 Tracks used combinations in channel/.state/used_stories.json so a batch run
-(or successive runs) won't repeat a story until the whole pool is exhausted,
-at which point it resets and starts cycling again.
+(or successive runs) never repeats a story. Once the whole pool is used up,
+this exits with an error instead of resetting/repeating - add more stories
+(via the weekly research routine's PR or by hand) to keep going.
+
+Pass a genre name as the first argument (e.g. `python pick_topic.py horror`)
+to restrict picking to that genre only - use this to keep a channel focused
+on a single consistent genre instead of mixing tones across uploads.
 """
+import argparse
 import json
 import random
 import sys
@@ -21,7 +35,7 @@ import yaml
 
 CHANNEL_DIR = Path(__file__).resolve().parent
 GENRES_DIR = CHANNEL_DIR / "genres"
-STYLE_BASE_PATH = CHANNEL_DIR / "style_base.txt"
+PENDING_DIR = CHANNEL_DIR / "scripts_pending"
 STATE_PATH = CHANNEL_DIR / ".state" / "used_stories.json"
 
 
@@ -30,16 +44,14 @@ def load_pool():
     for genre_file in sorted(GENRES_DIR.glob("*.yaml")):
         data = yaml.safe_load(genre_file.read_text(encoding="utf-8"))
         genre_name = data["name"]
-        tone = " ".join(data["tone"].split())
-        hook_style = " ".join(data["hook_style"].split())
+        voice = data["voice"]
         for topic in data["topics"]:
             premise = topic["premise"]
             for substory in topic["substories"]:
                 pool.append(
                     {
                         "genre": genre_name,
-                        "tone": tone,
-                        "hook_style": hook_style,
+                        "voice": voice,
                         "premise": premise,
                         "substory": substory,
                     }
@@ -58,41 +70,88 @@ def save_used(used):
     STATE_PATH.write_text(json.dumps(sorted(used)), encoding="utf-8")
 
 
-def story_key(story):
-    return f"{story['genre']}::{story['premise']}::{story['substory']}"
+def story_key(genre, premise, substory):
+    return f"{genre}::{premise}::{substory}"
+
+
+def load_pending_scripts():
+    """Returns {story_key: (script_text, pending_file_path)}."""
+    pending = {}
+    if not PENDING_DIR.exists():
+        return pending
+    for script_file in sorted(PENDING_DIR.glob("*.json")):
+        try:
+            data = json.loads(script_file.read_text(encoding="utf-8"))
+            key = story_key(data["genre"], data["premise"], data["substory"])
+            pending[key] = (data["script"], script_file)
+        except (json.JSONDecodeError, KeyError) as exc:
+            print(f"skipping malformed pending script {script_file}: {exc}", file=sys.stderr)
+    return pending
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "genre",
+        nargs="?",
+        default=None,
+        help="restrict picking to this genre only (e.g. horror, true_crime, "
+        "revenge, relationship_drama). Omit to pick from all genres.",
+    )
+    args = parser.parse_args()
+
     pool = load_pool()
     if not pool:
         print("no genre topics found in channel/genres/*.yaml", file=sys.stderr)
         sys.exit(1)
 
+    if args.genre:
+        known_genres = sorted({s["genre"] for s in pool})
+        if args.genre not in known_genres:
+            print(
+                f"unknown genre {args.genre!r}. Available genres: "
+                f"{', '.join(known_genres)}",
+                file=sys.stderr,
+            )
+            sys.exit(1)
+        pool = [s for s in pool if s["genre"] == args.genre]
+
     used = load_used()
-    available = [s for s in pool if story_key(s) not in used]
+    pending = load_pending_scripts()
+
+    available = [
+        s
+        for s in pool
+        if story_key(s["genre"], s["premise"], s["substory"]) not in used
+        and story_key(s["genre"], s["premise"], s["substory"]) in pending
+    ]
 
     if not available:
-        print("story pool exhausted, resetting rotation", file=sys.stderr)
-        used = set()
-        available = pool
+        scope = f"genre {args.genre!r}" if args.genre else "any genre"
+        print(
+            f"no pre-written scripts ready for {scope}. Scripts are written by "
+            "the weekly research routine (or by hand) into "
+            "channel/scripts_pending/*.json - wait for the next routine run, "
+            "trigger it manually, or add scripts by hand, then retry.",
+            file=sys.stderr,
+        )
+        sys.exit(1)
 
     story = random.choice(available)
-    used.add(story_key(story))
+    key = story_key(story["genre"], story["premise"], story["substory"])
+    script, pending_file = pending[key]
+
+    used.add(key)
     save_used(used)
+    pending_file.unlink()
 
-    subject = f"{story['premise']} Specifically: {story['substory']}"
-
-    style_base = STYLE_BASE_PATH.read_text(encoding="utf-8").strip()
-    script_prompt = (
-        f"{style_base} Genre: {story['genre']}. Tone: {story['tone']} "
-        f"Hook style: {story['hook_style']}"
-    )
-    script_prompt = " ".join(script_prompt.split())
-    subject = " ".join(subject.split())
+    subject = " ".join(f"{story['premise']} Specifically: {story['substory']}".split())
+    script = script.strip()
 
     print(f"SUBJECT\t{subject}")
     print(f"GENRE\t{story['genre']}")
-    print(f"SCRIPT_PROMPT\t{script_prompt}")
+    print(f"VOICE\t{story['voice']}")
+    print(f"SCRIPT\t{script}")
 
 
 if __name__ == "__main__":

@@ -13,6 +13,7 @@
 /**/.streamlit
 __pycache__
 logs/
+channel/.state/
 
 node_modules
 # VuePress 默认临时文件目录

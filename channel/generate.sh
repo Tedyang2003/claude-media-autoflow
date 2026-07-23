@@ -4,45 +4,62 @@
 # via the dockerized MoneyPrinterTurbo CLI. Uses the already-running api
 # container (exec), so start the stack first with: docker compose up -d
 #
+# Scripts: no LLM runs at generation time. Each video uses a pre-written
+# script from channel/scripts_pending/*.json (written by Claude via the
+# weekly research routine, or by hand) via --video-script, instead of
+# generating one locally through Ollama. If no story has a pending script
+# ready, this stops with an error - see channel/scripts_pending/README.md.
+#
 # Background footage: run channel/process_footage.sh first to populate
 # storage/local_videos/vertical_sliced/ from your raw recordings in
-# storage/local_videos/raw/. Each video picks a random clip from there so
-# consecutive uploads don't reuse the same footage.
+# storage/local_videos/raw/. Each video picks a not-yet-used clip via
+# channel/pick_clip.py, so consecutive uploads don't reuse the same footage.
+# The clip pool resets once exhausted (tracked in channel/.state/used_clips.json).
 #
 # Content: each video picks a random not-yet-used (genre, topic, substory)
-# combination from channel/genres/*.yaml via channel/pick_topic.py, so
-# consecutive videos don't repeat the same story. The pool resets once
-# exhausted (tracked in channel/.state/used_stories.json).
+# combination from channel/genres/*.yaml via channel/pick_topic.py, so no
+# story ever repeats (tracked in channel/.state/used_stories.json). Once the
+# pool is exhausted, pick_topic.py exits with an error instead of repeating -
+# add more stories (weekly routine PR, or by hand) to keep generating.
 #
-# Usage: ./channel/generate.sh [count] [stop-at-stage]
+# Usage: ./channel/generate.sh [count] [stop-at-stage] [genre]
 #   count defaults to 12. stop-at-stage defaults to "video" (full pipeline);
-#   pass "script" to only generate scripts for review before spending time
-#   on footage/render.
+#   pass "script" to just validate script + pick a clip without spending
+#   time on TTS/render. genre restricts story picking to that genre only
+#   (horror, true_crime, revenge, relationship_drama) - a channel should
+#   stick to one genre, so pass this every time for a real channel run.
 set -euo pipefail
+
+# Prevent Windows Git Bash from mangling absolute container paths (e.g.
+# turning /MoneyPrinterTurbo/... into a Windows path). No-op on Linux/macOS.
+export MSYS_NO_PATHCONV=1
 
 cd "$(dirname "$0")/.."
 
 COUNT="${1:-12}"
 STOP_AT="${2:-video}"
+GENRE_FILTER="${3:-}"
 
 for i in $(seq 1 "$COUNT"); do
   SUBJECT=""
   GENRE=""
-  SCRIPT_PROMPT=""
+  VOICE=""
+  SCRIPT=""
   while IFS=$'\t' read -r key value; do
     case "$key" in
       SUBJECT) SUBJECT="$value" ;;
       GENRE) GENRE="$value" ;;
-      SCRIPT_PROMPT) SCRIPT_PROMPT="$value" ;;
+      VOICE) VOICE="$value" ;;
+      SCRIPT) SCRIPT="$value" ;;
     esac
-  done < <(docker compose exec -T api python channel/pick_topic.py)
+  done < <(docker compose exec -T api python channel/pick_topic.py $GENRE_FILTER)
 
-  if [ -z "$SUBJECT" ]; then
-    echo "pick_topic.py failed to produce a story, stopping." >&2
+  if [ -z "$SUBJECT" ] || [ -z "$SCRIPT" ]; then
+    echo "pick_topic.py failed to produce a story with a pre-written script, stopping." >&2
     exit 1
   fi
 
-  CLIP="$(docker compose exec -T api sh -c 'ls storage/local_videos/vertical_sliced/*.mp4 2>/dev/null | shuf -n1')"
+  CLIP="$(docker compose exec -T api python channel/pick_clip.py)"
   if [ -z "$CLIP" ]; then
     echo "No clips found in storage/local_videos/vertical_sliced/ - run channel/process_footage.sh first." >&2
     exit 1
@@ -50,15 +67,39 @@ for i in $(seq 1 "$COUNT"); do
 
   echo "=== [$i/$COUNT] ($GENRE): $SUBJECT ==="
   echo "    background clip: $CLIP"
-  docker compose exec api python cli.py \
+  echo "    voice: $VOICE"
+  OUTPUT="$(docker compose exec api python cli.py \
     --video-subject "$SUBJECT" \
-    --video-script-prompt "$SCRIPT_PROMPT" \
+    --video-script "$SCRIPT" \
     --video-aspect 9:16 \
-    --paragraph-number 6 \
     --video-clip-duration 180 \
     --subtitle-position center \
-    --voice-name "en-US-AndrewNeural-Male" \
+    --font-name "Fredoka-Bold.ttf" \
+    --font-size 70 \
+    --stroke-width 8 \
+    --voice-name "$VOICE" \
     --video-source local \
-    --video-materials "/MoneyPrinterTurbo/$CLIP" \
-    --stop-at "$STOP_AT"
+    --video-materials "$CLIP" \
+    --stop-at "$STOP_AT" 2>&1)"
+  echo "$OUTPUT"
+
+  if [ "$STOP_AT" = "video" ]; then
+    RESULT_LINE="$(echo "$OUTPUT" | tail -1)"
+    VIDEO_PATH="$(echo "$RESULT_LINE" | docker compose exec -T api python3 -c \
+      "import json,sys
+try:
+    print(json.load(sys.stdin)['result']['videos'][0])
+except Exception:
+    pass" 2>/dev/null)"
+
+    if [ -n "$VIDEO_PATH" ]; then
+      SLUG="$(echo "$SUBJECT" | tr '[:upper:]' '[:lower:]' | tr -cs 'a-z0-9' '-' | cut -c1-50 | sed 's/-*$//')"
+      OUT_NAME="${GENRE}_${SLUG}_$(date +%Y%m%d_%H%M%S).mp4"
+      docker compose exec api mkdir -p storage/output
+      docker compose exec api cp "$VIDEO_PATH" "storage/output/$OUT_NAME"
+      echo "    saved as: storage/output/$OUT_NAME"
+    else
+      echo "    WARNING: could not determine output video path to rename" >&2
+    fi
+  fi
 done
