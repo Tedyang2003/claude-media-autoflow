@@ -127,9 +127,22 @@ for i in $(seq 1 "$COUNT"); do
     exit 1
   fi
 
+  # Genre-matched music from resource/songs/<genre>/, if you've populated it -
+  # see channel/pick_bgm.py. Falls back to the pipeline's default bgm
+  # behavior (a random track from the generic pool) if that genre folder is
+  # empty or missing, rather than failing the batch over it.
+  BGM="$(docker compose exec -T api python channel/pick_bgm.py "$GENRE")"
+  BGM_ARGS=()
+  if [ -n "$BGM" ]; then
+    BGM_ARGS=(--bgm-type custom --bgm-file "$BGM")
+  fi
+
   echo "=== [$i/$COUNT] ($GENRE): $SUBJECT ==="
   echo "    background clip: $CLIP"
   echo "    voice: $VOICE"
+  if [ -n "$BGM" ]; then
+    echo "    bgm: $BGM"
+  fi
   # Stream progress live instead of buffering silently, but still capture
   # the full log (needed below to parse the final JSON result line).
   RUN_LOG="$(mktemp)"
@@ -145,6 +158,7 @@ for i in $(seq 1 "$COUNT"); do
     --voice-name "$VOICE" \
     --video-source local \
     --video-materials "$CLIP" \
+    "${BGM_ARGS[@]}" \
     --stop-at "$STOP_AT" 2>&1 | tee "$RUN_LOG"
   OUTPUT="$(cat "$RUN_LOG")"
   rm -f "$RUN_LOG"

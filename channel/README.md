@@ -162,7 +162,26 @@ Check how many scripts are ready without running a batch:
 docker compose exec api python channel/pick_topic.py --count horror
 ```
 
-## 6. Config notes
+## 6. Genre-matched music (optional)
+
+By default every video's background music is a random track from
+MoneyPrinterTurbo's generic built-in pool — no connection to the story's
+genre, so a horror video can end up with upbeat pop music. To fix that, drop
+your own royalty-free/licensed instrumental tracks into a per-genre folder:
+```
+resource/songs/horror/
+resource/songs/true_crime/
+resource/songs/revenge/
+resource/songs/relationship_drama/
+```
+See the `README.md` in each folder for the mood that genre's music should
+match. `generate.sh` picks a random track from the matching genre's folder
+via `channel/pick_bgm.py` — a small pool (5-10 tracks) is plenty, repeats
+across videos are fine, same as background footage. If a genre's folder is
+empty, that genre just falls back to the generic random pool instead of
+failing the batch — so you can fill these in gradually, one genre at a time.
+
+## 7. Config notes
 
 `config.toml` holds API keys (Pexels, Pixabay) and is gitignored — never
 committed.
@@ -176,7 +195,7 @@ Note: `llm_provider`/`ollama_model_name` settings still exist in
 `config.toml` but are dead weight now that scripts come pre-written — Ollama
 never gets called. Harmless to leave as-is.
 
-## 7. Troubleshooting
+## 8. Troubleshooting
 
 - **"service api is not running"** → Docker Desktop isn't running, see step 1.
 - **A file path with spaces gets mangled into a Windows path** → this is Git
