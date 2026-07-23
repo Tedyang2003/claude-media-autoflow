@@ -36,3 +36,13 @@ topics:
       - The homeowner requests the HOA's financial records exactly as the bylaws allow, and the numbers don't add up.
       - The fine turns out to be the fourth one issued that week, each to a homeowner who recently disagreed with the president at a meeting.
       - The president's own house turns out to violate the exact rule he's been fining everyone else for.
+  - premise: A gym buries its cancellation policy behind an in person only rule meant to make members give up, so a member shows up and complies with every single requirement exactly as written.
+    substories:
+      - The member returns every single day during the gym's tiny one hour cancellation window until a manager finally admits on camera that the window exists to block cancellations.
+      - The gym rejects the in person cancellation over a technicality, so the member starts a dated paper trail of every attempt and the bank sides with them instantly on the chargeback.
+      - The gym's own membership agreement includes a state consumer protection clause requiring written cancellation to be honored, which nobody on staff ever bothered to read.
+  - premise: A family writes an estranged sibling out of their father's will using a technicality, not realizing the sibling helping settle the estate is a probate paralegal.
+    substories:
+      - The overlooked sibling requests a full accounting of the estate exactly as the law allows, and the numbers reveal funds moved out days before their father died.
+      - The favored sibling's own signature on an old family document turns out to invalidate the very will they're relying on to inherit everything.
+      - The paralegal lets the funeral and the reading of the will proceed exactly as planned, waiting until every relative is publicly committed before filing the objection that unravels it.
