@@ -185,7 +185,10 @@ def main():
     pending_file.rename(used_path)
 
     subject = " ".join(f"{story['premise']} Specifically: {story['substory']}".split())
-    script = script.strip()
+    # Scripts contain real paragraph breaks, but generate.sh reads this
+    # output line by line - a literal newline here would truncate the
+    # script at the first line. Escape it; generate.sh unescapes it back.
+    script = script.strip().replace("\\", "\\\\").replace("\n", "\\n")
 
     print(f"SUBJECT\t{subject}")
     print(f"GENRE\t{story['genre']}")

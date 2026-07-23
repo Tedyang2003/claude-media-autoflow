@@ -108,6 +108,14 @@ for i in $(seq 1 "$COUNT"); do
     esac
   done < <(docker compose exec -T api python channel/pick_topic.py $GENRE_FILTER)
 
+  # pick_topic.py escapes backslashes and newlines in SCRIPT (real paragraph
+  # breaks would otherwise truncate the read loop above at the first line).
+  # Undo it here, protecting escaped backslashes first so a literal "\n"
+  # substring in the text can't be misread as an escaped newline.
+  SCRIPT="${SCRIPT//\\\\/$'\x01'}"
+  SCRIPT="${SCRIPT//\\n/$'\n'}"
+  SCRIPT="${SCRIPT//$'\x01'/\\}"
+
   if [ -z "$SUBJECT" ] || [ -z "$SCRIPT" ]; then
     echo "pick_topic.py failed to produce a story with a pre-written script, stopping." >&2
     exit 1
