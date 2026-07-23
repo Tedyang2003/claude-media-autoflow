@@ -531,6 +531,13 @@ def generate_script(
         response = re.sub(r"\[.*\]", "", response)
         response = re.sub(r"\(.*\)", "", response)
 
+        # Replace em/en dashes and hyphen-as-punctuation with a comma, since
+        # the model keeps using them as clause separators despite prompt
+        # instructions not to. Compound-word hyphens (no surrounding
+        # whitespace, e.g. "well-known") are left untouched.
+        response = re.sub(r"\s*[—–]\s*", ", ", response)
+        response = re.sub(r"\s+-\s+", ", ", response)
+
         # Split the script into paragraphs
         paragraphs = response.split("\n\n")
 

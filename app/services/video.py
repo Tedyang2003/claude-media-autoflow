@@ -1142,6 +1142,7 @@ def generate_video(
                 interline=interline,
                 size=size,
                 text_align="center",
+                margin=(0, text_clip_margin_y),
             )
         duration = subtitle_item[0][1] - subtitle_item[0][0]
         _clip = _clip.with_start(subtitle_item[0][0])
