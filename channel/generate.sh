@@ -25,14 +25,10 @@
 # pool is exhausted, pick_topic.py exits with an error instead of repeating -
 # add more stories (weekly routine PR, or by hand) to keep generating.
 #
-# Usage: ./channel/generate.sh [count] [stop-at-stage] [genre]
-#   Run with no arguments and it asks interactively (genre, then count).
-#   Or pass them directly for scripting/automation:
-#     count defaults to 12. stop-at-stage defaults to "video" (full
-#     pipeline); pass "script" to just validate script + pick a clip without
-#     spending time on TTS/render. genre restricts story picking to that
-#     genre only (horror, true_crime, revenge, relationship_drama) - a
-#     channel should stick to one genre, so always set this for a real run.
+# Usage: ./channel/generate.sh
+#   No arguments, ever - this always asks interactively (genre, count, then
+#   full video or script-only preview). Must be run in a real terminal;
+#   there is no positional-argument shortcut for scripting/automation.
 set -euo pipefail
 
 # Prevent Windows Git Bash from mangling absolute container paths (e.g.
@@ -41,43 +37,36 @@ export MSYS_NO_PATHCONV=1
 
 cd "$(dirname "$0")/.."
 
-COUNT="${1:-}"
-STOP_AT="${2:-video}"
-GENRE_FILTER="${3:-}"
-
-if [ -z "$GENRE_FILTER" ] && [ -t 0 ]; then
-  echo "Which genre? (horror / true_crime / revenge / relationship_drama, blank = any genre)"
-  read -r -p "> " GENRE_FILTER
+if [ ! -t 0 ]; then
+  echo "generate.sh only runs interactively - no positional-argument shortcut. Run it directly in a real terminal (Git Bash)." >&2
+  exit 1
 fi
 
-if [ -z "$COUNT" ]; then
-  if [ -t 0 ]; then
-    read -r -p "How many videos? [12] " COUNT
-  fi
-  COUNT="${COUNT:-12}"
-fi
+echo "Which genre? (horror / true_crime / revenge / relationship_drama, blank = any genre)"
+read -r -p "> " GENRE_FILTER
+
+read -r -p "How many videos? [12] " COUNT
+COUNT="${COUNT:-12}"
+
+read -r -p "Full video or just preview the script? [video/script] [video] " STOP_AT
+STOP_AT="${STOP_AT:-video}"
 
 # Pre-flight: check how many stories are actually available before starting,
 # instead of discovering mid-batch that we run out and hard-failing partway
-# through. If fewer than requested, ask (interactively, only if this is a
-# real terminal) whether to generate what's available instead.
+# through. If fewer than requested, ask whether to generate what's available
+# instead.
 AVAILABLE="$(docker compose exec -T api python channel/pick_topic.py --count $GENRE_FILTER)"
 SCOPE="${GENRE_FILTER:-any genre}"
 if [ "$AVAILABLE" -eq 0 ]; then
   echo "No pre-written scripts available for $SCOPE. See channel/scripts_pending/README.md." >&2
   exit 1
 elif [ "$AVAILABLE" -lt "$COUNT" ]; then
-  if [ -t 0 ]; then
-    echo "Only $AVAILABLE script(s) available for $SCOPE, but $COUNT were requested."
-    read -r -p "Generate $AVAILABLE instead? [y/N] " ANSWER
-    case "$ANSWER" in
-      [Yy]*) COUNT="$AVAILABLE" ;;
-      *) echo "Aborted."; exit 1 ;;
-    esac
-  else
-    echo "Only $AVAILABLE script(s) available for $SCOPE, but $COUNT were requested. Not running in a terminal, so aborting instead of prompting - pass a lower count or add more scripts." >&2
-    exit 1
-  fi
+  echo "Only $AVAILABLE script(s) available for $SCOPE, but $COUNT were requested."
+  read -r -p "Generate $AVAILABLE instead? [y/N] " ANSWER
+  case "$ANSWER" in
+    [Yy]*) COUNT="$AVAILABLE" ;;
+    *) echo "Aborted."; exit 1 ;;
+  esac
 fi
 
 for i in $(seq 1 "$COUNT"); do

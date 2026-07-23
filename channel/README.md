@@ -44,7 +44,10 @@ processes what's new.
 
 ## 3. Generate videos
 
-Simplest way — just run it with no arguments and it asks what it needs:
+Always runs interactively — no arguments, no flags, just run it and answer
+the prompts. There's deliberately no way to pass genre/count/mode directly
+on the command line; this must be run in a real terminal.
+
 ```bash
 bash channel/generate.sh
 ```
@@ -53,26 +56,19 @@ Which genre? (horror / true_crime / revenge / relationship_drama, blank = any ge
 > horror
 How many videos? [12]
 > 5
+Full video or just preview the script? [video/script] [video]
+>
 ```
 
-For scripting/automation you can also pass everything directly and skip the
-prompts: `bash channel/generate.sh [count] [stop-at] [genre]`
-- `count` — how many videos to generate (default 12)
-- `stop-at` — `video` for the full pipeline (default), or `script` to just
-  validate the script and pick a clip without spending time on TTS/render
-- `genre` — restrict story picking to one genre. Omit (or leave blank at the
-  prompt) to pick from all genres — but **a channel should stick to one
-  genre** (mixing tones confuses the algorithm and the audience), so set
-  this for any real channel run.
-
-Example: `bash channel/generate.sh 12 video horror` — a real batch of 12,
-horror only, no prompts.
+Leave the genre prompt blank to pick from any genre, but **a channel should
+stick to one genre** (mixing tones confuses the algorithm and the
+audience), so answer it for any real channel run. The script-preview mode
+just validates the script and picks a clip without spending time on
+TTS/render — useful for a quick check.
 
 Before starting, it checks how many pre-written scripts are actually
 available for the requested genre (`pick_topic.py --count`). If fewer than
-you asked for, it asks interactively whether to generate the smaller number
-instead — or, if not run in a real terminal (e.g. backgrounded/logged),
-aborts with a clear message instead of hanging on the prompt.
+you asked for, it asks whether to generate the smaller number instead.
 
 Each video then automatically:
 - picks a not-yet-used story that has a pre-written script ready (see §5)
@@ -90,14 +86,6 @@ but they behave differently once exhausted:
   `generate.sh` stops with an error instead of repeating a premise —
   repeated content on the actual channel is a real problem in a way
   repeated footage isn't. Add more scripts (see §5) to keep generating.
-
-**Watching progress live**, since output only appears once a run finishes if
-you just call it directly — redirect to a log file and tail it:
-```bash
-bash channel/generate.sh 1 video > channel/logs/run.log 2>&1 &
-```
-PowerShell: `Get-Content -Path "channel\logs\run.log" -Wait -Tail 20`
-Git Bash: `tail -f channel/logs/run.log`
 
 ## 4. Where output lands
 
