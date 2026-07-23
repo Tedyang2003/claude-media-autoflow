@@ -44,17 +44,16 @@ processes what's new.
 
 ## 3. Generate videos
 
-Always runs interactively — no arguments, no flags, just run it and answer
-the prompts. There's deliberately no way to pass genre/count/mode directly
-on the command line; this must be run in a real terminal.
-
+Simplest way — just run it with no arguments and it asks what it needs,
+showing real availability instead of a made-up default:
 ```bash
 bash channel/generate.sh
 ```
 ```
 Which genre? (horror / true_crime / revenge / relationship_drama, blank = any genre)
 > horror
-How many videos? [12]
+13 script(s) available for horror.
+How many videos? [13]
 > 5
 Full video or just preview the script? [video/script] [video]
 >
@@ -65,6 +64,16 @@ stick to one genre** (mixing tones confuses the algorithm and the
 audience), so answer it for any real channel run. The script-preview mode
 just validates the script and picks a clip without spending time on
 TTS/render — useful for a quick check.
+
+You can also pass any/all of `count`, `stop-at`, `genre` directly as
+positional arguments to skip the corresponding prompt — useful for
+scripting or quick testing:
+```bash
+bash channel/generate.sh 1 script horror   # one horror script, no rendering
+bash channel/generate.sh 12 video horror   # a real batch of 12, horror only
+```
+Passing a count with no terminal to ask and no genre given intentionally
+errors instead of silently generating everything available.
 
 Before starting, it checks how many pre-written scripts are actually
 available for the requested genre (`pick_topic.py --count`). If fewer than
