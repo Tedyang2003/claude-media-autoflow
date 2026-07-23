@@ -36,9 +36,11 @@ genre only - use this to keep a channel focused on a single consistent genre
 instead of mixing tones across uploads.
 """
 import argparse
+import fcntl
 import json
 import random
 import sys
+from contextlib import contextmanager
 from pathlib import Path
 
 import yaml
@@ -48,6 +50,22 @@ GENRES_DIR = CHANNEL_DIR / "genres"
 PENDING_DIR = CHANNEL_DIR / "scripts_pending"
 USED_SCRIPTS_DIR = CHANNEL_DIR / "scripts_used"
 STATE_PATH = CHANNEL_DIR / ".state" / "used_stories.json"
+LOCK_PATH = CHANNEL_DIR / ".state" / ".pick_topic.lock"
+
+
+@contextmanager
+def locked():
+    """Serializes concurrent pick_topic.py runs (e.g. two generate.sh
+    invocations at once) so they can't race on used_stories.json - an
+    unlocked read-modify-write here previously corrupted that file to 0
+    bytes and lost pending scripts during the rename step below."""
+    LOCK_PATH.parent.mkdir(parents=True, exist_ok=True)
+    with open(LOCK_PATH, "w") as lock_file:
+        fcntl.flock(lock_file, fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(lock_file, fcntl.LOCK_UN)
 
 
 def load_pool():
@@ -78,7 +96,9 @@ def load_used():
 
 def save_used(used):
     STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
-    STATE_PATH.write_text(json.dumps(sorted(used)), encoding="utf-8")
+    tmp_path = STATE_PATH.with_suffix(".tmp")
+    tmp_path.write_text(json.dumps(sorted(used)), encoding="utf-8")
+    tmp_path.replace(STATE_PATH)
 
 
 def story_key(genre, premise, substory):
@@ -152,48 +172,49 @@ def main():
     )
     args = parser.parse_args()
 
-    available, pending = compute_available(args.genre)
+    with locked():
+        available, pending = compute_available(args.genre)
 
-    if args.count:
-        print(len(available))
-        return
+        if args.count:
+            print(len(available))
+            return
 
-    if not available:
-        scope = f"genre {args.genre!r}" if args.genre else "any genre"
-        print(
-            f"no pre-written scripts ready for {scope}. Scripts are written by "
-            "the weekly research routines (or by hand) into "
-            "channel/scripts_pending/<genre>/*.json - wait for the next routine "
-            "run, trigger it manually, or add scripts by hand, then retry.",
-            file=sys.stderr,
-        )
-        sys.exit(1)
+        if not available:
+            scope = f"genre {args.genre!r}" if args.genre else "any genre"
+            print(
+                f"no pre-written scripts ready for {scope}. Scripts are written by "
+                "the weekly research routines (or by hand) into "
+                "channel/scripts_pending/<genre>/*.json - wait for the next routine "
+                "run, trigger it manually, or add scripts by hand, then retry.",
+                file=sys.stderr,
+            )
+            sys.exit(1)
 
-    story = random.choice(available)
-    key = story_key(story["genre"], story["premise"], story["substory"])
-    script, pending_file = pending[key]
+        story = random.choice(available)
+        key = story_key(story["genre"], story["premise"], story["substory"])
+        script, pending_file = pending[key]
 
-    used = load_used()
-    used.add(key)
-    save_used(used)
+        used = load_used()
+        used.add(key)
+        save_used(used)
 
-    used_genre_dir = USED_SCRIPTS_DIR / story["genre"]
-    used_genre_dir.mkdir(parents=True, exist_ok=True)
-    used_path = used_genre_dir / pending_file.name
-    if used_path.exists():
-        used_path = used_genre_dir / f"{pending_file.stem}-{used_path.stat().st_mtime_ns}{pending_file.suffix}"
-    pending_file.rename(used_path)
+        used_genre_dir = USED_SCRIPTS_DIR / story["genre"]
+        used_genre_dir.mkdir(parents=True, exist_ok=True)
+        used_path = used_genre_dir / pending_file.name
+        if used_path.exists():
+            used_path = used_genre_dir / f"{pending_file.stem}-{used_path.stat().st_mtime_ns}{pending_file.suffix}"
+        pending_file.rename(used_path)
 
-    subject = " ".join(f"{story['premise']} Specifically: {story['substory']}".split())
-    # Scripts contain real paragraph breaks, but generate.sh reads this
-    # output line by line - a literal newline here would truncate the
-    # script at the first line. Escape it; generate.sh unescapes it back.
-    script = script.strip().replace("\\", "\\\\").replace("\n", "\\n")
+        subject = " ".join(f"{story['premise']} Specifically: {story['substory']}".split())
+        # Scripts contain real paragraph breaks, but generate.sh reads this
+        # output line by line - a literal newline here would truncate the
+        # script at the first line. Escape it; generate.sh unescapes it back.
+        script = script.strip().replace("\\", "\\\\").replace("\n", "\\n")
 
-    print(f"SUBJECT\t{subject}")
-    print(f"GENRE\t{story['genre']}")
-    print(f"VOICE\t{story['voice']}")
-    print(f"SCRIPT\t{script}")
+        print(f"SUBJECT\t{subject}")
+        print(f"GENRE\t{story['genre']}")
+        print(f"VOICE\t{story['voice']}")
+        print(f"SCRIPT\t{script}")
 
 
 if __name__ == "__main__":
