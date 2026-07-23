@@ -97,35 +97,50 @@ Finished videos are copied to `storage/output/` with a readable name:
 you shouldn't need to dig through those — `storage/output/` is the one to
 check.)
 
-## 5. Adding new stories to the pool
+## 5. Adding new stories and scripts to the pool
 
-A weekly cloud routine automatically researches trends and opens a GitHub PR
-with new story premises. When a PR shows up:
+No LLM runs locally anymore. Scripts are written by Claude ahead of time and
+stored in `channel/scripts_pending/*.json` — `generate.sh` only picks stories
+that already have one waiting there (see
+`channel/scripts_pending/README.md` for the file format). Keeping that
+directory stocked is the job of four separate weekly cloud routines, one per
+genre (horror, true_crime, revenge, relationship_drama), all firing Friday
+9am Singapore time. Each one, scoped to its own genre only:
+1. Proposes 1-2 new story premises (researched from current trends)
+2. Writes finished, ready-to-render scripts for premises that don't have one yet
+3. Opens its own PR against `main`
+
+They're split per-genre (not one big routine) so each run stays focused
+instead of diluting effort across four different tones in one session.
+
+When a PR shows up:
 1. Review it at https://github.com/Tedyang2003/claude-media-autoflow/pulls
 2. Merge it on GitHub if it looks good
-3. Pull it locally so `generate.sh` can actually use the new stories:
+3. Pull it locally so `generate.sh` can actually use the new content:
    ```bash
    git pull origin main
    ```
 Merging on GitHub alone does **not** update your local files — you have to
 pull.
 
-You can also add stories by hand — just edit `channel/genres/<genre>.yaml`
-following the existing format (each topic has a `premise` and a list of
-`substories`).
+You can also add premises or scripts by hand — edit `channel/genres/<genre>.yaml`
+for premises (each topic has a `premise` and a list of `substories`), or drop
+a matching JSON file into `channel/scripts_pending/` for a script.
 
 ## 6. Config notes
 
 `config.toml` holds API keys (Pexels, Pixabay) and is gitignored — never
-committed. The WebUI (`localhost:8501`) periodically rewrites this file with
-its own session state, so if a setting you changed manually seems to have
-reverted, that's likely why.
+committed.
 
 Key settings already tuned for this channel:
 - `log_level = "INFO"` — keep this; `"DEBUG"` floods logs with per-clip noise
-- `llm_provider = "ollama"`, `ollama_model_name = "qwen3:14b-q4_K_M"`
 - `[ui] font_name = "Fredoka-Bold.ttf"` — the bubble caption font
 - `[ui] subtitle_position = "center"`
+
+Note: `llm_provider`/`ollama_model_name` settings still exist in
+`config.toml` but are unused by the channel pipeline now that scripts come
+pre-written — they're only relevant if you ever go back to generating
+scripts locally.
 
 ## 7. Troubleshooting
 
