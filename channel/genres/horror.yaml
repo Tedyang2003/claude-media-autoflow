@@ -19,6 +19,21 @@ tone: >
   what the narrator notices in their own body, in the room, in the quality of
   the silence -- over flatly stating what changed. Naming what happened is not
   enough on its own; it has to land like it felt like something to notice it.
+
+  The strongest structural technique: establish a repeated, mundane pattern
+  (a routine check, a habit, a nightly occurrence), then have each repetition
+  come back slightly more wrong than the last. This is what escalation
+  concretely looks like in practice, not just a reminder to raise stakes.
+
+  Not every story needs a watching figure or an impossible object. A liminal
+  premise (a familiar place -- hallway, stairwell, parking garage, office
+  after hours -- that loses its bearings and won't let the narrator find
+  their way back out) is a distinct kind of dread: there's nothing to run
+  from, only the absence of orientation. If a premise is missing-persons
+  flavored, it only earns horror (rather than true_crime's territory) if
+  something about the disappearance or reappearance is flatly impossible --
+  not just unsolved. See channel/genres/horror-notes.md for more detail and
+  a running log of what's landed and what hasn't.
 hook_style: >
   Curiosity gap. State a specific, unsettling fact as already true without yet
   explaining it (e.g. "the same person shows up in every recording, but no one
@@ -60,3 +75,13 @@ topics:
       - He records himself in front of the mirror to prove it isn't in his head, and the footage shows the delay getting worse only in the seconds he isn't looking directly at the glass.
       - He covers every mirror in the apartment, but the same lag starts showing up in the black screen of his turned off television.
       - One morning his reflection doesn't catch up at all. It stays mid motion, still finishing a gesture he made a full minute earlier, waiting for him to leave the room first.
+  - premise: A late-shift employee takes a wrong turn in a building they've worked in for years and can't find their way back to a floor that should be two turns away.
+    substories:
+      - The elevator panel lights up a floor number that isn't in the building, and pressing it is the only button that still works.
+      - Every hallway loops back to the same stairwell no matter which direction they walk, and the exit signs keep pointing toward it.
+      - They finally reach a door marked EXIT, but it opens onto the same hallway they started in, one shade darker than before.
+  - premise: A woman who went missing three years ago is spotted back in town, going about her old routine exactly as if no time had passed.
+    substories:
+      - She's still using her old apartment key, and it still works, even though someone else has lived there for two years.
+      - She doesn't recognize anyone who's changed since she vanished, but she remembers specific details about their lives from after she disappeared.
+      - Her family finally approaches her, and she has no memory of ever being gone at all, insisting it's still the day she disappeared.
