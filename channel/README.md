@@ -44,23 +44,29 @@ processes what's new.
 
 ## 3. Generate videos
 
+Simplest way — just run it with no arguments and it asks what it needs:
 ```bash
-bash channel/generate.sh [count] [stop-at] [genre]
+bash channel/generate.sh
 ```
+```
+Which genre? (horror / true_crime / revenge / relationship_drama, blank = any genre)
+> horror
+How many videos? [12]
+> 5
+```
+
+For scripting/automation you can also pass everything directly and skip the
+prompts: `bash channel/generate.sh [count] [stop-at] [genre]`
 - `count` — how many videos to generate (default 12)
 - `stop-at` — `video` for the full pipeline (default), or `script` to just
   validate the script and pick a clip without spending time on TTS/render
-- `genre` — restrict story picking to one genre: `horror`, `true_crime`,
-  `revenge`, or `relationship_drama`. Omit to pick from all genres.
-  **A channel should stick to one genre** (mixing tones confuses the
-  algorithm and the audience), so pass this for any real channel run.
+- `genre` — restrict story picking to one genre. Omit (or leave blank at the
+  prompt) to pick from all genres — but **a channel should stick to one
+  genre** (mixing tones confuses the algorithm and the audience), so set
+  this for any real channel run.
 
-Examples:
-```bash
-bash channel/generate.sh 1                  # one full video, any genre, good for a quick test
-bash channel/generate.sh 12 video horror    # a real batch of 12, horror only
-bash channel/generate.sh 5 script revenge   # just preview 5 revenge scripts, no rendering
-```
+Example: `bash channel/generate.sh 12 video horror` — a real batch of 12,
+horror only, no prompts.
 
 Before starting, it checks how many pre-written scripts are actually
 available for the requested genre (`pick_topic.py --count`). If fewer than

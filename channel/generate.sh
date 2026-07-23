@@ -26,11 +26,13 @@
 # add more stories (weekly routine PR, or by hand) to keep generating.
 #
 # Usage: ./channel/generate.sh [count] [stop-at-stage] [genre]
-#   count defaults to 12. stop-at-stage defaults to "video" (full pipeline);
-#   pass "script" to just validate script + pick a clip without spending
-#   time on TTS/render. genre restricts story picking to that genre only
-#   (horror, true_crime, revenge, relationship_drama) - a channel should
-#   stick to one genre, so pass this every time for a real channel run.
+#   Run with no arguments and it asks interactively (genre, then count).
+#   Or pass them directly for scripting/automation:
+#     count defaults to 12. stop-at-stage defaults to "video" (full
+#     pipeline); pass "script" to just validate script + pick a clip without
+#     spending time on TTS/render. genre restricts story picking to that
+#     genre only (horror, true_crime, revenge, relationship_drama) - a
+#     channel should stick to one genre, so always set this for a real run.
 set -euo pipefail
 
 # Prevent Windows Git Bash from mangling absolute container paths (e.g.
@@ -39,9 +41,21 @@ export MSYS_NO_PATHCONV=1
 
 cd "$(dirname "$0")/.."
 
-COUNT="${1:-12}"
+COUNT="${1:-}"
 STOP_AT="${2:-video}"
 GENRE_FILTER="${3:-}"
+
+if [ -z "$GENRE_FILTER" ] && [ -t 0 ]; then
+  echo "Which genre? (horror / true_crime / revenge / relationship_drama, blank = any genre)"
+  read -r -p "> " GENRE_FILTER
+fi
+
+if [ -z "$COUNT" ]; then
+  if [ -t 0 ]; then
+    read -r -p "How many videos? [12] " COUNT
+  fi
+  COUNT="${COUNT:-12}"
+fi
 
 # Pre-flight: check how many stories are actually available before starting,
 # instead of discovering mid-batch that we run out and hard-failing partway
