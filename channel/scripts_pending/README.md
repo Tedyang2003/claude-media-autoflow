@@ -4,8 +4,31 @@ Each file here is one ready-to-render script for a specific (genre, premise,
 substory) combination from `channel/genres/*.yaml`. `pick_topic.py` only
 picks stories that have a matching file here — no LLM runs at generation
 time, so script quality/instruction-following depends entirely on whatever
-wrote these files (currently: Claude, via the weekly research routine or by
-hand — not the local Ollama model).
+wrote these files (currently: Claude, via the weekly per-genre research
+routines or by hand — not the local Ollama model).
+
+## Folder layout
+
+One subfolder per genre, matching `channel/genres/<genre>.yaml`:
+
+```
+channel/scripts_pending/
+  horror/
+    <slug>.json
+  true_crime/
+    <slug>.json
+  revenge/
+    <slug>.json
+  relationship_drama/
+    <slug>.json
+```
+
+This keeps each genre's weekly routine writing into its own space (no risk
+of filename collisions between routines), and makes it easy to see at a
+glance how many scripts are ready per genre. `pick_topic.py` recursively
+scans every subfolder, so the exact subfolder name doesn't have to match
+the `genre` field inside the file (that field is still what's actually used
+for matching) — but keep them aligned for sanity.
 
 ## File format
 
@@ -30,19 +53,26 @@ If they don't match anything, the file is silently ignored.
 Follow `channel/style_base.txt` (the 4-beat Hook/Context/Payoff/Loop
 structure, no em dashes/hyphens as punctuation, plain conversational
 language) plus the specific genre's `tone` and `hook_style` from its YAML
-file. Look at already-consumed examples in git history
-(`channel/scripts_pending/` before a file gets deleted on use) for the bar
-to match.
+file. Look at already-consumed examples in `channel/scripts_used/<genre>/`
+for the bar to match.
 
 ## Lifecycle
 
-When `generate.sh` picks a story with a pending script, it consumes and
-**deletes** the corresponding file locally (`channel/.state/used_stories.json`
-tracks it as used from then on). This means the local `scripts_pending/`
-directory shrinks as you generate videos — that's expected. The remote copy
-on GitHub doesn't automatically shrink; that only happens via a future PR
-that removes consumed entries, so don't be surprised if `git status` shows
-local deletions here after a batch run. Those deletions are safe to commit
-if you want to keep the remote in sync, or safe to leave uncommitted since
-`used_stories.json` (gitignored) is the real source of truth locally for
-what's already been used.
+When `generate.sh` picks a story with a pending script, it **moves** the
+file from `channel/scripts_pending/<genre>/` to `channel/scripts_used/<genre>/`
+locally (gitignored) as a record of what's been rendered, and marks it used
+in `channel/.state/used_stories.json`. The remote copy on GitHub doesn't
+automatically shrink — that only happens via a future PR that removes
+consumed entries, so don't be surprised if `git status` shows local
+deletions here after a batch run. Those deletions are safe to commit if you
+want to keep the remote in sync, or safe to leave uncommitted since the
+local move/tracking is what actually prevents reuse.
+
+## Checking availability before running a batch
+
+`generate.sh` does this automatically before starting (and will prompt you
+if you ask for more than are available), but you can check manually too:
+
+```bash
+docker compose exec api python channel/pick_topic.py --count horror
+```

@@ -2,31 +2,38 @@
 """
 Picks one unused (genre, topic, substory) combination from channel/genres/*.yaml
 that has a pre-written, ready-to-render script waiting in
-channel/scripts_pending/*.json, and prints it as tab-separated KEY<TAB>VALUE
-lines for generate.sh to parse:
+channel/scripts_pending/<genre>/*.json, and prints it as tab-separated
+KEY<TAB>VALUE lines for generate.sh to parse:
 
     SUBJECT<TAB>...
     GENRE<TAB>...
     VOICE<TAB>...
     SCRIPT<TAB>...
 
-Scripts are written by Claude (via the weekly research cloud routine, or by
-hand) rather than the local Ollama model - see channel/scripts_pending/README.md
-for the expected file format. This script deliberately does NOT fall back to
-generating a script itself: if no pre-written script is available for any
-unused story, it exits with an error rather than silently degrading quality.
+Scripts are written by Claude (via the weekly per-genre research cloud
+routines, or by hand) rather than the local Ollama model - see
+channel/scripts_pending/README.md for the expected file format and folder
+layout (one subfolder per genre). This script deliberately does NOT fall
+back to generating a script itself: if no pre-written script is available
+for any unused story, it exits with an error rather than silently degrading
+quality.
 
 Tracks used combinations in channel/.state/used_stories.json so a batch run
 (or successive runs) never repeats a story. Once the whole pool is used up,
 this exits with an error instead of resetting/repeating - add more stories
-(via the weekly research routine's PR or by hand) to keep going.
+(via the weekly research routines' PRs or by hand) to keep going.
 
-Consumed scripts are moved (not deleted) from channel/scripts_pending/ to
-channel/scripts_used/ as a local record of what's already been rendered.
+Consumed scripts are moved (not deleted) from channel/scripts_pending/<genre>/
+to channel/scripts_used/<genre>/ as a local record of what's already been
+rendered.
 
-Pass a genre name as the first argument (e.g. `python pick_topic.py horror`)
-to restrict picking to that genre only - use this to keep a channel focused
-on a single consistent genre instead of mixing tones across uploads.
+Usage:
+    python pick_topic.py [genre]           pick one story (and consume its script)
+    python pick_topic.py --count [genre]   print how many stories are available, don't pick
+
+Pass a genre name (e.g. `python pick_topic.py horror`) to restrict to that
+genre only - use this to keep a channel focused on a single consistent genre
+instead of mixing tones across uploads.
 """
 import argparse
 import json
@@ -79,11 +86,18 @@ def story_key(genre, premise, substory):
 
 
 def load_pending_scripts():
-    """Returns {story_key: (script_text, pending_file_path)}."""
+    """Returns {story_key: (script_text, pending_file_path)}.
+
+    Scripts live one subfolder per genre (channel/scripts_pending/<genre>/*.json),
+    but any stray *.json directly in scripts_pending/ is still picked up too,
+    for tolerance of hand-added files that weren't sorted into a subfolder.
+    """
     pending = {}
     if not PENDING_DIR.exists():
         return pending
-    for script_file in sorted(PENDING_DIR.glob("*.json")):
+    for script_file in sorted(PENDING_DIR.glob("**/*.json")):
+        if script_file.name == "README.md":
+            continue
         try:
             data = json.loads(script_file.read_text(encoding="utf-8"))
             key = story_key(data["genre"], data["premise"], data["substory"])
@@ -91,6 +105,35 @@ def load_pending_scripts():
         except (json.JSONDecodeError, KeyError) as exc:
             print(f"skipping malformed pending script {script_file}: {exc}", file=sys.stderr)
     return pending
+
+
+def compute_available(genre_filter):
+    pool = load_pool()
+    if not pool:
+        print("no genre topics found in channel/genres/*.yaml", file=sys.stderr)
+        sys.exit(1)
+
+    if genre_filter:
+        known_genres = sorted({s["genre"] for s in pool})
+        if genre_filter not in known_genres:
+            print(
+                f"unknown genre {genre_filter!r}. Available genres: "
+                f"{', '.join(known_genres)}",
+                file=sys.stderr,
+            )
+            sys.exit(1)
+        pool = [s for s in pool if s["genre"] == genre_filter]
+
+    used = load_used()
+    pending = load_pending_scripts()
+
+    available = [
+        s
+        for s in pool
+        if story_key(s["genre"], s["premise"], s["substory"]) not in used
+        and story_key(s["genre"], s["premise"], s["substory"]) in pending
+    ]
+    return available, pending
 
 
 def main():
@@ -102,41 +145,26 @@ def main():
         help="restrict picking to this genre only (e.g. horror, true_crime, "
         "revenge, relationship_drama). Omit to pick from all genres.",
     )
+    parser.add_argument(
+        "--count",
+        action="store_true",
+        help="print how many stories are available (unused + scripted) and exit, without picking one.",
+    )
     args = parser.parse_args()
 
-    pool = load_pool()
-    if not pool:
-        print("no genre topics found in channel/genres/*.yaml", file=sys.stderr)
-        sys.exit(1)
+    available, pending = compute_available(args.genre)
 
-    if args.genre:
-        known_genres = sorted({s["genre"] for s in pool})
-        if args.genre not in known_genres:
-            print(
-                f"unknown genre {args.genre!r}. Available genres: "
-                f"{', '.join(known_genres)}",
-                file=sys.stderr,
-            )
-            sys.exit(1)
-        pool = [s for s in pool if s["genre"] == args.genre]
-
-    used = load_used()
-    pending = load_pending_scripts()
-
-    available = [
-        s
-        for s in pool
-        if story_key(s["genre"], s["premise"], s["substory"]) not in used
-        and story_key(s["genre"], s["premise"], s["substory"]) in pending
-    ]
+    if args.count:
+        print(len(available))
+        return
 
     if not available:
         scope = f"genre {args.genre!r}" if args.genre else "any genre"
         print(
             f"no pre-written scripts ready for {scope}. Scripts are written by "
-            "the weekly research routine (or by hand) into "
-            "channel/scripts_pending/*.json - wait for the next routine run, "
-            "trigger it manually, or add scripts by hand, then retry.",
+            "the weekly research routines (or by hand) into "
+            "channel/scripts_pending/<genre>/*.json - wait for the next routine "
+            "run, trigger it manually, or add scripts by hand, then retry.",
             file=sys.stderr,
         )
         sys.exit(1)
@@ -145,13 +173,15 @@ def main():
     key = story_key(story["genre"], story["premise"], story["substory"])
     script, pending_file = pending[key]
 
+    used = load_used()
     used.add(key)
     save_used(used)
 
-    USED_SCRIPTS_DIR.mkdir(parents=True, exist_ok=True)
-    used_path = USED_SCRIPTS_DIR / pending_file.name
+    used_genre_dir = USED_SCRIPTS_DIR / story["genre"]
+    used_genre_dir.mkdir(parents=True, exist_ok=True)
+    used_path = used_genre_dir / pending_file.name
     if used_path.exists():
-        used_path = USED_SCRIPTS_DIR / f"{pending_file.stem}-{used_path.stat().st_mtime_ns}{pending_file.suffix}"
+        used_path = used_genre_dir / f"{pending_file.stem}-{used_path.stat().st_mtime_ns}{pending_file.suffix}"
     pending_file.rename(used_path)
 
     subject = " ".join(f"{story['premise']} Specifically: {story['substory']}".split())

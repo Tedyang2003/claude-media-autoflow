@@ -5,10 +5,13 @@
 # container (exec), so start the stack first with: docker compose up -d
 #
 # Scripts: no LLM runs at generation time. Each video uses a pre-written
-# script from channel/scripts_pending/*.json (written by Claude via the
-# weekly research routine, or by hand) via --video-script, instead of
-# generating one locally through Ollama. If no story has a pending script
-# ready, this stops with an error - see channel/scripts_pending/README.md.
+# script from channel/scripts_pending/<genre>/*.json (written by Claude via
+# the weekly per-genre research routines, or by hand) via --video-script,
+# instead of generating one locally through Ollama. Before starting, this
+# checks how many scripts are actually available for the requested genre; if
+# fewer than the requested count, it asks (interactively, terminal only)
+# whether to generate the smaller available number instead of hard-failing
+# partway through a batch. See channel/scripts_pending/README.md.
 #
 # Background footage: run channel/process_footage.sh first to populate
 # storage/local_videos/vertical_sliced/ from your raw recordings in
@@ -39,6 +42,29 @@ cd "$(dirname "$0")/.."
 COUNT="${1:-12}"
 STOP_AT="${2:-video}"
 GENRE_FILTER="${3:-}"
+
+# Pre-flight: check how many stories are actually available before starting,
+# instead of discovering mid-batch that we run out and hard-failing partway
+# through. If fewer than requested, ask (interactively, only if this is a
+# real terminal) whether to generate what's available instead.
+AVAILABLE="$(docker compose exec -T api python channel/pick_topic.py --count $GENRE_FILTER)"
+SCOPE="${GENRE_FILTER:-any genre}"
+if [ "$AVAILABLE" -eq 0 ]; then
+  echo "No pre-written scripts available for $SCOPE. See channel/scripts_pending/README.md." >&2
+  exit 1
+elif [ "$AVAILABLE" -lt "$COUNT" ]; then
+  if [ -t 0 ]; then
+    echo "Only $AVAILABLE script(s) available for $SCOPE, but $COUNT were requested."
+    read -r -p "Generate $AVAILABLE instead? [y/N] " ANSWER
+    case "$ANSWER" in
+      [Yy]*) COUNT="$AVAILABLE" ;;
+      *) echo "Aborted."; exit 1 ;;
+    esac
+  else
+    echo "Only $AVAILABLE script(s) available for $SCOPE, but $COUNT were requested. Not running in a terminal, so aborting instead of prompting - pass a lower count or add more scripts." >&2
+    exit 1
+  fi
+fi
 
 for i in $(seq 1 "$COUNT"); do
   SUBJECT=""
