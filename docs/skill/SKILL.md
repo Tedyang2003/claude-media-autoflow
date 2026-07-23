@@ -127,6 +127,6 @@ Use background mode only if the agent platform cannot wait for a foreground proc
 
 - Support macOS and Windows only.
 - Use uv and the MoneyPrinterTurbo CLI only.
-- Do not start Docker, WebUI, or API services.
+- Do not start Docker or API services.
 - Do not run multiple video jobs concurrently.
 - Pass additional video requirements after `--`. Run `cli.py --help` once only when an unfamiliar option must be verified.
