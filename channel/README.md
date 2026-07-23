@@ -101,7 +101,16 @@ but they behave differently once exhausted:
 Finished videos are copied to `storage/output/` with a readable name:
 ```
 <genre>_<slug-of-subject>_<timestamp>.mp4
+<genre>_<slug-of-subject>_<timestamp>.jpg   (thumbnail)
 ```
+The thumbnail is just a frame grabbed ~1s into the video (subtitles always
+start at 0.00s, so that's while the hook caption is on screen) — no separate
+generation step. Shorts autoplay in the feed, so the thumbnail mostly only
+matters for your channel page and search, not for click-through in the main
+feed; this covers that at zero extra effort. If a batch is missing a
+thumbnail for a video, check the batch log for a "thumbnail extraction
+failed" warning — it doesn't stop the rest of the batch.
+
 (The raw per-task files also live in `storage/tasks/<uuid>/final-1.mp4`, but
 you shouldn't need to dig through those — `storage/output/` is the one to
 check.)

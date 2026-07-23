@@ -130,7 +130,10 @@ for i in $(seq 1 "$COUNT"); do
   echo "=== [$i/$COUNT] ($GENRE): $SUBJECT ==="
   echo "    background clip: $CLIP"
   echo "    voice: $VOICE"
-  OUTPUT="$(docker compose exec api python cli.py \
+  # Stream progress live instead of buffering silently, but still capture
+  # the full log (needed below to parse the final JSON result line).
+  RUN_LOG="$(mktemp)"
+  docker compose exec api python cli.py \
     --video-subject "$SUBJECT" \
     --video-script "$SCRIPT" \
     --video-aspect 9:16 \
@@ -142,8 +145,9 @@ for i in $(seq 1 "$COUNT"); do
     --voice-name "$VOICE" \
     --video-source local \
     --video-materials "$CLIP" \
-    --stop-at "$STOP_AT" 2>&1)"
-  echo "$OUTPUT"
+    --stop-at "$STOP_AT" 2>&1 | tee "$RUN_LOG"
+  OUTPUT="$(cat "$RUN_LOG")"
+  rm -f "$RUN_LOG"
 
   if [ "$STOP_AT" = "video" ]; then
     RESULT_LINE="$(echo "$OUTPUT" | tail -1)"
@@ -160,6 +164,22 @@ except Exception:
       docker compose exec api mkdir -p storage/output
       docker compose exec api cp "$VIDEO_PATH" "storage/output/$OUT_NAME"
       echo "    saved as: storage/output/$OUT_NAME"
+
+      # Thumbnail: grab a frame ~1s in, while the hook caption (subtitles
+      # always start at 0.00s) is on screen. Falls back to frame 0 for the
+      # rare video shorter than 1s. Best-effort - a failed extraction
+      # shouldn't fail the whole batch.
+      THUMB_NAME="${OUT_NAME%.mp4}.jpg"
+      if ! docker compose exec api ffmpeg -y -ss 1 -i "storage/output/$OUT_NAME" \
+          -frames:v 1 -q:v 2 "storage/output/$THUMB_NAME" >/dev/null 2>&1; then
+        docker compose exec api ffmpeg -y -ss 0 -i "storage/output/$OUT_NAME" \
+          -frames:v 1 -q:v 2 "storage/output/$THUMB_NAME" >/dev/null 2>&1 || true
+      fi
+      if docker compose exec -T api test -f "storage/output/$THUMB_NAME"; then
+        echo "    thumbnail: storage/output/$THUMB_NAME"
+      else
+        echo "    WARNING: thumbnail extraction failed" >&2
+      fi
     else
       echo "    WARNING: could not determine output video path to rename" >&2
     fi
