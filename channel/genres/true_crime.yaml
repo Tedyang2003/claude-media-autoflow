@@ -36,3 +36,13 @@ topics:
       - An aunt eventually reveals a relative was written out of every family record on purpose, decades before the match came back.
       - The lab flags the same unidentified profile against two other cold cases filed in different states.
       - The final identification doesn't match the family at all -- it matches someone who took that identity decades earlier.
+  - premise: A true crime podcast covering an unsolved disappearance gets an anonymous voicemail describing crime scene details that were never made public, left from a phone number tied to evidence destroyed years ago.
+    substories:
+      - Voice analysis puts the recording at only a few months old, even though the voice matches the missing person exactly.
+      - The same voicemail arrives again, word for word, an hour after the host uploads the episode about it.
+      - The carrier confirms the number has been billed and paid every month for a decade, with no account holder on file.
+  - premise: A storage unit goes up for auction after years of unpaid rent, and the winning bidder opens it to find it staged like someone still lives there, with food inside barely a week past its date.
+    substories:
+      - The rental paperwork lists a name that was reported missing the same month the unit was first leased.
+      - Facility footage shows the cash rent being paid by hand every month, but the camera never once catches a face.
+      - Taped inside a drawer, the buyer finds a spare key that opens the front door of their own house.

@@ -36,3 +36,13 @@ topics:
       - They find an identical unlisted clip already saved in the camera's memory, dated weeks before they ever installed it.
       - The clip's silence has one frame of buried audio, and slowing it down reveals a voice repeating their home address.
       - They swap the camera for a completely different brand, and the same clip still appears at the same time that night.
+  - premise: A woman opens her rideshare app one morning and finds a completed trip logged to her account from the night before, to an address that doesn't exist on any map.
+    substories:
+      - She calls the phone number left in the driver's notes, and it rings the phone sitting in her own hand.
+      - She replays the trip's recorded route out of curiosity, and it ends at the exact spot of a crash she survived years ago that nobody else remembers happening.
+      - Her card gets charged for the same ride a second time, except this time the trip status still says in progress, and it's moving toward her house.
+  - premise: A man realizes his reflection has started moving about half a second behind him, and every day the delay gets a little longer.
+    substories:
+      - He records himself in front of the mirror to prove it isn't in his head, and the footage shows the delay getting worse only in the seconds he isn't looking directly at the glass.
+      - He covers every mirror in the apartment, but the same lag starts showing up in the black screen of his turned off television.
+      - One morning his reflection doesn't catch up at all. It stays mid motion, still finishing a gesture he made a full minute earlier, waiting for him to leave the room first.
