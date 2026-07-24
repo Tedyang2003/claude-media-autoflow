@@ -104,3 +104,71 @@ unscripted premise in the pool.
   mystery?
 - If the story hinges on a spatial or visual distinction, will it still be
   parseable through audio narration alone (no visuals to lean on)?
+
+## Deeper research: liminal-through-audio, impossible missing-persons mechanisms, narrated pacing (2026-07-24)
+
+This run's research deliberately skipped re-covering "why creepypasta/uncanny
+works" (already established above) and went narrower on three specific gaps.
+
+**(a) How liminal/analog horror lands disorientation with no visual medium.**
+Analog horror leans heavily on sound design itself (tape hiss, static,
+distorted ambient tone) to carry the dread, and liminal-space writing more
+broadly works by making the *setting* disorienting before anything even
+happens: a corridor that doesn't lead where it should, a loop that returns to
+the same point, a stretched or distorted sense of scale, so the reader feels
+wrongness in the space itself ahead of any discrete event. The actionable
+translation for us, since we have neither sound design nor visuals, only
+narration: the wrongness has to be carried through *countable, trackable*
+physical details stated aloud (a number of turns, a number of doors, a named
+landmark recurring) rather than mood adjectives like "it felt off" or "the
+air felt wrong." An audience with zero visual reference can only track what's
+explicitly counted or named. This sharpens our existing pattern-then-fracture
+rule specifically for liminal premises: the "pattern" should be something
+countable (three lefts to the loading dock, the fourth floor button, the same
+red fire door), and the "fracture" should break that exact count or name, not
+a vague sense of wrongness, since a broken number is the one kind of "visual"
+detail that survives audio-only narration perfectly intact. Time-of-night
+specificity (the deadest hour of a graveyard shift, the exact minute) does
+the same job liminal fiction gets from "transitional" settings like dawn or
+the last day of a season: it's a concrete anchor the ear can hold onto.
+Source: [Liminal Spaces: Writing Horror in Places Between](https://cwesleyclough.wordpress.com/2025/10/06/liminal-spaces-writing-horror-in-places-between/), [Writing the In-Between: Liminality, Time Distortion, and the Architecture of Fear](https://www.gilliamwritersgroup.com/blog/writing-the-in-between-liminality-time-distortion-and-the-architecture-of-fear), [Analog Horror | Aesthetics Wiki](https://aesthetics.fandom.com/wiki/Analog_Horror), [What Is Liminal Horror? | Cafe Crashdown](https://cafecrashdown.com/liminal-horror/)
+
+**(b) Concrete impossible-element mechanisms for missing-persons horror.**
+Two tropes map directly onto what we need. "Missing Time" is the mechanism
+where a person's life visibly jumps, at work one moment and home the next,
+with no memory of the interval, used across fiction for anything from
+possession to abduction; it's the exact shape of our existing "no memory of
+ever being gone" substory. "Changeling" folklore (a substitute swapped in for
+the real, taken person, indistinguishable on the surface) is the mechanism
+behind exact-duplicate-return stories and doppelganger horror generally,
+which draws its dread from paranoia (nobody else can tell, or worse, nobody
+else cares) rather than from a chase or a monster. The craft lesson for our
+pool: the impossible element needs to be ONE undeniable, singular fact (zero
+memory of three years, an old key that still fits a door it has no right to
+fit, a healed injury that comes back unhealed) rather than a pile of
+suspicious-but-explainable clues, since a pile of clues is what turns the
+story back into true_crime's ambiguous procedural territory instead of
+horror's flatly impossible territory. Source: [Missing Time - TV Tropes](https://tvtropes.org/pmwiki/pmwiki.php/Main/MissingTime), [Changeling - TV Tropes](https://tvtropes.org/pmwiki/pmwiki.php/Main/Changeling)
+
+**(c) Pacing/hook notes specific to narrated (not visual) short-form horror.**
+Beyond the curiosity-gap hook already in horror.yaml, short-form horror
+guidance breaks the runtime into a build-up phase that establishes a
+repeated, slightly-off pattern, and a turn/reveal phase that reframes what
+came before, which lines up with our existing 4-beat structure (CONTEXT
+plus early PAYOFF as the build, late PAYOFF plus LOOP as the turn). The one
+addition worth banking: several sources note pacing and delivery cadence
+(a pause before the reveal, short clipped phrasing at the turn versus longer
+sentences during the mundane setup) matter as much as word choice for
+suspense. We don't control TTS delivery directly, but we can encode cadence
+into the script text itself: keep the pattern-establishing sentences a
+little longer and more matter-of-fact, then drop to short, blunt sentences
+right at each escalation beat and especially the LOOP line, so the sentence
+rhythm itself does the work a pause or vocal shift would do in a
+performed reading. Source: [The short-form scare: writing horror for TikTok/Shorts](https://thelittlehouseofhorrors.com/the-short-form-scare-a-guide-for-students-for-writing-horror-for-tiktok-and-youtube-shorts/)
+
+**How this changed this run's approach:** the liminal and missing-person
+scripts below lean on one countable/trackable detail each (a turn count, a
+floor number, a key, a specific memory gap) rather than atmosphere alone, and
+every script written this run tightens toward short, blunt sentences at each
+escalation beat and the final LOOP line specifically, rather than spreading
+the reveal across a longer sentence.

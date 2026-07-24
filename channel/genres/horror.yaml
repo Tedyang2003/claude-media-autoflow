@@ -85,3 +85,13 @@ topics:
       - She's still using her old apartment key, and it still works, even though someone else has lived there for two years.
       - She doesn't recognize anyone who's changed since she vanished, but she remembers specific details about their lives from after she disappeared.
       - Her family finally approaches her, and she has no memory of ever being gone at all, insisting it's still the day she disappeared.
+  - premise: A man wakes up every morning to small evidence that his body did things overnight he has no memory of doing.
+    substories:
+      - His phone shows a text sent to a number he doesn't recognize at 3am, three words long, and the reply just says "again."
+      - His shoes are wet with mud every morning even though he never left the apartment, and the mud is always tracked toward the door, never away from it.
+      - He starts locking himself in with a chain he installs himself, and one morning he wakes up to find the chain unhooked from the inside and hung neatly back on its hook.
+  - premise: A woman starts getting texts from a saved contact she has no memory of ever adding, who talks like they've known her for years.
+    substories:
+      - The contact predicts the exact words of a conversation she's about to have with a coworker, sent to her ten minutes before it happens.
+      - She deletes the contact and blocks the number, and the same messages start arriving from three people already in her phone that she's known her whole life.
+      - She finally calls the number back out of anger, and her own voicemail greeting picks up, except it's not the one she recorded.
