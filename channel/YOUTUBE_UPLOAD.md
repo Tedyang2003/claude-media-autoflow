@@ -1,7 +1,7 @@
 # Uploading to YouTube - one-time setup
 
 `channel/upload_youtube.py` uploads videos from
-`storage/upload_collection/evaluated/` to your YouTube channel via the
+`channel/upload_collection/evaluated/` to your YouTube channel via the
 YouTube Data API v3. This needs a one-time Google Cloud setup and a
 one-time browser authorization before it can run unattended.
 
@@ -45,7 +45,7 @@ uv sync --extra youtube
 ```bash
 uv run --extra youtube python channel/upload_youtube.py
 ```
-If `storage/upload_collection/evaluated/` has anything in it, this opens a
+If `channel/upload_collection/evaluated/` has anything in it, this opens a
 browser window asking you to log into the Google account that owns your
 channel and grant upload access. Approve it. A refresh token gets cached at
 `channel/.state/youtube_token.json` (also gitignored) so future runs don't

@@ -99,17 +99,19 @@ but they behave differently once exhausted:
 ## 4. Where output lands
 
 Each finished video gets its own folder in
-`storage/upload_collection/produced/<genre>_<slug-of-subject>_<timestamp>/`:
+`channel/upload_collection/produced/<genre>_<slug-of-subject>_<timestamp>/`:
 ```
 video.mp4
 thumbnail.jpg
-script.json   {"genre": ..., "subject": ..., "script": ...}
+script.json   {"genre": ..., "subject": ..., "youtube_title": ..., "youtube_tags": [...], "script": ...}
 ```
 Everything about one video (the render, its thumbnail, and the exact script
 that generated it) stays bundled in that one folder as it moves through the
-pipeline — nothing needs a separate lookup elsewhere.
+pipeline — nothing needs a separate lookup elsewhere. This folder is
+gitignored (it's large binary media, not source) — it only ever exists
+locally.
 
-`storage/upload_collection/` is the whole publishing pipeline, staged as
+`channel/upload_collection/` is the whole publishing pipeline, staged as
 four folders, each holding one subfolder per video:
 - **`produced/`** — `generate.sh` drops every finished video's folder here.
   Nothing else writes here automatically.
@@ -123,16 +125,20 @@ four folders, each holding one subfolder per video:
 Moving a video from `produced/` to `evaluated/` is a manual step (drag the
 folder over) — that's the one review gate that isn't automated.
 
-The thumbnail is just a frame grabbed ~1s into the video (subtitles always
-start at 0.00s, so that's while the hook caption is on screen) — no separate
-generation step. Shorts autoplay in the feed, so the thumbnail mostly only
-matters for your channel page and search, not for click-through in the main
-feed; this covers that at zero extra effort. If a batch is missing a
-thumbnail for a video, check the batch log for a "thumbnail extraction
-failed" warning — it doesn't stop the rest of the batch.
+The thumbnail is a branded "social post" card (`channel/make_thumbnail.py`)
+composited on top of a frame grabbed ~1s into the video (subtitles always
+start at 0.00s, so that's while the hook caption is on screen) — channel
+avatar, name, verified badge, the video's title, and a like/comment/share
+row, styled like the popular Reddit-story-channel thumbnail template.
+Branding comes from `channel/profiles/<genre>/profile.json` (see that
+folder) — if a genre has no profile set up yet, `make_thumbnail.py` falls
+back to the plain frame instead of failing the batch. If a batch is
+missing a thumbnail for a video, check the batch log for a "thumbnail
+extraction failed" or "thumbnail card generation failed" warning — either
+way it doesn't stop the rest of the batch.
 
 (The raw per-task files also live in `storage/tasks/<uuid>/final-1.mp4`, but
-you shouldn't need to dig through those — `storage/upload_collection/` is
+you shouldn't need to dig through those — `channel/upload_collection/` is
 the one to check.)
 
 ## 5. Adding new stories and scripts to the pool

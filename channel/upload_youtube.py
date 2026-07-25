@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Uploads videos from storage/upload_collection/evaluated/<folder>/ to
+Uploads videos from channel/upload_collection/evaluated/<folder>/ to
 YouTube via the YouTube Data API v3. Title and tags come straight from
 each folder's script.json (written by whoever wrote the script - it has
 full story context, so it writes real metadata instead of a title
@@ -15,7 +15,7 @@ Each video folder (see channel/README.md section 4) has:
     script.json   {"genre": ..., "subject": ..., "youtube_title": ..., "youtube_tags": [...], "script": ...}
 
 On a successful upload, the folder is moved to
-storage/upload_collection/posted/ and script.json gets youtube_video_id/
+channel/upload_collection/posted/ and script.json gets youtube_video_id/
 youtube_url/privacy_status fields appended. On failure, the folder is
 moved back to evaluated/ so the next run retries it - nothing is lost or
 half-uploaded silently.
@@ -67,7 +67,7 @@ except ImportError:
     sys.exit(1)
 
 CHANNEL_DIR = Path(__file__).resolve().parent
-COLLECTION_DIR = CHANNEL_DIR.parent / "storage" / "upload_collection"
+COLLECTION_DIR = CHANNEL_DIR / "upload_collection"
 EVALUATED_DIR = COLLECTION_DIR / "evaluated"
 POSTING_DIR = COLLECTION_DIR / "posting"
 POSTED_DIR = COLLECTION_DIR / "posted"

@@ -178,15 +178,15 @@ except Exception:
 
     if [ -n "$VIDEO_PATH" ]; then
       SLUG="$(echo "$SUBJECT" | tr '[:upper:]' '[:lower:]' | tr -cs 'a-z0-9' '-' | cut -c1-50 | sed 's/-*$//')"
-      # storage/upload_collection/ is the whole publishing pipeline, staged
+      # channel/upload_collection/ is the whole publishing pipeline, staged
       # as produced -> evaluated -> posting -> posted. Each video gets its
       # own folder (video + thumbnail + script.json bundled together) that
       # moves through those stages as one unit - generate.sh only ever
       # writes into produced/; moving a folder to the next stage (or a
       # future upload tool consuming it) happens after.
       VIDEO_DIR_NAME="${GENRE}_${SLUG}_$(date +%Y%m%d_%H%M%S)"
-      VIDEO_DIR="storage/upload_collection/produced/$VIDEO_DIR_NAME"
-      docker compose exec api mkdir -p "$VIDEO_DIR" storage/upload_collection/evaluated storage/upload_collection/posting storage/upload_collection/posted
+      VIDEO_DIR="channel/upload_collection/produced/$VIDEO_DIR_NAME"
+      docker compose exec api mkdir -p "$VIDEO_DIR" channel/upload_collection/evaluated channel/upload_collection/posting channel/upload_collection/posted
       docker compose exec api cp "$VIDEO_PATH" "$VIDEO_DIR/video.mp4"
       echo "    saved as: $VIDEO_DIR/video.mp4"
 
@@ -217,18 +217,29 @@ with open('$VIDEO_DIR/script.json', 'w', encoding='utf-8') as f:
 "
 
       # Thumbnail: grab a frame ~1s in, while the hook caption (subtitles
-      # always start at 0.00s) is on screen. Falls back to frame 0 for the
-      # rare video shorter than 1s. Best-effort - a failed extraction
-      # shouldn't fail the whole batch.
+      # always start at 0.00s) is on screen, then composite the branded
+      # "social post" card (channel/make_thumbnail.py) on top of it using
+      # this video's title. Falls back to frame 0 for the rare video
+      # shorter than 1s. Best-effort throughout - a failed extraction or
+      # card generation shouldn't fail the whole batch, and make_thumbnail.py
+      # itself falls back to the plain frame if no profile exists yet for
+      # this genre (see channel/profiles/<Genre>/profile.json).
+      FRAME_TMP="$VIDEO_DIR/_frame.jpg"
       if ! docker compose exec api ffmpeg -y -ss 1 -i "$VIDEO_DIR/video.mp4" \
-          -frames:v 1 -q:v 2 "$VIDEO_DIR/thumbnail.jpg" >/dev/null 2>&1; then
+          -frames:v 1 -q:v 2 "$FRAME_TMP" >/dev/null 2>&1; then
         docker compose exec api ffmpeg -y -ss 0 -i "$VIDEO_DIR/video.mp4" \
-          -frames:v 1 -q:v 2 "$VIDEO_DIR/thumbnail.jpg" >/dev/null 2>&1 || true
+          -frames:v 1 -q:v 2 "$FRAME_TMP" >/dev/null 2>&1 || true
       fi
-      if docker compose exec -T api test -f "$VIDEO_DIR/thumbnail.jpg"; then
-        echo "    thumbnail: $VIDEO_DIR/thumbnail.jpg"
+      if docker compose exec -T api test -f "$FRAME_TMP"; then
+        if docker compose exec -T api python channel/make_thumbnail.py \
+            "$FRAME_TMP" "$GENRE" "$TITLE" "$VIDEO_DIR/thumbnail.jpg"; then
+          echo "    thumbnail: $VIDEO_DIR/thumbnail.jpg"
+        else
+          echo "    WARNING: thumbnail card generation failed" >&2
+        fi
+        docker compose exec -T api rm -f "$FRAME_TMP"
       else
-        echo "    WARNING: thumbnail extraction failed" >&2
+        echo "    WARNING: thumbnail frame extraction failed" >&2
       fi
     else
       echo "    WARNING: could not determine output video path to rename" >&2
