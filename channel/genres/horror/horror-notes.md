@@ -172,3 +172,64 @@ floor number, a key, a specific memory gap) rather than atmosphere alone, and
 every script written this run tightens toward short, blunt sentences at each
 escalation beat and the final LOOP line specifically, rather than spreading
 the reveal across a longer sentence.
+
+## Research: three distinct missing-persons mechanisms, and audio-horror pacing craft (2026-07-25)
+
+Note: the pending script pool was found empty at the start of this run (all
+33 premise/substory combos in horror.yaml unscripted), not just thin, so this
+run treated the full pool as backlog rather than only new entries. Research
+this run deliberately skipped re-covering ground from 07-23/07-24 (uncanny
+vs. monster, liminal disorientation via countable detail, missing time,
+changeling, general pacing) and went narrower on two specific follow ups.
+
+**Three separate impossible-element mechanisms for missing-persons horror,
+not two.** 07-24 logged "missing time" (a memory gap during otherwise
+normal-feeling duration) and "changeling" (an indistinguishable substitute
+swapped in for the real person) as the two available mechanisms. Digging
+further surfaces a third, genuinely distinct one: **time-slip** (the Rip Van
+Winkle mechanism, where a person's subjective sense of duration flatly
+mismatches the time that actually passed, most simply used when the returned
+person still insists it's the day they vanished, references appointments and
+events from that exact week as upcoming, and reacts to now-old changes as if
+they just happened). Time-slip differs from missing time because there's no
+blank gap: the person has a continuous, confident, wrong sense of when "now"
+is, which plays as more actively unsettling in dialogue than a blank "I don't
+remember" would. There's also a fourth angle worth naming separately from
+changeling: **duplication/bilocation** (nothing is swapped in, the missing
+person's own ordinary belongings or access, a key, a lock, a signature, keep
+working or keep existing somewhere they provably shouldn't, without anyone
+claiming to be a copy). The distinguishing craft question for picking between
+these three for a given substory: is the wrongness in what the person
+*believes* (time-slip), in what they *don't remember* (missing time), or in
+what still impossibly *works or exists* around them (duplication)? Source:
+[Missing Time - TV Tropes](https://tvtropes.org/pmwiki/pmwiki.php/Main/MissingTime),
+[Timeslip (Series) - TV Tropes](https://tvtropes.org/pmwiki/pmwiki.php/Series/Timeslip),
+[Time-Slip - Wikipedia](https://en.wikipedia.org/wiki/Time-Slip),
+[Doppelgänger - TV Tropes](https://tvtropes.org/pmwiki/pmwiki.php/Main/Doppelganger),
+[Doppelmerger - TV Tropes](https://tvtropes.org/pmwiki/pmwiki.php/Main/Doppelmerger)
+
+**Audio-only horror craft, from horror podcast writing (Knifepoint Horror and
+similar).** The named suspense tools (a ticking clock, a creaking floorboard,
+sudden silence) are consistently *stated sensory facts* the narrator names
+aloud, not moods described in the abstract, which confirms rather than
+replaces the 07-24 countable/named-detail rule for liminal premises, and
+extends it to non-liminal premises too: any beat meant to land dread should
+be a specific named sound, number, or object, never just "something felt
+wrong." The other actionable idea is a pacing metaphor, sprint, jog, then
+pause, for varying rhythm deliberately rather than by feel. We can't control
+TTS delivery (no pauses, no whisper), but we can encode the metaphor directly
+into sentence length: a slightly longer, matter-of-fact sentence right before
+an escalation beat (the "held breath"), then a short, blunt sentence for the
+beat itself. This matches style_base's existing sentence-variance instruction
+and didn't require any change to horror.yaml's tone or hook_style fields,
+since it confirms an existing rule rather than surfacing a new one. Source:
+[Crafting Darkness: Captivating Audio Horror Writing](https://11thhouraudio.com/learn/writing/audio-horror-writing/),
+[Podcast Storytelling Techniques](https://podcastingauthority.com/podcast-storytelling-techniques/)
+
+**How this changed this run's approach:** each of the 5 scripts written this
+run was assigned exactly one of the three missing-persons/uncanny mechanisms
+above (never blended), keeps its single escalation detail numeric or named
+(a turn count, a number of minutes, a floor number, seconds of mirror delay)
+rather than atmospheric, and places a longer setup sentence immediately
+before each escalation beat and a short one for the beat itself, per the
+sprint/jog/pause idea.
