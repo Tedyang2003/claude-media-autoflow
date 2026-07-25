@@ -218,7 +218,12 @@ def correct(subtitle_file, video_script):
         else:
             combined_subtitle = subtitle_line
             start_time = subtitle_items[subtitle_index][1].split(" --> ")[0]
-            end_time = subtitle_items[subtitle_index][1].split(" --> ")[1]
+            # Kept separate from `end_time` below: if the greedy combine
+            # loop fails to find a good enough match, we fall back to this
+            # single segment's own timing rather than whatever `end_time`
+            # drifted to during the failed attempt.
+            original_end_time = subtitle_items[subtitle_index][1].split(" --> ")[1]
+            end_time = original_end_time
             next_subtitle_index = subtitle_index + 1
 
             while next_subtitle_index < len(subtitle_items):
@@ -244,21 +249,35 @@ def correct(subtitle_file, video_script):
                     )
                 )
                 corrected = True
+                script_index += 1
+                subtitle_index = next_subtitle_index
             else:
+                # similarity() length-normalizes by max(len(a), len(b)), so
+                # for a short script_line the loop above can keep growing
+                # combined_subtitle indefinitely - each longer, still-
+                # unrelated combination scores higher purely because the
+                # denominator inflates faster than the edit distance does
+                # (e.g. Whisper transcribing "eleven" as "11": the combine
+                # loop kept absorbing unrelated segments before finally
+                # giving up). Since the combination didn't actually help,
+                # don't inherit its drifted end_time or advanced index -
+                # fall back to a plain 1:1 correction against just this one
+                # original segment, so a single mismatched word can't
+                # stretch its caption across several unrelated seconds or
+                # throw off every subtitle timing after it.
                 logger.warning(
                     f"Mismatch - Script: {script_line}, Subtitle: {combined_subtitle}"
                 )
                 new_subtitle_items.append(
                     (
                         len(new_subtitle_items) + 1,
-                        f"{start_time} --> {end_time}",
+                        f"{start_time} --> {original_end_time}",
                         script_line,
                     )
                 )
                 corrected = True
-
-            script_index += 1
-            subtitle_index = next_subtitle_index
+                script_index += 1
+                subtitle_index += 1
 
     # Process the remaining lines of the script.
     while script_index < len(script_lines):
