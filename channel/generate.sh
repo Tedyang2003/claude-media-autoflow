@@ -263,19 +263,26 @@ with open('$VIDEO_DIR/script.json', 'w', encoding='utf-8') as f:
         echo "    WARNING: thumbnail frame extraction failed" >&2
       fi
 
-      # Title intro: prepend the same thumbnail card, held on screen while
-      # the same TTS voice narrates the title out loud, before cutting to
-      # the story (channel/make_title_intro.py). Depends on thumbnail.jpg
-      # existing, so only runs if the thumbnail step above actually
-      # produced one. Best-effort - a failure here leaves video.mp4 as the
-      # plain render (make_title_intro.py never touches it until the
-      # combined result is fully built) rather than failing the batch.
-      if docker compose exec -T api test -f "$VIDEO_DIR/thumbnail.jpg"; then
-        if docker compose exec -T api python channel/make_title_intro.py "$VIDEO_DIR"; then
+      # Title intro: prepend the same branded card overlaid on *moving*
+      # background footage (not a frozen frame) while the same TTS voice
+      # narrates the title out loud, before cutting to the story
+      # (channel/make_title_intro.py). Reuses the same pre-caption
+      # combined-video source as the thumbnail step above, trimmed to the
+      # title audio's length, so the card sits over real gameplay motion
+      # instead of a still image - and still never shows the story's own
+      # captions bleeding in underneath. Needs $COMBINED_VIDEO_PATH, which
+      # only exists when cli.py's result JSON included it. Best-effort - a
+      # failure here leaves video.mp4 as the plain render (make_title_intro.py
+      # never touches it until the combined result is fully built) rather
+      # than failing the batch.
+      if [ -n "$COMBINED_VIDEO_PATH" ]; then
+        if docker compose exec -T api python channel/make_title_intro.py "$VIDEO_DIR" "$COMBINED_VIDEO_PATH"; then
           echo "    title intro: added"
         else
           echo "    WARNING: title intro generation failed, video has no intro" >&2
         fi
+      else
+        echo "    WARNING: no combined_videos path from cli.py, skipping title intro" >&2
       fi
     else
       echo "    WARNING: could not determine output video path to rename" >&2

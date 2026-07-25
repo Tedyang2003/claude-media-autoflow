@@ -12,8 +12,14 @@ no profile exists for a genre yet, falls back to a plain frame with no
 card (same behavior generate.sh had before this script existed) rather
 than failing the batch.
 
+build_card_overlay() (just the transparent card graphic, no background)
+is also used by channel/make_title_intro.py to overlay the same card on
+top of moving footage for the title-card intro, instead of a static
+frame - the JPG this script produces is only for the actual YouTube
+thumbnail slot, which does need to be a still image.
+
 Usage:
-    python make_thumbnail.py <frame.jpg> <genre> <youtube_title> <output.jpg>
+    python make_thumbnail.py <frame.jpg> <genre> <youtube_title> <output.jpg> [overlay_output.png]
 """
 import json
 import sys
@@ -87,15 +93,14 @@ def _draw_icon(draw: ImageDraw.ImageDraw, glyph: str, cx: float, cy: float, size
     draw.text((cx, cy), glyph, font=icon_font, fill=color, anchor="mm")
 
 
-def make_thumbnail(frame_path: str, genre: str, youtube_title: str, output_path: str) -> None:
-    canvas = Image.open(frame_path).convert("RGB").resize(CANVAS_SIZE)
+def build_card_overlay(genre: str, youtube_title: str) -> Image.Image | None:
+    """Returns the card as a standalone transparent RGBA image (full
+    CANVAS_SIZE, card positioned the same as when composited onto a frame),
+    or None if no profile exists yet for this genre. Contains no background
+    of its own - callers composite or overlay it onto whatever they have."""
     profile = _load_profile(genre)
-
     if profile is None:
-        # No branding set up for this genre yet - ship the plain frame
-        # rather than failing the batch over missing profile assets.
-        canvas.save(output_path, quality=92)
-        return
+        return None
 
     title_font = ImageFont.truetype(str(TITLE_FONT_PATH), 58)
     name_font = ImageFont.truetype(str(BODY_FONT_PATH), 40)
@@ -187,19 +192,42 @@ def make_thumbnail(frame_path: str, genre: str, youtube_title: str, output_path:
         (share_x + icon_size + 12, y + 2), share_label, font=small_font, fill=(60, 60, 60)
     )
 
+    return overlay
+
+
+def make_thumbnail(
+    frame_path: str,
+    genre: str,
+    youtube_title: str,
+    output_path: str,
+    overlay_output_path: str | None = None,
+) -> None:
+    canvas = Image.open(frame_path).convert("RGB").resize(CANVAS_SIZE)
+    overlay = build_card_overlay(genre, youtube_title)
+
+    if overlay is None:
+        # No branding set up for this genre yet - ship the plain frame
+        # rather than failing the batch over missing profile assets.
+        canvas.save(output_path, quality=92)
+        return
+
+    if overlay_output_path:
+        overlay.save(overlay_output_path)
+
     composited = Image.alpha_composite(canvas.convert("RGBA"), overlay)
     composited.convert("RGB").save(output_path, quality=92)
 
 
 def main() -> None:
-    if len(sys.argv) != 5:
+    if len(sys.argv) not in (5, 6):
         print(
-            "usage: make_thumbnail.py <frame.jpg> <genre> <youtube_title> <output.jpg>",
+            "usage: make_thumbnail.py <frame.jpg> <genre> <youtube_title> <output.jpg> [overlay_output.png]",
             file=sys.stderr,
         )
         sys.exit(1)
     frame_path, genre, youtube_title, output_path = sys.argv[1:5]
-    make_thumbnail(frame_path, genre, youtube_title, output_path)
+    overlay_output_path = sys.argv[5] if len(sys.argv) == 6 else None
+    make_thumbnail(frame_path, genre, youtube_title, output_path, overlay_output_path)
 
 
 if __name__ == "__main__":
