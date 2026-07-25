@@ -26,6 +26,15 @@ PROFILES_DIR = CHANNEL_DIR / "profiles"
 FONT_DIR = CHANNEL_DIR.parent / "resource" / "fonts"
 TITLE_FONT_PATH = FONT_DIR / "Fredoka-Bold.ttf"
 BODY_FONT_PATH = FONT_DIR / "BeVietnamPro-Bold.ttf"
+# Material Icons (Apache License 2.0) - downloaded from Google Fonts, vendored
+# here the same way Fredoka-Bold.ttf is. Rendered as font glyphs instead of
+# hand-drawn PIL primitives, which look jagged/crude at this size - actual
+# icon glyphs get the same anti-aliasing as any other text.
+ICON_FONT_PATH = FONT_DIR / "MaterialIcons-Regular.ttf"
+ICON_FAVORITE = ""  # heart
+ICON_COMMENT = ""  # mode_comment
+ICON_SHARE = ""
+ICON_VERIFIED = ""  # badge + checkmark in one glyph
 
 CANVAS_SIZE = (1080, 1920)
 CARD_MARGIN_X = 48
@@ -73,54 +82,9 @@ def _circle_mask(size: int) -> Image.Image:
     return mask
 
 
-def _draw_verified_badge(draw: ImageDraw.ImageDraw, cx: int, cy: int, r: int) -> None:
-    draw.ellipse((cx - r, cy - r, cx + r, cy + r), fill=VERIFIED_BLUE)
-    draw.line(
-        [(cx - r * 0.5, cy), (cx - r * 0.1, cy + r * 0.4), (cx + r * 0.55, cy - r * 0.4)],
-        fill="white",
-        width=max(2, int(r * 0.28)),
-        joint="curve",
-    )
-
-
-def _draw_heart(draw: ImageDraw.ImageDraw, cx: int, cy: int, size: int, color) -> None:
-    r = size // 3
-    draw.ellipse((cx - r * 2, cy - r, cx, cy + r), fill=color)
-    draw.ellipse((cx, cy - r, cx + r * 2, cy + r), fill=color)
-    draw.polygon(
-        [(cx - r * 2, cy), (cx + r * 2, cy), (cx, cy + r * 3)],
-        fill=color,
-    )
-
-
-def _draw_comment_icon(draw: ImageDraw.ImageDraw, x: int, y: int, w: int, h: int, color) -> None:
-    draw.rounded_rectangle((x, y, x + w, y + h), radius=h // 3, outline=color, width=5)
-    tail = [(x + w * 0.2, y + h), (x + w * 0.2, y + h * 1.35), (x + w * 0.45, y + h)]
-    draw.polygon(tail, fill=color)
-
-
-def _draw_share_icon(draw: ImageDraw.ImageDraw, x: int, y: int, size: int, color) -> None:
-    # Upward arrow over an open-top tray - the classic share/export glyph.
-    cx = x + size / 2
-    shaft_top = y
-    shaft_bottom = y + size * 0.56
-    draw.line([(cx, shaft_top), (cx, shaft_bottom)], fill=color, width=6)
-    head_w = size * 0.26
-    draw.polygon(
-        [
-            (cx - head_w, shaft_top + head_w),
-            (cx + head_w, shaft_top + head_w),
-            (cx, shaft_top),
-        ],
-        fill=color,
-    )
-    tray_top = y + size * 0.68
-    draw.line(
-        [(x, tray_top), (x, y + size), (x + size, y + size), (x + size, tray_top)],
-        fill=color,
-        width=6,
-        joint="curve",
-    )
+def _draw_icon(draw: ImageDraw.ImageDraw, glyph: str, cx: float, cy: float, size: int, color) -> None:
+    icon_font = ImageFont.truetype(str(ICON_FONT_PATH), size)
+    draw.text((cx, cy), glyph, font=icon_font, fill=color, anchor="mm")
 
 
 def make_thumbnail(frame_path: str, genre: str, youtube_title: str, output_path: str) -> None:
@@ -192,7 +156,11 @@ def make_thumbnail(frame_path: str, genre: str, youtube_title: str, output_path:
     draw.text((name_x, name_y), channel_name, font=name_font, fill=(20, 20, 20))
     if profile.get("verified"):
         name_width = name_font.getlength(channel_name)
-        _draw_verified_badge(draw, int(name_x + name_width + 30), y + AVATAR_DIAMETER // 2, 18)
+        _draw_icon(
+            draw, ICON_VERIFIED,
+            name_x + name_width + 30, y + AVATAR_DIAMETER // 2,
+            40, VERIFIED_BLUE,
+        )
 
     y += header_height + 28
     for line in title_lines:
@@ -201,11 +169,12 @@ def make_thumbnail(frame_path: str, genre: str, youtube_title: str, output_path:
 
     y += 28
     icon_size = 44
-    _draw_heart(draw, content_x + icon_size // 2, y + icon_size // 2, icon_size, (230, 30, 60))
+    icon_cy = y + icon_size // 2
+    _draw_icon(draw, ICON_FAVORITE, content_x + icon_size // 2, icon_cy, icon_size, (230, 30, 60))
     draw.text((content_x + icon_size + 14, y + 2), "99+", font=small_font, fill=(60, 60, 60))
 
     comment_x = content_x + icon_size + 14 + int(small_font.getlength("99+")) + 44
-    _draw_comment_icon(draw, comment_x, y, icon_size, icon_size - 8, (90, 90, 90))
+    _draw_icon(draw, ICON_COMMENT, comment_x + icon_size // 2, icon_cy, icon_size, (90, 90, 90))
     draw.text(
         (comment_x + icon_size + 14, y + 2), "99+", font=small_font, fill=(60, 60, 60)
     )
@@ -213,7 +182,7 @@ def make_thumbnail(frame_path: str, genre: str, youtube_title: str, output_path:
     share_label = "share"
     share_text_width = int(small_font.getlength(share_label))
     share_x = CARD_MARGIN_X + card_width - CARD_PADDING - share_text_width - icon_size - 12
-    _draw_share_icon(draw, share_x, y - 4, icon_size, (60, 60, 60))
+    _draw_icon(draw, ICON_SHARE, share_x + icon_size // 2, icon_cy, icon_size, (60, 60, 60))
     draw.text(
         (share_x + icon_size + 12, y + 2), share_label, font=small_font, fill=(60, 60, 60)
     )
