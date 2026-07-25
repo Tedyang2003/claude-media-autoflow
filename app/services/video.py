@@ -1127,10 +1127,12 @@ def generate_video(
                 size=size,
             )
         else:
-            size = (
-                int(max_width),
-                clip_h,
-            )
+            # Match the other two branches above: create at width-constrained,
+            # height-auto size and trust the clip's real rendered height,
+            # instead of forcing the pre-estimated clip_h. On multi-line
+            # subtitles (especially with a thick stroke), that estimate runs
+            # short, and MoviePy silently crops whatever falls past it -
+            # cutting off the bottom of the last line.
             _clip = TextClip(
                 text=wrapped_txt,
                 font=font_path,
@@ -1140,7 +1142,7 @@ def generate_video(
                 stroke_color=params.stroke_color,
                 stroke_width=params.stroke_width,
                 interline=interline,
-                size=size,
+                size=(int(max_width), None),
                 text_align="center",
                 margin=(0, text_clip_margin_y),
             )
