@@ -1,15 +1,15 @@
 # Pre-written scripts
 
 Each file here is one ready-to-render script for a specific (genre, premise,
-substory) combination from `channel/genres/*.yaml`. `pick_topic.py` only
-picks stories that have a matching file here — no LLM runs at generation
-time, so script quality/instruction-following depends entirely on whatever
-wrote these files (currently: Claude, via the weekly per-genre research
-routines or by hand — not the local Ollama model).
+substory) combination from `channel/genres/<genre>/<genre>.yaml`.
+`pick_topic.py` only picks stories that have a matching file here — no LLM
+runs at generation time, so script quality/instruction-following depends
+entirely on whatever wrote these files (currently: Claude, via the weekly
+per-genre research routines or by hand — not the local Ollama model).
 
 ## Folder layout
 
-One subfolder per genre, matching `channel/genres/<genre>.yaml`:
+One subfolder per genre, matching `channel/genres/<genre>/<genre>.yaml`:
 
 ```
 channel/scripts_pending/
@@ -37,7 +37,7 @@ One JSON file per script, filename doesn't matter (a slug is fine):
 ```json
 {
   "genre": "horror",
-  "premise": "exact premise text, must match a topic.premise in channel/genres/horror.yaml",
+  "premise": "exact premise text, must match a topic.premise in channel/genres/horror/horror.yaml",
   "substory": "exact substory text, must match one of that topic's substories",
   "youtube_title": "a real, ready-to-publish YouTube title for this specific story",
   "script": "the full finished narration script as a single string"
@@ -45,7 +45,7 @@ One JSON file per script, filename doesn't matter (a slug is fine):
 ```
 
 `genre` + `premise` + `substory` together must exactly match an existing
-entry in `channel/genres/*.yaml` — that's how `pick_topic.py` links a
+entry in `channel/genres/<genre>/<genre>.yaml` — that's how `pick_topic.py` links a
 pre-written script back to its story metadata (voice, tracking key, etc.).
 If they don't match anything, the file is silently ignored.
 

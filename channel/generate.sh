@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Batch-generates vertical Shorts using the genre/topic/substory pool in
-# channel/genres/*.yaml, narrated over rotating gameplay background clips,
+# channel/genres/<genre>/*.yaml, narrated over rotating gameplay background clips,
 # via the dockerized MoneyPrinterTurbo CLI. Uses the already-running api
 # container (exec), so start the stack first with: docker compose up -d
 #
@@ -20,7 +20,7 @@
 # The clip pool resets once exhausted (tracked in channel/.state/used_clips.json).
 #
 # Content: each video picks a random not-yet-used (genre, topic, substory)
-# combination from channel/genres/*.yaml via channel/pick_topic.py, so no
+# combination from channel/genres/<genre>/*.yaml via channel/pick_topic.py, so no
 # story ever repeats (tracked in channel/.state/used_stories.json). Once the
 # pool is exhausted, pick_topic.py exits with an error instead of repeating -
 # add more stories (weekly routine PR, or by hand) to keep generating.

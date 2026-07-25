@@ -173,9 +173,10 @@ When a PR shows up:
 Merging on GitHub alone does **not** update your local files — you have to
 pull.
 
-You can also add premises or scripts by hand — edit `channel/genres/<genre>.yaml`
-for premises (each topic has a `premise` and a list of `substories`), or drop
-a matching JSON file into `channel/scripts_pending/<genre>/` for a script.
+You can also add premises or scripts by hand — edit
+`channel/genres/<genre>/<genre>.yaml` for premises (each topic has a
+`premise` and a list of `substories`), or drop a matching JSON file into
+`channel/scripts_pending/<genre>/` for a script.
 
 Check how many scripts are ready without running a batch:
 ```bash

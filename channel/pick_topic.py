@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Picks one unused (genre, topic, substory) combination from channel/genres/*.yaml
+Picks one unused (genre, topic, substory) combination from channel/genres/<genre>/*.yaml
 that has a pre-written, ready-to-render script waiting in
 channel/scripts_pending/<genre>/*.json, and prints it as tab-separated
 KEY<TAB>VALUE lines for generate.sh to parse:
@@ -70,7 +70,9 @@ def locked():
 
 def load_pool():
     pool = []
-    for genre_file in sorted(GENRES_DIR.glob("*.yaml")):
+    # One subfolder per genre (channel/genres/<genre>/<genre>.yaml), mirroring
+    # the same layout scripts_pending/scripts_used already use.
+    for genre_file in sorted(GENRES_DIR.glob("*/*.yaml")):
         data = yaml.safe_load(genre_file.read_text(encoding="utf-8"))
         genre_name = data["name"]
         voice = data["voice"]
@@ -139,7 +141,7 @@ def load_pending_scripts():
 def compute_available(genre_filter):
     pool = load_pool()
     if not pool:
-        print("no genre topics found in channel/genres/*.yaml", file=sys.stderr)
+        print("no genre topics found in channel/genres/<genre>/*.yaml", file=sys.stderr)
         sys.exit(1)
 
     if genre_filter:

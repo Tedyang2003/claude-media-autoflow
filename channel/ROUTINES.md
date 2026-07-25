@@ -1,6 +1,7 @@
 # Cloud routines — what they are and how to manage them
 
-The content pool (`channel/genres/*.yaml` and `channel/scripts_pending/`) is
+The content pool (`channel/genres/<genre>/<genre>.yaml` and
+`channel/scripts_pending/`) is
 kept stocked by scheduled Claude cloud agents ("routines"). This doc is
 about *those routines themselves* — how they're set up, and how to ask me
 (Claude) to create, change, or manage them. For what they actually produce

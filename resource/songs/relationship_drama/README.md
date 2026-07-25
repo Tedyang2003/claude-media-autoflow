@@ -1,7 +1,7 @@
 Drop royalty-free/licensed instrumental tracks here for the relationship_drama
 genre. `channel/pick_bgm.py` picks randomly from whatever's in this folder
 when rendering a relationship_drama video (see
-channel/genres/relationship_drama.yaml for the tone this should match:
+channel/genres/relationship_drama/relationship_drama.yaml for the tone this should match:
 interpersonal and specific, quiet betrayals rather than melodrama).
 
 Supported formats: mp3, m4a, aac, wav, flac, ogg, opus, wma.
