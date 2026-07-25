@@ -98,12 +98,14 @@ for i in $(seq 1 "$COUNT"); do
   SUBJECT=""
   GENRE=""
   VOICE=""
+  TITLE=""
   SCRIPT=""
   while IFS=$'\t' read -r key value; do
     case "$key" in
       SUBJECT) SUBJECT="$value" ;;
       GENRE) GENRE="$value" ;;
       VOICE) VOICE="$value" ;;
+      TITLE) TITLE="$value" ;;
       SCRIPT) SCRIPT="$value" ;;
     esac
   done < <(docker compose exec -T api python channel/pick_topic.py $GENRE_FILTER)
@@ -116,8 +118,8 @@ for i in $(seq 1 "$COUNT"); do
   SCRIPT="${SCRIPT//\\n/$'\n'}"
   SCRIPT="${SCRIPT//$'\x01'/\\}"
 
-  if [ -z "$SUBJECT" ] || [ -z "$SCRIPT" ]; then
-    echo "pick_topic.py failed to produce a story with a pre-written script, stopping." >&2
+  if [ -z "$SUBJECT" ] || [ -z "$SCRIPT" ] || [ -z "$TITLE" ]; then
+    echo "pick_topic.py failed to produce a story with a pre-written script and YouTube title, stopping." >&2
     exit 1
   fi
 
@@ -187,18 +189,22 @@ except Exception:
       echo "    saved as: $VIDEO_DIR/video.mp4"
 
       # script.json carries what generated this video (genre, subject,
-      # full script text) alongside the render, so a later step (title
-      # generation, upload metadata, etc.) can read it from the same
-      # folder instead of looking it up separately. Built via env vars +
+      # youtube_title, full script text) alongside the render, so a later
+      # step (upload metadata, etc.) can read it from the same folder
+      # instead of looking it up separately. youtube_title comes straight
+      # from the pre-written script file - the routine/writer already has
+      # full story context, so it writes a real title instead of one being
+      # derived later from a truncated subject line. Built via env vars +
       # python so the multi-line script text doesn't need shell escaping.
-      GENRE="$GENRE" SUBJECT="$SUBJECT" SCRIPT="$SCRIPT" \
+      GENRE="$GENRE" SUBJECT="$SUBJECT" TITLE="$TITLE" SCRIPT="$SCRIPT" \
         docker compose exec -T \
-        -e GENRE -e SUBJECT -e SCRIPT \
+        -e GENRE -e SUBJECT -e TITLE -e SCRIPT \
         api python3 -c "
 import json, os
 data = {
     'genre': os.environ['GENRE'],
     'subject': os.environ['SUBJECT'],
+    'youtube_title': os.environ['TITLE'],
     'script': os.environ['SCRIPT'],
 }
 with open('$VIDEO_DIR/script.json', 'w', encoding='utf-8') as f:

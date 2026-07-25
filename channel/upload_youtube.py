@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """
 Uploads videos from storage/upload_collection/evaluated/<folder>/ to
-YouTube via the YouTube Data API v3, generating title/description from
-each folder's script.json.
+YouTube via the YouTube Data API v3. Title comes straight from each
+folder's script.json (written by whoever wrote the script - it has full
+story context, so it writes a real title instead of one being derived
+later from a truncated subject line); description is generated from the
+script text plus genre hashtags.
 
 Each video folder (see channel/README.md section 4) has:
     video.mp4
     thumbnail.jpg
-    script.json   {"genre": ..., "subject": ..., "script": ...}
+    script.json   {"genre": ..., "subject": ..., "youtube_title": ..., "script": ...}
 
 On a successful upload, the folder is moved to
 storage/upload_collection/posted/ and script.json gets youtube_video_id/
@@ -105,16 +108,19 @@ def get_authenticated_service():
     return build("youtube", "v3", credentials=creds)
 
 
-def build_title(subject: str) -> str:
-    # subject is "<premise> Specifically: <substory>" (see pick_topic.py) -
-    # the premise alone is usually a tighter, more title-shaped hook than
-    # the full premise+substory string, and YouTube titles cap at 100 chars.
-    premise = subject.split(" Specifically:")[0].strip()
-    suffix = " #shorts"
+def build_title(youtube_title: str) -> str:
+    # youtube_title is written by whoever wrote the script (routine or by
+    # hand) - it's a required field in script.json, not derived here, since
+    # a title written with full story context beats one algorithmically
+    # truncated from the internal subject/premise text. Still defensively
+    # enforce YouTube's hard 100-char limit and the #shorts tag, in case a
+    # provided title runs long or omits it.
+    title = youtube_title.strip()
+    suffix = "" if "#shorts" in title.lower() else " #shorts"
     max_len = 100 - len(suffix)
-    if len(premise) > max_len:
-        premise = premise[: max_len - 1].rsplit(" ", 1)[0] + "…"
-    return f"{premise}{suffix}"
+    if len(title) > max_len:
+        title = title[: max_len - 1].rsplit(" ", 1)[0] + "…"
+    return f"{title}{suffix}"
 
 
 def build_description(script: str, genre: str) -> str:
@@ -127,7 +133,7 @@ def upload_one(youtube, folder: Path, privacy_status: str) -> None:
     script_path = folder / "script.json"
     data = json.loads(script_path.read_text(encoding="utf-8"))
     genre = data["genre"]
-    title = build_title(data["subject"])
+    title = build_title(data["youtube_title"])
     description = build_description(data["script"], genre)
     tags = GENRE_TAGS.get(genre, [])
 

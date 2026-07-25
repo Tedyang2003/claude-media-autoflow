@@ -106,11 +106,17 @@ def story_key(genre, premise, substory):
 
 
 def load_pending_scripts():
-    """Returns {story_key: (script_text, pending_file_path)}.
+    """Returns {story_key: (script_text, youtube_title, pending_file_path)}.
 
     Scripts live one subfolder per genre (channel/scripts_pending/<genre>/*.json),
     but any stray *.json directly in scripts_pending/ is still picked up too,
     for tolerance of hand-added files that weren't sorted into a subfolder.
+
+    youtube_title is required, same as genre/premise/substory/script - a
+    file missing it is treated as malformed and skipped, same as any other
+    missing required field. Whoever writes a script (routine or by hand)
+    must write a real YouTube-ready title, not have one derived later from
+    a truncated subject line.
     """
     pending = {}
     if not PENDING_DIR.exists():
@@ -121,7 +127,10 @@ def load_pending_scripts():
         try:
             data = json.loads(script_file.read_text(encoding="utf-8"))
             key = story_key(data["genre"], data["premise"], data["substory"])
-            pending[key] = (data["script"], script_file)
+            youtube_title = data["youtube_title"]
+            if not str(youtube_title).strip():
+                raise KeyError("youtube_title")
+            pending[key] = (data["script"], youtube_title, script_file)
         except (json.JSONDecodeError, KeyError) as exc:
             print(f"skipping malformed pending script {script_file}: {exc}", file=sys.stderr)
     return pending
@@ -192,7 +201,7 @@ def main():
 
         story = random.choice(available)
         key = story_key(story["genre"], story["premise"], story["substory"])
-        script, pending_file = pending[key]
+        script, youtube_title, pending_file = pending[key]
 
         used = load_used()
         used.add(key)
@@ -214,6 +223,7 @@ def main():
         print(f"SUBJECT\t{subject}")
         print(f"GENRE\t{story['genre']}")
         print(f"VOICE\t{story['voice']}")
+        print(f"TITLE\t{youtube_title.strip()}")
         print(f"SCRIPT\t{script}")
 
 
