@@ -24,7 +24,7 @@ from PIL import Image, ImageDraw, ImageFont
 CHANNEL_DIR = Path(__file__).resolve().parent
 PROFILES_DIR = CHANNEL_DIR / "profiles"
 FONT_DIR = CHANNEL_DIR.parent / "resource" / "fonts"
-TITLE_FONT_PATH = FONT_DIR / "Fredoka-Bold.ttf"
+TITLE_FONT_PATH = FONT_DIR / "Fredoka-SemiBold.ttf"
 BODY_FONT_PATH = FONT_DIR / "BeVietnamPro-Bold.ttf"
 # Material Icons (Apache License 2.0) - downloaded from Google Fonts, vendored
 # here the same way Fredoka-Bold.ttf is. Rendered as font glyphs instead of
