@@ -98,23 +98,30 @@ but they behave differently once exhausted:
 
 ## 4. Where output lands
 
-Finished videos land in `storage/upload_collection/produced/` with a
-readable name:
+Each finished video gets its own folder in
+`storage/upload_collection/produced/<genre>_<slug-of-subject>_<timestamp>/`:
 ```
-<genre>_<slug-of-subject>_<timestamp>.mp4
-<genre>_<slug-of-subject>_<timestamp>.jpg   (thumbnail)
+video.mp4
+thumbnail.jpg
+script.json   {"genre": ..., "subject": ..., "script": ...}
 ```
-`storage/upload_collection/` is the whole publishing pipeline, staged as
-four folders:
-- **`produced/`** — `generate.sh` drops every finished video here. Nothing
-  else touches this folder automatically.
-- **`evaluated/`** — you've watched it and it's good enough to post. Move it
-  here by hand.
-- **`posting/`** — actively being uploaded/scheduled somewhere.
-- **`posted/`** — live. Final resting place.
+Everything about one video (the render, its thumbnail, and the exact script
+that generated it) stays bundled in that one folder as it moves through the
+pipeline — nothing needs a separate lookup elsewhere.
 
-Moving a video between stages is currently a manual step (drag the file into
-the next folder) — there's no automation for it yet.
+`storage/upload_collection/` is the whole publishing pipeline, staged as
+four folders, each holding one subfolder per video:
+- **`produced/`** — `generate.sh` drops every finished video's folder here.
+  Nothing else writes here automatically.
+- **`evaluated/`** — you've watched it and it's good enough to post. Move
+  the whole folder here by hand.
+- **`posting/`** — actively being uploaded (see §6, `upload_youtube.py`
+  moves a folder here while an upload is in progress).
+- **`posted/`** — live. Final resting place; `upload_youtube.py` moves a
+  folder here automatically once the upload succeeds.
+
+Moving a video from `produced/` to `evaluated/` is a manual step (drag the
+folder over) — that's the one review gate that isn't automated.
 
 The thumbnail is just a frame grabbed ~1s into the video (subtitles always
 start at 0.00s, so that's while the hook caption is on screen) — no separate
@@ -125,8 +132,8 @@ thumbnail for a video, check the batch log for a "thumbnail extraction
 failed" warning — it doesn't stop the rest of the batch.
 
 (The raw per-task files also live in `storage/tasks/<uuid>/final-1.mp4`, but
-you shouldn't need to dig through those — `storage/output/` is the one to
-check.)
+you shouldn't need to dig through those — `storage/upload_collection/` is
+the one to check.)
 
 ## 5. Adding new stories and scripts to the pool
 

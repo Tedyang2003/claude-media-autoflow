@@ -174,28 +174,48 @@ except Exception:
 
     if [ -n "$VIDEO_PATH" ]; then
       SLUG="$(echo "$SUBJECT" | tr '[:upper:]' '[:lower:]' | tr -cs 'a-z0-9' '-' | cut -c1-50 | sed 's/-*$//')"
-      OUT_NAME="${GENRE}_${SLUG}_$(date +%Y%m%d_%H%M%S).mp4"
       # storage/upload_collection/ is the whole publishing pipeline, staged
-      # as produced -> evaluated -> posting -> posted. generate.sh only ever
-      # writes into produced/ - moving a video through the later stages is
-      # a manual step (or a future automation) once you've actually reviewed
-      # and started publishing it.
-      docker compose exec api mkdir -p storage/upload_collection/produced storage/upload_collection/evaluated storage/upload_collection/posting storage/upload_collection/posted
-      docker compose exec api cp "$VIDEO_PATH" "storage/upload_collection/produced/$OUT_NAME"
-      echo "    saved as: storage/upload_collection/produced/$OUT_NAME"
+      # as produced -> evaluated -> posting -> posted. Each video gets its
+      # own folder (video + thumbnail + script.json bundled together) that
+      # moves through those stages as one unit - generate.sh only ever
+      # writes into produced/; moving a folder to the next stage (or a
+      # future upload tool consuming it) happens after.
+      VIDEO_DIR_NAME="${GENRE}_${SLUG}_$(date +%Y%m%d_%H%M%S)"
+      VIDEO_DIR="storage/upload_collection/produced/$VIDEO_DIR_NAME"
+      docker compose exec api mkdir -p "$VIDEO_DIR" storage/upload_collection/evaluated storage/upload_collection/posting storage/upload_collection/posted
+      docker compose exec api cp "$VIDEO_PATH" "$VIDEO_DIR/video.mp4"
+      echo "    saved as: $VIDEO_DIR/video.mp4"
+
+      # script.json carries what generated this video (genre, subject,
+      # full script text) alongside the render, so a later step (title
+      # generation, upload metadata, etc.) can read it from the same
+      # folder instead of looking it up separately. Built via env vars +
+      # python so the multi-line script text doesn't need shell escaping.
+      GENRE="$GENRE" SUBJECT="$SUBJECT" SCRIPT="$SCRIPT" \
+        docker compose exec -T \
+        -e GENRE -e SUBJECT -e SCRIPT \
+        api python3 -c "
+import json, os
+data = {
+    'genre': os.environ['GENRE'],
+    'subject': os.environ['SUBJECT'],
+    'script': os.environ['SCRIPT'],
+}
+with open('$VIDEO_DIR/script.json', 'w', encoding='utf-8') as f:
+    json.dump(data, f, ensure_ascii=False, indent=2)
+"
 
       # Thumbnail: grab a frame ~1s in, while the hook caption (subtitles
       # always start at 0.00s) is on screen. Falls back to frame 0 for the
       # rare video shorter than 1s. Best-effort - a failed extraction
       # shouldn't fail the whole batch.
-      THUMB_NAME="${OUT_NAME%.mp4}.jpg"
-      if ! docker compose exec api ffmpeg -y -ss 1 -i "storage/upload_collection/produced/$OUT_NAME" \
-          -frames:v 1 -q:v 2 "storage/upload_collection/produced/$THUMB_NAME" >/dev/null 2>&1; then
-        docker compose exec api ffmpeg -y -ss 0 -i "storage/upload_collection/produced/$OUT_NAME" \
-          -frames:v 1 -q:v 2 "storage/upload_collection/produced/$THUMB_NAME" >/dev/null 2>&1 || true
+      if ! docker compose exec api ffmpeg -y -ss 1 -i "$VIDEO_DIR/video.mp4" \
+          -frames:v 1 -q:v 2 "$VIDEO_DIR/thumbnail.jpg" >/dev/null 2>&1; then
+        docker compose exec api ffmpeg -y -ss 0 -i "$VIDEO_DIR/video.mp4" \
+          -frames:v 1 -q:v 2 "$VIDEO_DIR/thumbnail.jpg" >/dev/null 2>&1 || true
       fi
-      if docker compose exec -T api test -f "storage/upload_collection/produced/$THUMB_NAME"; then
-        echo "    thumbnail: storage/upload_collection/produced/$THUMB_NAME"
+      if docker compose exec -T api test -f "$VIDEO_DIR/thumbnail.jpg"; then
+        echo "    thumbnail: $VIDEO_DIR/thumbnail.jpg"
       else
         echo "    WARNING: thumbnail extraction failed" >&2
       fi
