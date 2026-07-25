@@ -1,0 +1,237 @@
+#!/usr/bin/env python3
+"""
+Uploads videos from storage/upload_collection/evaluated/<folder>/ to
+YouTube via the YouTube Data API v3, generating title/description from
+each folder's script.json.
+
+Each video folder (see channel/README.md section 4) has:
+    video.mp4
+    thumbnail.jpg
+    script.json   {"genre": ..., "subject": ..., "script": ...}
+
+On a successful upload, the folder is moved to
+storage/upload_collection/posted/ and script.json gets youtube_video_id/
+youtube_url/privacy_status fields appended. On failure, the folder is
+moved back to evaluated/ so the next run retries it - nothing is lost or
+half-uploaded silently.
+
+Runs on the HOST, not inside the docker container (the one-time OAuth
+authorization needs to open a real browser). Install the extra deps and
+run via uv:
+    uv sync --extra youtube
+    uv run --extra youtube python channel/upload_youtube.py
+
+One-time setup (see channel/YOUTUBE_UPLOAD.md for the full walkthrough):
+1. Create a Google Cloud project, enable the YouTube Data API v3.
+2. Create an OAuth 2.0 Client ID (Desktop app), download it as
+   channel/.state/youtube_client_secret.json (gitignored, never commit it).
+3. Run this script once - it opens a browser for you to authorize your
+   own channel, then caches a refresh token in
+   channel/.state/youtube_token.json (gitignored) so future runs don't
+   need the browser again.
+
+Usage:
+    python upload_youtube.py                 upload everything in evaluated/
+    python upload_youtube.py <folder-name>    upload just one folder
+    python upload_youtube.py --public         override the default (private)
+    python upload_youtube.py --unlisted       override the default (private)
+
+Uploads default to private on purpose - nothing goes public without you
+explicitly flipping it (via --public here, or manually in YouTube Studio)
+after double-checking it on your own channel first.
+"""
+import argparse
+import json
+import sys
+from pathlib import Path
+
+try:
+    from google.auth.transport.requests import Request
+    from google.oauth2.credentials import Credentials
+    from google_auth_oauthlib.flow import InstalledAppFlow
+    from googleapiclient.discovery import build
+    from googleapiclient.http import MediaFileUpload
+except ImportError:
+    print(
+        "missing YouTube upload dependencies. Install them with:\n"
+        "  uv sync --extra youtube\n"
+        "then re-run via:\n"
+        "  uv run --extra youtube python channel/upload_youtube.py",
+        file=sys.stderr,
+    )
+    sys.exit(1)
+
+CHANNEL_DIR = Path(__file__).resolve().parent
+COLLECTION_DIR = CHANNEL_DIR.parent / "storage" / "upload_collection"
+EVALUATED_DIR = COLLECTION_DIR / "evaluated"
+POSTING_DIR = COLLECTION_DIR / "posting"
+POSTED_DIR = COLLECTION_DIR / "posted"
+
+CLIENT_SECRET_PATH = CHANNEL_DIR / ".state" / "youtube_client_secret.json"
+TOKEN_PATH = CHANNEL_DIR / ".state" / "youtube_token.json"
+
+SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
+CATEGORY_ID = "24"  # Entertainment
+
+GENRE_TAGS = {
+    "horror": ["horror story", "scary story", "creepypasta", "horror shorts", "true horror"],
+    "true_crime": ["true crime", "true crime story", "cold case", "unsolved mystery", "true crime shorts"],
+    "revenge": ["revenge story", "malicious compliance", "petty revenge", "satisfying revenge", "revenge shorts"],
+    "relationship_drama": ["relationship drama", "story time", "betrayal story", "relationship advice", "drama shorts"],
+}
+
+
+def get_authenticated_service():
+    creds = None
+    if TOKEN_PATH.exists():
+        creds = Credentials.from_authorized_user_file(str(TOKEN_PATH), SCOPES)
+    if not creds or not creds.valid:
+        if creds and creds.expired and creds.refresh_token:
+            creds.refresh(Request())
+        else:
+            if not CLIENT_SECRET_PATH.exists():
+                print(
+                    f"missing {CLIENT_SECRET_PATH} - see channel/YOUTUBE_UPLOAD.md "
+                    "for one-time setup.",
+                    file=sys.stderr,
+                )
+                sys.exit(1)
+            flow = InstalledAppFlow.from_client_secrets_file(
+                str(CLIENT_SECRET_PATH), SCOPES
+            )
+            creds = flow.run_local_server(port=0)
+        TOKEN_PATH.parent.mkdir(parents=True, exist_ok=True)
+        TOKEN_PATH.write_text(creds.to_json(), encoding="utf-8")
+    return build("youtube", "v3", credentials=creds)
+
+
+def build_title(subject: str) -> str:
+    # subject is "<premise> Specifically: <substory>" (see pick_topic.py) -
+    # the premise alone is usually a tighter, more title-shaped hook than
+    # the full premise+substory string, and YouTube titles cap at 100 chars.
+    premise = subject.split(" Specifically:")[0].strip()
+    suffix = " #shorts"
+    max_len = 100 - len(suffix)
+    if len(premise) > max_len:
+        premise = premise[: max_len - 1].rsplit(" ", 1)[0] + "…"
+    return f"{premise}{suffix}"
+
+
+def build_description(script: str, genre: str) -> str:
+    tags = GENRE_TAGS.get(genre, [])
+    hashtags = " ".join(f"#{tag.replace(' ', '')}" for tag in tags[:4])
+    return f"{script}\n\n{hashtags} #shorts".strip()
+
+
+def upload_one(youtube, folder: Path, privacy_status: str) -> None:
+    script_path = folder / "script.json"
+    data = json.loads(script_path.read_text(encoding="utf-8"))
+    genre = data["genre"]
+    title = build_title(data["subject"])
+    description = build_description(data["script"], genre)
+    tags = GENRE_TAGS.get(genre, [])
+
+    print(f"  title: {title}")
+    body = {
+        "snippet": {
+            "title": title,
+            "description": description,
+            "tags": tags,
+            "categoryId": CATEGORY_ID,
+        },
+        "status": {
+            "privacyStatus": privacy_status,
+            "selfDeclaredMadeForKids": False,
+        },
+    }
+
+    media = MediaFileUpload(str(folder / "video.mp4"), mimetype="video/mp4", resumable=True)
+    request = youtube.videos().insert(part="snippet,status", body=body, media_body=media)
+    response = None
+    while response is None:
+        status, response = request.next_chunk()
+        if status:
+            print(f"    {int(status.progress() * 100)}% uploaded")
+
+    video_id = response["id"]
+    video_url = f"https://youtu.be/{video_id}"
+    print(f"  uploaded ({privacy_status}): {video_url}")
+
+    thumbnail_path = folder / "thumbnail.jpg"
+    if thumbnail_path.exists():
+        try:
+            youtube.thumbnails().set(
+                videoId=video_id, media_body=MediaFileUpload(str(thumbnail_path))
+            ).execute()
+        except Exception as exc:
+            print(f"  WARNING: thumbnail upload failed: {exc}", file=sys.stderr)
+
+    data["youtube_video_id"] = video_id
+    data["youtube_url"] = video_url
+    data["privacy_status"] = privacy_status
+    script_path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "folder",
+        nargs="?",
+        default=None,
+        help="upload just this one folder name from evaluated/, instead of all of them",
+    )
+    privacy_group = parser.add_mutually_exclusive_group()
+    privacy_group.add_argument(
+        "--public", action="store_true", help="upload as public instead of the default private"
+    )
+    privacy_group.add_argument(
+        "--unlisted", action="store_true", help="upload as unlisted instead of the default private"
+    )
+    args = parser.parse_args()
+
+    privacy_status = "private"
+    if args.public:
+        privacy_status = "public"
+    elif args.unlisted:
+        privacy_status = "unlisted"
+
+    if not EVALUATED_DIR.exists():
+        print(f"no {EVALUATED_DIR} yet - nothing to upload.", file=sys.stderr)
+        sys.exit(1)
+
+    if args.folder:
+        folders = [EVALUATED_DIR / args.folder]
+        if not folders[0].is_dir():
+            print(f"{folders[0]} not found in evaluated/", file=sys.stderr)
+            sys.exit(1)
+    else:
+        folders = sorted(p for p in EVALUATED_DIR.iterdir() if p.is_dir())
+
+    if not folders:
+        print("nothing in evaluated/ to upload.")
+        return
+
+    youtube = get_authenticated_service()
+    POSTING_DIR.mkdir(parents=True, exist_ok=True)
+    POSTED_DIR.mkdir(parents=True, exist_ok=True)
+
+    uploaded, failed = 0, 0
+    for folder in folders:
+        print(f"=== {folder.name} ===")
+        posting_path = POSTING_DIR / folder.name
+        folder.rename(posting_path)
+        try:
+            upload_one(youtube, posting_path, privacy_status)
+        except Exception as exc:
+            print(f"  FAILED: {exc}", file=sys.stderr)
+            posting_path.rename(EVALUATED_DIR / folder.name)
+            failed += 1
+            continue
+        posting_path.rename(POSTED_DIR / folder.name)
+        uploaded += 1
+
+    print(f"done: {uploaded} uploaded, {failed} failed (left in evaluated/ to retry).")
+
+
+if __name__ == "__main__":
+    main()

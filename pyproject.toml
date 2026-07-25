@@ -42,6 +42,13 @@ dependencies = [
 twelvelabs = [
     "twelvelabs>=1.2.8",
 ]
+# YouTube Data API v3 upload support (channel/upload_youtube.py). Only
+# needed if you're using that script; install with `uv sync --extra youtube`.
+youtube = [
+    "google-api-python-client>=2.184.0",
+    "google-auth-httplib2>=0.2.0",
+    "google-auth-oauthlib>=1.2.2",
+]
 
 [dependency-groups]
 dev = [
