@@ -40,6 +40,7 @@ One JSON file per script, filename doesn't matter (a slug is fine):
   "premise": "exact premise text, must match a topic.premise in channel/genres/horror/horror.yaml",
   "substory": "exact substory text, must match one of that topic's substories",
   "youtube_title": "a real, ready-to-publish YouTube title for this specific story",
+  "youtube_tags": ["a few story-specific keywords", "not just the genre"],
   "script": "the full finished narration script as a single string"
 }
 ```
@@ -49,14 +50,24 @@ entry in `channel/genres/<genre>/<genre>.yaml` — that's how `pick_topic.py` li
 pre-written script back to its story metadata (voice, tracking key, etc.).
 If they don't match anything, the file is silently ignored.
 
-`youtube_title` is **required** — a file missing it (or with it blank) is
-treated as malformed and skipped, same as a missing `script`. Write it with
-full knowledge of the actual story you just wrote, not as an afterthought:
-under 100 characters (YouTube's hard limit), a real hook rather than a flat
-restatement of the premise, and distinct from `premise`/`substory` (those
-are internal pool-matching keys, not meant to be publish-ready copy).
-`channel/upload_youtube.py` uses this field directly when uploading — it
-does not generate or truncate a title itself.
+`youtube_title` and `youtube_tags` are both **required** — a file missing
+either (or with an empty title / empty tags list) is treated as malformed
+and skipped, same as a missing `script`. Write them with full knowledge of
+the actual story you just wrote, not as an afterthought:
+
+- `youtube_title`: under 100 characters (YouTube's hard limit), a real hook
+  rather than a flat restatement of the premise, and distinct from
+  `premise`/`substory` (those are internal pool-matching keys, not meant to
+  be publish-ready copy).
+- `youtube_tags`: a handful (3-6) of keywords/phrases specific to *this*
+  story (e.g. `"doppelganger"`, `"mirror horror"` for a reflection-delay
+  story) — not just the genre name restated. `upload_youtube.py` merges
+  these ahead of a generic per-genre tag list, so a video's discoverability
+  depends on these actually being story-specific, not generic filler.
+
+`channel/upload_youtube.py` uses both fields directly when uploading — it
+does not generate or truncate a title, and does not rely on genre tags
+alone.
 
 ## Writing a script
 

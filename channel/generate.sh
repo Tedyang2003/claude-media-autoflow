@@ -99,6 +99,7 @@ for i in $(seq 1 "$COUNT"); do
   GENRE=""
   VOICE=""
   TITLE=""
+  TAGS=""
   SCRIPT=""
   while IFS=$'\t' read -r key value; do
     case "$key" in
@@ -106,6 +107,7 @@ for i in $(seq 1 "$COUNT"); do
       GENRE) GENRE="$value" ;;
       VOICE) VOICE="$value" ;;
       TITLE) TITLE="$value" ;;
+      TAGS) TAGS="$value" ;;
       SCRIPT) SCRIPT="$value" ;;
     esac
   done < <(docker compose exec -T api python channel/pick_topic.py $GENRE_FILTER)
@@ -118,8 +120,8 @@ for i in $(seq 1 "$COUNT"); do
   SCRIPT="${SCRIPT//\\n/$'\n'}"
   SCRIPT="${SCRIPT//$'\x01'/\\}"
 
-  if [ -z "$SUBJECT" ] || [ -z "$SCRIPT" ] || [ -z "$TITLE" ]; then
-    echo "pick_topic.py failed to produce a story with a pre-written script and YouTube title, stopping." >&2
+  if [ -z "$SUBJECT" ] || [ -z "$SCRIPT" ] || [ -z "$TITLE" ] || [ -z "$TAGS" ]; then
+    echo "pick_topic.py failed to produce a story with a pre-written script, YouTube title, and tags, stopping." >&2
     exit 1
   fi
 
@@ -189,22 +191,25 @@ except Exception:
       echo "    saved as: $VIDEO_DIR/video.mp4"
 
       # script.json carries what generated this video (genre, subject,
-      # youtube_title, full script text) alongside the render, so a later
-      # step (upload metadata, etc.) can read it from the same folder
-      # instead of looking it up separately. youtube_title comes straight
-      # from the pre-written script file - the routine/writer already has
-      # full story context, so it writes a real title instead of one being
-      # derived later from a truncated subject line. Built via env vars +
-      # python so the multi-line script text doesn't need shell escaping.
-      GENRE="$GENRE" SUBJECT="$SUBJECT" TITLE="$TITLE" SCRIPT="$SCRIPT" \
+      # youtube_title, youtube_tags, full script text) alongside the
+      # render, so a later step (upload metadata, etc.) can read it from
+      # the same folder instead of looking it up separately. Both YouTube
+      # fields come straight from the pre-written script file - the
+      # routine/writer already has full story context, so it writes real
+      # metadata instead of it being derived later from a truncated
+      # subject line or a static per-genre tag list alone. Built via env
+      # vars + python so the multi-line script text doesn't need shell
+      # escaping.
+      GENRE="$GENRE" SUBJECT="$SUBJECT" TITLE="$TITLE" TAGS="$TAGS" SCRIPT="$SCRIPT" \
         docker compose exec -T \
-        -e GENRE -e SUBJECT -e TITLE -e SCRIPT \
+        -e GENRE -e SUBJECT -e TITLE -e TAGS -e SCRIPT \
         api python3 -c "
 import json, os
 data = {
     'genre': os.environ['GENRE'],
     'subject': os.environ['SUBJECT'],
     'youtube_title': os.environ['TITLE'],
+    'youtube_tags': [t for t in os.environ['TAGS'].split('|') if t],
     'script': os.environ['SCRIPT'],
 }
 with open('$VIDEO_DIR/script.json', 'w', encoding='utf-8') as f:

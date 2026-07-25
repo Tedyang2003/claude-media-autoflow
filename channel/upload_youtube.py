@@ -1,16 +1,18 @@
 #!/usr/bin/env python3
 """
 Uploads videos from storage/upload_collection/evaluated/<folder>/ to
-YouTube via the YouTube Data API v3. Title comes straight from each
-folder's script.json (written by whoever wrote the script - it has full
-story context, so it writes a real title instead of one being derived
-later from a truncated subject line); description is generated from the
-script text plus genre hashtags.
+YouTube via the YouTube Data API v3. Title and tags come straight from
+each folder's script.json (written by whoever wrote the script - it has
+full story context, so it writes real metadata instead of a title
+derived from a truncated subject line, or tags picked purely from a
+static per-genre list); story-specific tags are merged ahead of the
+generic per-genre ones. Description is generated from the script text
+plus those merged tags as hashtags.
 
 Each video folder (see channel/README.md section 4) has:
     video.mp4
     thumbnail.jpg
-    script.json   {"genre": ..., "subject": ..., "youtube_title": ..., "script": ...}
+    script.json   {"genre": ..., "subject": ..., "youtube_title": ..., "youtube_tags": [...], "script": ...}
 
 On a successful upload, the folder is moved to
 storage/upload_collection/posted/ and script.json gets youtube_video_id/
@@ -123,8 +125,28 @@ def build_title(youtube_title: str) -> str:
     return f"{title}{suffix}"
 
 
-def build_description(script: str, genre: str) -> str:
-    tags = GENRE_TAGS.get(genre, [])
+MAX_TOTAL_TAGS = 15
+
+
+def build_tags(youtube_tags: list, genre: str) -> list:
+    # Story-specific tags (required in script.json, written by whoever
+    # wrote the script) go first - they're what actually helps this
+    # specific video get found. Generic per-genre tags fill in behind
+    # them, deduplicated, capped so the combined list doesn't balloon.
+    seen = set()
+    merged = []
+    for tag in [*youtube_tags, *GENRE_TAGS.get(genre, [])]:
+        normalized = str(tag).strip()
+        key = normalized.lower()
+        if not normalized or key in seen:
+            continue
+        seen.add(key)
+        merged.append(normalized)
+    return merged[:MAX_TOTAL_TAGS]
+
+
+def build_description(script: str, tags: list) -> str:
+    # Story-specific tags lead the hashtags too, same reasoning as above.
     hashtags = " ".join(f"#{tag.replace(' ', '')}" for tag in tags[:4])
     return f"{script}\n\n{hashtags} #shorts".strip()
 
@@ -134,10 +156,11 @@ def upload_one(youtube, folder: Path, privacy_status: str) -> None:
     data = json.loads(script_path.read_text(encoding="utf-8"))
     genre = data["genre"]
     title = build_title(data["youtube_title"])
-    description = build_description(data["script"], genre)
-    tags = GENRE_TAGS.get(genre, [])
+    tags = build_tags(data["youtube_tags"], genre)
+    description = build_description(data["script"], tags)
 
     print(f"  title: {title}")
+    print(f"  tags: {', '.join(tags)}")
     body = {
         "snippet": {
             "title": title,

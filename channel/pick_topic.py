@@ -8,6 +8,8 @@ KEY<TAB>VALUE lines for generate.sh to parse:
     SUBJECT<TAB>...
     GENRE<TAB>...
     VOICE<TAB>...
+    TITLE<TAB>...
+    TAGS<TAB>tag one|tag two|tag three
     SCRIPT<TAB>...
 
 Scripts are written by Claude (via the weekly per-genre research cloud
@@ -108,17 +110,18 @@ def story_key(genre, premise, substory):
 
 
 def load_pending_scripts():
-    """Returns {story_key: (script_text, youtube_title, pending_file_path)}.
+    """Returns {story_key: (script_text, youtube_title, youtube_tags, pending_file_path)}.
 
     Scripts live one subfolder per genre (channel/scripts_pending/<genre>/*.json),
     but any stray *.json directly in scripts_pending/ is still picked up too,
     for tolerance of hand-added files that weren't sorted into a subfolder.
 
-    youtube_title is required, same as genre/premise/substory/script - a
-    file missing it is treated as malformed and skipped, same as any other
-    missing required field. Whoever writes a script (routine or by hand)
-    must write a real YouTube-ready title, not have one derived later from
-    a truncated subject line.
+    youtube_title and youtube_tags are both required, same as
+    genre/premise/substory/script - a file missing either (or with an empty
+    title / empty tags list) is treated as malformed and skipped, same as
+    any other missing required field. Whoever writes a script (routine or
+    by hand) must write real YouTube-ready metadata, not have it derived
+    later from a truncated subject line or a static per-genre list alone.
     """
     pending = {}
     if not PENDING_DIR.exists():
@@ -132,7 +135,12 @@ def load_pending_scripts():
             youtube_title = data["youtube_title"]
             if not str(youtube_title).strip():
                 raise KeyError("youtube_title")
-            pending[key] = (data["script"], youtube_title, script_file)
+            youtube_tags = data["youtube_tags"]
+            if not isinstance(youtube_tags, list) or not youtube_tags or not all(
+                str(tag).strip() for tag in youtube_tags
+            ):
+                raise KeyError("youtube_tags")
+            pending[key] = (data["script"], youtube_title, youtube_tags, script_file)
         except (json.JSONDecodeError, KeyError) as exc:
             print(f"skipping malformed pending script {script_file}: {exc}", file=sys.stderr)
     return pending
@@ -203,7 +211,7 @@ def main():
 
         story = random.choice(available)
         key = story_key(story["genre"], story["premise"], story["substory"])
-        script, youtube_title, pending_file = pending[key]
+        script, youtube_title, youtube_tags, pending_file = pending[key]
 
         used = load_used()
         used.add(key)
@@ -226,6 +234,10 @@ def main():
         print(f"GENRE\t{story['genre']}")
         print(f"VOICE\t{story['voice']}")
         print(f"TITLE\t{youtube_title.strip()}")
+        # Joined with "|" (not comma - a tag phrase could plausibly contain
+        # one) for generate.sh to split back into a list when building
+        # script.json.
+        print(f"TAGS\t{'|'.join(tag.strip() for tag in youtube_tags)}")
         print(f"SCRIPT\t{script}")
 
 
