@@ -25,9 +25,12 @@ from pathlib import Path
 
 import edge_tts
 
-from app.services.voice import parse_voice_name
+from app.services.voice import convert_rate_to_percent, parse_voice_name
 
 TITLE_AUDIO_PADDING_SECONDS = 0.4
+# Matches --voice-rate 1.1 passed to cli.py in generate.sh, so the title
+# card and the story narration read at the same pace.
+VOICE_RATE = 1.1
 
 
 def _ffprobe(path: Path, entries: str, select_stream: str | None = None) -> str:
@@ -40,7 +43,7 @@ def _ffprobe(path: Path, entries: str, select_stream: str | None = None) -> str:
 
 
 async def _synthesize(text: str, voice: str, output_path: Path) -> None:
-    communicate = edge_tts.Communicate(text, voice)
+    communicate = edge_tts.Communicate(text, voice, rate=convert_rate_to_percent(VOICE_RATE))
     await communicate.save(str(output_path))
 
 
