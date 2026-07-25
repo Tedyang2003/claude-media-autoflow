@@ -175,6 +175,17 @@ try:
     print(json.load(sys.stdin)['result']['videos'][0])
 except Exception:
     pass" 2>/dev/null)"
+    # combined_videos is the pre-caption render - used as the thumbnail/
+    # title-card background frame source instead of the final video, so
+    # that frame doesn't have the story's own first caption line already
+    # burned into it (subtitles always start at 0.00s, so any frame from
+    # the final video would show one).
+    COMBINED_VIDEO_PATH="$(echo "$RESULT_LINE" | docker compose exec -T api python3 -c \
+      "import json,sys
+try:
+    print(json.load(sys.stdin)['result']['combined_videos'][0])
+except Exception:
+    pass" 2>/dev/null)"
 
     if [ -n "$VIDEO_PATH" ]; then
       SLUG="$(echo "$SUBJECT" | tr '[:upper:]' '[:lower:]' | tr -cs 'a-z0-9' '-' | cut -c1-50 | sed 's/-*$//')"
@@ -217,18 +228,23 @@ with open('$VIDEO_DIR/script.json', 'w', encoding='utf-8') as f:
     json.dump(data, f, ensure_ascii=False, indent=2)
 "
 
-      # Thumbnail: grab a frame ~1s in, while the hook caption (subtitles
-      # always start at 0.00s) is on screen, then composite the branded
-      # "social post" card (channel/make_thumbnail.py) on top of it using
-      # this video's title. Falls back to frame 0 for the rare video
-      # shorter than 1s. Best-effort throughout - a failed extraction or
-      # card generation shouldn't fail the whole batch, and make_thumbnail.py
-      # itself falls back to the plain frame if no profile exists yet for
-      # this genre (see channel/profiles/<genre>/profile.json).
+      # Thumbnail: grab a frame ~1s in from the pre-caption render (so the
+      # frame doesn't have the story's own first caption line already
+      # burned into it - subtitles always start at 0.00s, so any frame
+      # from the final captioned video would show one), then composite the
+      # branded "social post" card (channel/make_thumbnail.py) on top of
+      # it using this video's title. Falls back to the final video if
+      # combined_videos wasn't available for some reason, then to frame 0
+      # for the rare video shorter than 1s. Best-effort throughout - a
+      # failed extraction or card generation shouldn't fail the whole
+      # batch, and make_thumbnail.py itself falls back to the plain frame
+      # if no profile exists yet for this genre (see
+      # channel/profiles/<genre>/profile.json).
+      FRAME_SOURCE="${COMBINED_VIDEO_PATH:-$VIDEO_DIR/video.mp4}"
       FRAME_TMP="$VIDEO_DIR/_frame.jpg"
-      if ! docker compose exec api ffmpeg -y -ss 1 -i "$VIDEO_DIR/video.mp4" \
+      if ! docker compose exec api ffmpeg -y -ss 1 -i "$FRAME_SOURCE" \
           -frames:v 1 -q:v 2 "$FRAME_TMP" >/dev/null 2>&1; then
-        docker compose exec api ffmpeg -y -ss 0 -i "$VIDEO_DIR/video.mp4" \
+        docker compose exec api ffmpeg -y -ss 0 -i "$FRAME_SOURCE" \
           -frames:v 1 -q:v 2 "$FRAME_TMP" >/dev/null 2>&1 || true
       fi
       if docker compose exec -T api test -f "$FRAME_TMP"; then
