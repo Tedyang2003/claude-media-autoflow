@@ -98,11 +98,24 @@ but they behave differently once exhausted:
 
 ## 4. Where output lands
 
-Finished videos are copied to `storage/output/` with a readable name:
+Finished videos land in `storage/upload_collection/produced/` with a
+readable name:
 ```
 <genre>_<slug-of-subject>_<timestamp>.mp4
 <genre>_<slug-of-subject>_<timestamp>.jpg   (thumbnail)
 ```
+`storage/upload_collection/` is the whole publishing pipeline, staged as
+four folders:
+- **`produced/`** — `generate.sh` drops every finished video here. Nothing
+  else touches this folder automatically.
+- **`evaluated/`** — you've watched it and it's good enough to post. Move it
+  here by hand.
+- **`posting/`** — actively being uploaded/scheduled somewhere.
+- **`posted/`** — live. Final resting place.
+
+Moving a video between stages is currently a manual step (drag the file into
+the next folder) — there's no automation for it yet.
+
 The thumbnail is just a frame grabbed ~1s into the video (subtitles always
 start at 0.00s, so that's while the hook caption is on screen) — no separate
 generation step. Shorts autoplay in the feed, so the thumbnail mostly only

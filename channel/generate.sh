@@ -175,22 +175,27 @@ except Exception:
     if [ -n "$VIDEO_PATH" ]; then
       SLUG="$(echo "$SUBJECT" | tr '[:upper:]' '[:lower:]' | tr -cs 'a-z0-9' '-' | cut -c1-50 | sed 's/-*$//')"
       OUT_NAME="${GENRE}_${SLUG}_$(date +%Y%m%d_%H%M%S).mp4"
-      docker compose exec api mkdir -p storage/output
-      docker compose exec api cp "$VIDEO_PATH" "storage/output/$OUT_NAME"
-      echo "    saved as: storage/output/$OUT_NAME"
+      # storage/upload_collection/ is the whole publishing pipeline, staged
+      # as produced -> evaluated -> posting -> posted. generate.sh only ever
+      # writes into produced/ - moving a video through the later stages is
+      # a manual step (or a future automation) once you've actually reviewed
+      # and started publishing it.
+      docker compose exec api mkdir -p storage/upload_collection/produced storage/upload_collection/evaluated storage/upload_collection/posting storage/upload_collection/posted
+      docker compose exec api cp "$VIDEO_PATH" "storage/upload_collection/produced/$OUT_NAME"
+      echo "    saved as: storage/upload_collection/produced/$OUT_NAME"
 
       # Thumbnail: grab a frame ~1s in, while the hook caption (subtitles
       # always start at 0.00s) is on screen. Falls back to frame 0 for the
       # rare video shorter than 1s. Best-effort - a failed extraction
       # shouldn't fail the whole batch.
       THUMB_NAME="${OUT_NAME%.mp4}.jpg"
-      if ! docker compose exec api ffmpeg -y -ss 1 -i "storage/output/$OUT_NAME" \
-          -frames:v 1 -q:v 2 "storage/output/$THUMB_NAME" >/dev/null 2>&1; then
-        docker compose exec api ffmpeg -y -ss 0 -i "storage/output/$OUT_NAME" \
-          -frames:v 1 -q:v 2 "storage/output/$THUMB_NAME" >/dev/null 2>&1 || true
+      if ! docker compose exec api ffmpeg -y -ss 1 -i "storage/upload_collection/produced/$OUT_NAME" \
+          -frames:v 1 -q:v 2 "storage/upload_collection/produced/$THUMB_NAME" >/dev/null 2>&1; then
+        docker compose exec api ffmpeg -y -ss 0 -i "storage/upload_collection/produced/$OUT_NAME" \
+          -frames:v 1 -q:v 2 "storage/upload_collection/produced/$THUMB_NAME" >/dev/null 2>&1 || true
       fi
-      if docker compose exec -T api test -f "storage/output/$THUMB_NAME"; then
-        echo "    thumbnail: storage/output/$THUMB_NAME"
+      if docker compose exec -T api test -f "storage/upload_collection/produced/$THUMB_NAME"; then
+        echo "    thumbnail: storage/upload_collection/produced/$THUMB_NAME"
       else
         echo "    WARNING: thumbnail extraction failed" >&2
       fi
