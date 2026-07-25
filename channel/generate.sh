@@ -200,14 +200,15 @@ except Exception:
       # subject line or a static per-genre tag list alone. Built via env
       # vars + python so the multi-line script text doesn't need shell
       # escaping.
-      GENRE="$GENRE" SUBJECT="$SUBJECT" TITLE="$TITLE" TAGS="$TAGS" SCRIPT="$SCRIPT" \
+      GENRE="$GENRE" SUBJECT="$SUBJECT" VOICE="$VOICE" TITLE="$TITLE" TAGS="$TAGS" SCRIPT="$SCRIPT" \
         docker compose exec -T \
-        -e GENRE -e SUBJECT -e TITLE -e TAGS -e SCRIPT \
+        -e GENRE -e SUBJECT -e VOICE -e TITLE -e TAGS -e SCRIPT \
         api python3 -c "
 import json, os
 data = {
     'genre': os.environ['GENRE'],
     'subject': os.environ['SUBJECT'],
+    'voice': os.environ['VOICE'],
     'youtube_title': os.environ['TITLE'],
     'youtube_tags': [t for t in os.environ['TAGS'].split('|') if t],
     'script': os.environ['SCRIPT'],
@@ -223,7 +224,7 @@ with open('$VIDEO_DIR/script.json', 'w', encoding='utf-8') as f:
       # shorter than 1s. Best-effort throughout - a failed extraction or
       # card generation shouldn't fail the whole batch, and make_thumbnail.py
       # itself falls back to the plain frame if no profile exists yet for
-      # this genre (see channel/profiles/<Genre>/profile.json).
+      # this genre (see channel/profiles/<genre>/profile.json).
       FRAME_TMP="$VIDEO_DIR/_frame.jpg"
       if ! docker compose exec api ffmpeg -y -ss 1 -i "$VIDEO_DIR/video.mp4" \
           -frames:v 1 -q:v 2 "$FRAME_TMP" >/dev/null 2>&1; then
@@ -240,6 +241,21 @@ with open('$VIDEO_DIR/script.json', 'w', encoding='utf-8') as f:
         docker compose exec -T api rm -f "$FRAME_TMP"
       else
         echo "    WARNING: thumbnail frame extraction failed" >&2
+      fi
+
+      # Title intro: prepend the same thumbnail card, held on screen while
+      # the same TTS voice narrates the title out loud, before cutting to
+      # the story (channel/make_title_intro.py). Depends on thumbnail.jpg
+      # existing, so only runs if the thumbnail step above actually
+      # produced one. Best-effort - a failure here leaves video.mp4 as the
+      # plain render (make_title_intro.py never touches it until the
+      # combined result is fully built) rather than failing the batch.
+      if docker compose exec -T api test -f "$VIDEO_DIR/thumbnail.jpg"; then
+        if docker compose exec -T api python channel/make_title_intro.py "$VIDEO_DIR"; then
+          echo "    title intro: added"
+        else
+          echo "    WARNING: title intro generation failed, video has no intro" >&2
+        fi
       fi
     else
       echo "    WARNING: could not determine output video path to rename" >&2
