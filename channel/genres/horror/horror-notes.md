@@ -70,6 +70,20 @@ them, kept short on purpose so it stays worth reading in full every run.
   stories that means staying sensorially open (still watching, still
   waiting). For grounded-procedural stories it means staying unresolved.
   Never trail off into a moral or a wrap-up line.
+- **Unresolved mechanism, not unresolved stakes.** What stays unexplained is
+  *how* something is possible. What must NOT stay unclear is what it
+  *means* - the specific implication or throughline the ambiguity points
+  at. Ambiguity only works when it's anchored to something concrete; an
+  ending that's vague on both the mechanism and the meaning reads as "so
+  what?" instead of unsettling, because there's nothing for the listener to
+  actually sit with. Test before finalizing: can you state in one sentence
+  what the wrongness implies about the narrator's situation, even though
+  you never explain how it's possible? ("her watch hasn't lost a second in
+  3 years, it's just 3 years behind" implies she's still living in that lost
+  day, without explaining how - that's the anchor. A story where something
+  taps back "like it's correcting you" but never implies what it wants, or
+  what happens if you get it wrong, has the unresolved mechanism with
+  nothing anchoring it - that's the failure mode this rule targets.)
 - **Audio-only constraint.** No visuals to lean on, so wrongness has to be
   carried through *countable, named* physical details (a number of turns, an
   exact time, a specific object) rather than mood adjectives like "it felt
@@ -118,6 +132,9 @@ is the wrongness in what the person believes (time-slip), doesn't remember
 - Is the single most intense sentence in the script the actual last line - not
   buried a sentence earlier, with a checking/confirming/explaining line
   tacked on after it that reads as relief or a wrap-up?
+- Is the mechanism unresolved but the meaning clear - could you state in one
+  sentence what the wrongness implies for the narrator, even without
+  explaining how it's possible?
 - Would any spatial/visual beat still parse through audio-only narration?
 - Does the youtube_title lead with one concrete, declarative fact rather
   than a question or a vague tease?
