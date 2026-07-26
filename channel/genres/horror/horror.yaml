@@ -25,19 +25,24 @@ tone: >
   come back slightly more wrong than the last. This is what escalation
   concretely looks like in practice, not just a reminder to raise stakes.
 
-  Not every story needs a watching figure or an impossible object. A liminal
-  premise (a familiar place -- hallway, stairwell, parking garage, office
-  after hours -- that loses its bearings and won't let the narrator find
-  their way back out) is a distinct kind of dread: there's nothing to run
-  from, only the absence of orientation. If a premise is missing-persons
-  flavored, it only earns horror (rather than true_crime's territory) if
-  something about the disappearance or reappearance is flatly impossible --
-  not just unsolved. See channel/genres/horror/horror-notes.md for more detail and
-  a running log of what's landed and what hasn't.
+  This genre covers scary stories broadly, not just supernatural ones. Two
+  flavors are both valid: impossible-element stories (something about the
+  situation is flatly, inexplicably wrong) and grounded procedural-crime
+  stories (a real-feeling case recounted with specific concrete details --
+  times, objects, small inconsistencies -- staying ambiguous or unresolved
+  the way a real cold case would, instead of inventing a neat solution). Pick
+  whichever flavor fits a given premise; don't force an impossible element
+  onto a premise that's stronger played straight as grounded dread, and don't
+  soften a premise that only works because something is actually impossible.
+  See channel/genres/horror/horror-notes.md for more detail and a running log
+  of what's landed and what hasn't.
 hook_style: >
-  Curiosity gap. State a specific, unsettling fact as already true without yet
-  explaining it (e.g. "the same person shows up in every recording, but no one
-  has ever seen them arrive").
+  Either works depending on the story's flavor: a curiosity gap that states a
+  specific, unsettling fact as already true without yet explaining it (e.g.
+  "the same person shows up in every recording, but no one has ever seen
+  them arrive"), or the single strangest concrete fact of a grounded case
+  (e.g. "her car was found running, doors locked, with no sign of her for
+  eleven years").
 
 topics:
   - premise: A night shift worker notices the same figure in security footage every night, but the building is provably empty each time they check.
@@ -75,11 +80,6 @@ topics:
       - He records himself in front of the mirror to prove it isn't in his head, and the footage shows the delay getting worse only in the seconds he isn't looking directly at the glass.
       - He covers every mirror in the apartment, but the same lag starts showing up in the black screen of his turned off television.
       - One morning his reflection doesn't catch up at all. It stays mid motion, still finishing a gesture he made a full minute earlier, waiting for him to leave the room first.
-  - premise: A late-shift employee takes a wrong turn in a building they've worked in for years and can't find their way back to a floor that should be two turns away.
-    substories:
-      - The elevator panel lights up a floor number that isn't in the building, and pressing it is the only button that still works.
-      - Every hallway loops back to the same stairwell no matter which direction they walk, and the exit signs keep pointing toward it.
-      - They finally reach a door marked EXIT, but it opens onto the same hallway they started in, one shade darker than before.
   - premise: A woman who went missing three years ago is spotted back in town, going about her old routine exactly as if no time had passed.
     substories:
       - She's still using her old apartment key, and it still works, even though someone else has lived there for two years.
@@ -95,3 +95,38 @@ topics:
       - The contact predicts the exact words of a conversation she's about to have with a coworker, sent to her ten minutes before it happens.
       - She deletes the contact and blocks the number, and the same messages start arriving from three people already in her phone that she's known her whole life.
       - She finally calls the number back out of anger, and her own voicemail greeting picks up, except it's not the one she recorded.
+  - premise: A small town's only late-night gas station clerk vanishes without a trace, and the only clue is a receipt left behind with a message no one can explain.
+    substories:
+      - The message on the receipt turns out to match handwriting from a decades-old missing persons case in the same town.
+      - The register shows a transaction logged for a time after the clerk was already confirmed missing.
+      - A trucker who passed through that night remembers seeing the clerk get into a car that matches no one ever questioned.
+  - premise: A hiker finds a locked box buried just off a popular trail with a note inside warning the next person who finds it.
+    substories:
+      - The box contains items that match evidence missing from an unsolved case filed years earlier.
+      - Following the note's instructions leads to a second box, and a third, each with a different warning.
+      - The hiker reports it, and investigators reveal this isn't the first box like it they've found in that county.
+  - premise: Police reopen a decades-old missing persons case after a letter arrives at the station postmarked from a town that no longer exists.
+    substories:
+      - The handwriting is confirmed to match the missing person's, but the letter is dated for a time after they vanished.
+      - The letter references a detail about the case that was never made public.
+      - Following the postmark leads investigators to a location the missing person had no known connection to.
+  - premise: A woman disappears from her own home, but her doorbell camera keeps logging motion alerts from inside the house for weeks after she's reported missing.
+    substories:
+      - Investigators find the alerts always trigger at the exact time she used to walk her dog, and the dog is never found either.
+      - One alert captures a single frame of a hand adjusting the camera's angle from inside the empty house.
+      - The pattern of alerts stops the same week a name surfaces in an unrelated cold case file two counties over.
+  - premise: A DNA kit mailed in for casual ancestry research quietly matches a decades-old unidentified body to a family that insists no one is missing.
+    substories:
+      - An aunt eventually reveals a relative was written out of every family record on purpose, decades before the match came back.
+      - The lab flags the same unidentified profile against two other cold cases filed in different states.
+      - The final identification doesn't match the family at all -- it matches someone who took that identity decades earlier.
+  - premise: A true crime podcast covering an unsolved disappearance gets an anonymous voicemail describing crime scene details that were never made public, left from a phone number tied to evidence destroyed years ago.
+    substories:
+      - Voice analysis puts the recording at only a few months old, even though the voice matches the missing person exactly.
+      - The same voicemail arrives again, word for word, an hour after the host uploads the episode about it.
+      - The carrier confirms the number has been billed and paid every month for a decade, with no account holder on file.
+  - premise: A storage unit goes up for auction after years of unpaid rent, and the winning bidder opens it to find it staged like someone still lives there, with food inside barely a week past its date.
+    substories:
+      - The rental paperwork lists a name that was reported missing the same month the unit was first leased.
+      - Facility footage shows the cash rent being paid by hand every month, but the camera never once catches a face.
+      - Taped inside a drawer, the buyer finds a spare key that opens the front door of their own house.

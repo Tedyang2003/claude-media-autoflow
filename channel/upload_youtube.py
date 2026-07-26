@@ -79,8 +79,14 @@ SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
 CATEGORY_ID = "24"  # Entertainment
 
 GENRE_TAGS = {
-    "horror": ["horror story", "scary story", "creepypasta", "horror shorts", "true horror"],
-    "true_crime": ["true crime", "true crime story", "cold case", "unsolved mystery", "true crime shorts"],
+    # Covers both impossible-element horror and grounded true-crime-style
+    # cases - true_crime used to be a separate genre with its own tag list,
+    # retired and merged into horror on 2026-07-26 (see
+    # channel/genres/horror/horror.yaml's tone field).
+    "horror": [
+        "horror story", "scary story", "creepypasta", "horror shorts", "true horror",
+        "true crime", "cold case", "unsolved mystery",
+    ],
     "revenge": ["revenge story", "malicious compliance", "petty revenge", "satisfying revenge", "revenge shorts"],
     "relationship_drama": ["relationship drama", "story time", "betrayal story", "relationship advice", "drama shorts"],
 }

@@ -33,8 +33,8 @@
 #     count - how many videos. stop-at-stage - "video" (full pipeline,
 #     default) or "script" to just validate script + pick a clip without
 #     spending time on TTS/render. genre - restrict story picking to that
-#     genre only (horror, true_crime, revenge, relationship_drama) - a
-#     channel should stick to one genre, so set this for a real run.
+#     genre only (horror, revenge, relationship_drama) - a channel should
+#     stick to one genre, so set this for a real run.
 set -euo pipefail
 
 # Prevent Windows Git Bash from mangling absolute container paths (e.g.
@@ -48,7 +48,7 @@ STOP_AT="${2:-}"
 GENRE_FILTER="${3:-}"
 
 if [ -z "$GENRE_FILTER" ] && [ -t 0 ]; then
-  echo "Which genre? (horror / true_crime / revenge / relationship_drama, blank = any genre)"
+  echo "Which genre? (horror / revenge / relationship_drama, blank = any genre)"
   read -r -p "> " GENRE_FILTER
 fi
 

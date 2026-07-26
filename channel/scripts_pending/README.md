@@ -15,8 +15,6 @@ One subfolder per genre, matching `channel/genres/<genre>/<genre>.yaml`:
 channel/scripts_pending/
   horror/
     <slug>.json
-  true_crime/
-    <slug>.json
   revenge/
     <slug>.json
   relationship_drama/

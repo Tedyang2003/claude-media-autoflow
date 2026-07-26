@@ -50,7 +50,7 @@ showing real availability instead of a made-up default:
 bash channel/generate.sh
 ```
 ```
-Which genre? (horror / true_crime / revenge / relationship_drama, blank = any genre)
+Which genre? (horror / revenge / relationship_drama, blank = any genre)
 > horror
 13 script(s) available for horror.
 How many videos? [13]
@@ -148,7 +148,6 @@ one subfolder per genre:
 ```
 channel/scripts_pending/
   horror/<slug>.json
-  true_crime/<slug>.json
   revenge/<slug>.json
   relationship_drama/<slug>.json
 ```
@@ -157,7 +156,7 @@ matching subfolder — see `channel/scripts_pending/README.md` for the exact
 file format. When a script gets used, it's moved (not deleted) to
 `channel/scripts_used/<genre>/` as a local record of what's been rendered.
 
-Keeping `scripts_pending/` stocked is the job of **four separate weekly
+Keeping `scripts_pending/` stocked is the job of **three separate weekly
 cloud routines**, one per genre, all firing Friday 9am Singapore time. Each
 one, scoped to its own genre only:
 1. Proposes 1-2 new story premises (researched from current trends)
@@ -166,8 +165,11 @@ one, scoped to its own genre only:
 3. Opens its own PR against `main`
 
 They're split per-genre (not one big routine) so each run stays focused
-instead of diluting effort across four different tones in one session, and
-so the four routines never collide writing to the same files.
+instead of diluting effort across multiple tones in one session, and so the
+routines never collide writing to the same files. `horror` covers both
+impossible-element horror and grounded true-crime-style cases now (the
+separate true_crime genre was retired and merged into it - see
+`channel/genres/horror/horror.yaml`'s `tone` field).
 
 When a PR shows up:
 1. Review it at https://github.com/Tedyang2003/claude-media-autoflow/pulls
@@ -197,7 +199,6 @@ genre, so a horror video can end up with upbeat pop music. To fix that, drop
 your own royalty-free/licensed instrumental tracks into a per-genre folder:
 ```
 resource/songs/horror/
-resource/songs/true_crime/
 resource/songs/revenge/
 resource/songs/relationship_drama/
 ```

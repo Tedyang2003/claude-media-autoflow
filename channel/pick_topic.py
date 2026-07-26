@@ -181,7 +181,7 @@ def main():
         "genre",
         nargs="?",
         default=None,
-        help="restrict picking to this genre only (e.g. horror, true_crime, "
+        help="restrict picking to this genre only (e.g. horror, "
         "revenge, relationship_drama). Omit to pick from all genres.",
     )
     parser.add_argument(

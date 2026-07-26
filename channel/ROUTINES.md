@@ -24,15 +24,24 @@ machine — you always have to `git pull` after merging its PR.
 | Routine | Genre | Trigger ID |
 |---|---|---|
 | Weekly horror story pool + scripts | horror | `trig_01HhNX4gtZYcni1LVAZxgwZ9` |
-| Weekly true crime story pool + scripts | true_crime | `trig_01JUARczPCN2cvg1dB8K6hro` |
 | Weekly revenge story pool + scripts | revenge | `trig_01NYj894mtGPjp7BwMtnTNkC` |
 | Weekly relationship drama story pool + scripts | relationship_drama | `trig_013j5PQTBcFMrqwiRkCQPnvu` |
 
-Each one is scoped to exactly one genre (reads/writes only that genre's YAML
-file and script subfolder) so a run's effort doesn't get diluted across
-four different tones in one session, and so none of the four ever collide
-writing to the same files. There's also an old combined-genre routine
-(`trig_012Bv7vg2kLRgAVj6tKaufwa`), disabled and kept only for history.
+`horror` is now a broad "scary story" genre covering both impossible-element
+horror and grounded true-crime-style cases (see `channel/genres/horror/
+horror.yaml`'s `tone` field) - the separate true_crime genre/routine was
+retired and merged into it on 2026-07-26. Its trigger
+(`trig_01JUARczPCN2cvg1dB8K6hro`) can't be deleted via the API, so it's
+disabled and renamed to `RETIRED - true_crime merged into horror (do not
+enable)` instead; re-enabling it would fail since `channel/genres/
+true_crime/` no longer exists.
+
+Each remaining routine is scoped to exactly one genre (reads/writes only
+that genre's YAML file and script subfolder) so a run's effort doesn't get
+diluted across multiple tones in one session, and so none of them ever
+collide writing to the same files. There's also an old combined-genre
+routine (`trig_012Bv7vg2kLRgAVj6tKaufwa`), disabled and kept only for
+history.
 
 Repo: `https://github.com/Tedyang2003/claude-media-autoflow`
 
