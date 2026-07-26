@@ -155,6 +155,74 @@ class TestSubtitleService(unittest.TestCase):
         )
         self.assertEqual(items[1][1], "00:00:00,000 --> 00:00:00,000")
 
+    def test_correct_splits_one_segment_covering_several_script_lines(self):
+        """
+        Whisper sometimes merges several short script sentences into one
+        segment when there's no pause between them in the narration. The old
+        greedy-forward-combine algorithm could only grow a match (many
+        segments -> one line), never shrink one (one segment -> many lines),
+        so it assigned the whole merged segment's time range to just the
+        first of those script lines and every line after it silently
+        inherited the wrong (too-early) timing for the rest of the video.
+        """
+        original_srt = (
+            "1\n00:00:00,000 --> 00:00:03,000\nFirst sentence\n\n"
+            "2\n00:00:03,000 --> 00:00:07,000\n"
+            "Second sentence here Third sentence follows\n\n"
+            "3\n00:00:07,000 --> 00:00:08,000\nFourth sentence\n\n"
+        )
+
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            subtitle_file = Path(tmp_dir) / "subtitle.srt"
+            subtitle_file.write_text(original_srt, encoding="utf-8")
+
+            subtitle.correct(
+                str(subtitle_file),
+                "First sentence. Second sentence here. Third sentence follows. Fourth sentence.",
+            )
+            items = subtitle.file_to_subtitles(str(subtitle_file))
+
+        self.assertEqual(
+            [item[2] for item in items],
+            [
+                "First sentence",
+                "Second sentence here",
+                "Third sentence follows",
+                "Fourth sentence",
+            ],
+        )
+        # The merged segment's 4-second span must be divided between the two
+        # lines it actually covers, not handed in full to just one of them -
+        # otherwise "Fourth sentence" would inherit a start time still stuck
+        # inside that span instead of its own real 00:00:07,000 segment.
+        self.assertEqual(items[1][1].split(" --> ")[0], "00:00:03,000")
+        self.assertEqual(items[2][1].split(" --> ")[1], "00:00:07,000")
+        self.assertEqual(items[3][1], "00:00:07,000 --> 00:00:08,000")
+
+    def test_correct_discards_hallucinated_extra_subtitle_segment(self):
+        """
+        Whisper occasionally hallucinates a short segment with no real
+        script counterpart (misheard silence/noise as speech). Without a
+        way to skip it, that one bogus segment permanently offsets every
+        script line after it against the wrong subtitle segment for the
+        rest of the video.
+        """
+        original_srt = (
+            "1\n00:00:00,000 --> 00:00:02,000\nFirst real line\n\n"
+            "2\n00:00:02,000 --> 00:00:02,400\nUnrelated hallucinated text\n\n"
+            "3\n00:00:02,400 --> 00:00:04,000\nSecond real line\n\n"
+        )
+
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            subtitle_file = Path(tmp_dir) / "subtitle.srt"
+            subtitle_file.write_text(original_srt, encoding="utf-8")
+
+            subtitle.correct(str(subtitle_file), "First real line. Second real line.")
+            items = subtitle.file_to_subtitles(str(subtitle_file))
+
+        self.assertEqual([item[2] for item in items], ["First real line", "Second real line"])
+        self.assertEqual(items[1][1], "00:00:02,400 --> 00:00:04,000")
+
     def test_file_to_subtitles_keeps_last_block_without_trailing_newline(self):
         """
         The final subtitle must be parsed even when the SRT file does not end

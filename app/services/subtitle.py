@@ -1,6 +1,7 @@
 import json
 import os.path
 import re
+from collections import namedtuple
 from timeit import default_timer as timer
 
 try:
@@ -197,6 +198,107 @@ def similarity(a, b):
     return 1 - (distance / max_length)
 
 
+MAX_SUBTITLE_SKIP = 2
+MAX_SUBTITLE_COMBINE = 6
+MAX_SCRIPT_COMBINE = 4
+MATCH_THRESHOLD = 0.8
+# similarity() length-normalizes by max(len(a), len(b)), so a longer
+# combination can edge out a shorter, simpler one by a hair purely because
+# the denominator inflated - not because it's a genuinely better match (this
+# is what let Whisper mis-hearing "eleven" as "11" absorb several unrelated
+# segments before the old greedy loop gave up). Requiring a real margin
+# before preferring more segments/lines keeps the minimal explanation unless
+# a bigger one is meaningfully better.
+MATCH_EPSILON = 0.03
+
+_Alignment = namedtuple(
+    "_Alignment", ["score", "skip", "subs_consumed", "scripts_consumed", "subtitle_text"]
+)
+
+
+def _srt_timestamp_to_seconds(timestamp: str) -> float:
+    hms, ms = timestamp.strip().split(",")
+    hours, minutes, seconds = (int(part) for part in hms.split(":"))
+    return hours * 3600 + minutes * 60 + seconds + int(ms) / 1000
+
+
+def _split_time_range(start_time: str, end_time: str, weights: list) -> list:
+    """Splits one subtitle segment's time range proportionally (by character
+    weight) across several script lines it actually covers, so each line
+    gets its own plausible timing instead of all of them sharing - or each
+    claiming in full - the same segment's duration."""
+    start_seconds = _srt_timestamp_to_seconds(start_time)
+    end_seconds = _srt_timestamp_to_seconds(end_time)
+    duration = end_seconds - start_seconds
+    total_weight = sum(weights) or 1
+
+    ranges = []
+    cursor = start_seconds
+    for i, weight in enumerate(weights):
+        slice_end = end_seconds if i == len(weights) - 1 else cursor + duration * (weight / total_weight)
+        ranges.append(
+            (
+                utils.time_convert_seconds_to_hmsm(cursor),
+                utils.time_convert_seconds_to_hmsm(slice_end),
+            )
+        )
+        cursor = slice_end
+    return ranges
+
+
+def _best_alignment(script_lines, script_index, subtitle_items, subtitle_index):
+    """Searches a bounded window for the best way to align the upcoming
+    script line(s) against the upcoming subtitle segment(s).
+
+    Whisper's segmentation doesn't reliably line up 1:1 with script
+    sentences: it sometimes hallucinates an extra segment with no script
+    counterpart (misheard silence/noise), and sometimes merges several short
+    script sentences into one segment when there's no pause between them. A
+    plain greedy forward-combine only handles "one script line needs several
+    subtitle segments" - it can't recover from either of those other two
+    cases, so a single bad segment permanently offsets every line after it
+    for the rest of the video. This tries skipping leading segments (as
+    hallucinated extras) and combining in both directions, returning
+    whichever combination scores highest without being an unnecessarily
+    large explanation for only a marginal score gain.
+    """
+    candidates = []
+    script_line = script_lines[script_index].strip()
+
+    for skip in range(0, MAX_SUBTITLE_SKIP + 1):
+        start = subtitle_index + skip
+        if start >= len(subtitle_items):
+            break
+
+        combined_subs = subtitle_items[start][2].strip()
+        for subs_consumed in range(1, MAX_SUBTITLE_COMBINE + 1):
+            idx = start + subs_consumed - 1
+            if idx >= len(subtitle_items):
+                break
+            if subs_consumed > 1:
+                combined_subs = f"{combined_subs} {subtitle_items[idx][2].strip()}"
+            score = similarity(script_line, combined_subs)
+            candidates.append((score, skip, subs_consumed, 1, combined_subs))
+
+        subtitle_text = subtitle_items[start][2].strip()
+        combined_script = script_line
+        for scripts_consumed in range(2, MAX_SCRIPT_COMBINE + 1):
+            s_idx = script_index + scripts_consumed - 1
+            if s_idx >= len(script_lines):
+                break
+            combined_script = f"{combined_script} {script_lines[s_idx].strip()}"
+            score = similarity(combined_script, subtitle_text)
+            candidates.append((score, skip, 1, scripts_consumed, subtitle_text))
+
+    if not candidates:
+        return None
+
+    max_score = max(c[0] for c in candidates)
+    close_enough = [c for c in candidates if c[0] >= max_score - MATCH_EPSILON]
+    close_enough.sort(key=lambda c: c[1] + (c[2] - 1) + (c[3] - 1))
+    return _Alignment(*close_enough[0])
+
+
 def correct(subtitle_file, video_script):
     subtitle_items = file_to_subtitles(subtitle_file)
     normalized_script = utils.normalize_script_for_subtitle_matching(video_script)
@@ -215,69 +317,67 @@ def correct(subtitle_file, video_script):
             new_subtitle_items.append(subtitle_items[subtitle_index])
             script_index += 1
             subtitle_index += 1
-        else:
-            combined_subtitle = subtitle_line
-            start_time = subtitle_items[subtitle_index][1].split(" --> ")[0]
-            # Kept separate from `end_time` below: if the greedy combine
-            # loop fails to find a good enough match, we fall back to this
-            # single segment's own timing rather than whatever `end_time`
-            # drifted to during the failed attempt.
-            original_end_time = subtitle_items[subtitle_index][1].split(" --> ")[1]
-            end_time = original_end_time
-            next_subtitle_index = subtitle_index + 1
+            continue
 
-            while next_subtitle_index < len(subtitle_items):
-                next_subtitle = subtitle_items[next_subtitle_index][2].strip()
-                if similarity(
-                    script_line, combined_subtitle + " " + next_subtitle
-                ) > similarity(script_line, combined_subtitle):
-                    combined_subtitle += " " + next_subtitle
-                    end_time = subtitle_items[next_subtitle_index][1].split(" --> ")[1]
-                    next_subtitle_index += 1
-                else:
-                    break
+        alignment = _best_alignment(script_lines, script_index, subtitle_items, subtitle_index)
 
-            if similarity(script_line, combined_subtitle) > 0.8:
+        if alignment is not None and alignment.score > MATCH_THRESHOLD:
+            start = subtitle_index + alignment.skip
+            if alignment.skip:
+                dropped = [s[2].strip() for s in subtitle_items[subtitle_index:start]]
                 logger.warning(
-                    f"Merged/Corrected - Script: {script_line}, Subtitle: {combined_subtitle}"
+                    f"Discarded {alignment.skip} unmatched subtitle segment(s) "
+                    f"(likely Whisper mishearing silence/noise): {dropped}"
                 )
-                new_subtitle_items.append(
-                    (
-                        len(new_subtitle_items) + 1,
-                        f"{start_time} --> {end_time}",
-                        script_line,
+
+            seg_start_time = subtitle_items[start][1].split(" --> ")[0]
+            seg_end_time = subtitle_items[start + alignment.subs_consumed - 1][1].split(" --> ")[1]
+
+            if alignment.scripts_consumed > 1:
+                lines = script_lines[script_index : script_index + alignment.scripts_consumed]
+                weights = [len(line.strip()) or 1 for line in lines]
+                time_ranges = _split_time_range(seg_start_time, seg_end_time, weights)
+                logger.warning(
+                    f"Split - one subtitle segment covers {alignment.scripts_consumed} "
+                    f"script lines (Whisper merged them with no pause between): {lines}"
+                )
+                for line, (line_start, line_end) in zip(lines, time_ranges):
+                    new_subtitle_items.append(
+                        (len(new_subtitle_items) + 1, f"{line_start} --> {line_end}", line.strip())
                     )
-                )
-                corrected = True
-                script_index += 1
-                subtitle_index = next_subtitle_index
             else:
-                # similarity() length-normalizes by max(len(a), len(b)), so
-                # for a short script_line the loop above can keep growing
-                # combined_subtitle indefinitely - each longer, still-
-                # unrelated combination scores higher purely because the
-                # denominator inflates faster than the edit distance does
-                # (e.g. Whisper transcribing "eleven" as "11": the combine
-                # loop kept absorbing unrelated segments before finally
-                # giving up). Since the combination didn't actually help,
-                # don't inherit its drifted end_time or advanced index -
-                # fall back to a plain 1:1 correction against just this one
-                # original segment, so a single mismatched word can't
-                # stretch its caption across several unrelated seconds or
-                # throw off every subtitle timing after it.
                 logger.warning(
-                    f"Mismatch - Script: {script_line}, Subtitle: {combined_subtitle}"
+                    f"Merged/Corrected - Script: {script_line}, Subtitle: {alignment.subtitle_text}"
                 )
                 new_subtitle_items.append(
                     (
                         len(new_subtitle_items) + 1,
-                        f"{start_time} --> {original_end_time}",
+                        f"{seg_start_time} --> {seg_end_time}",
                         script_line,
                     )
                 )
-                corrected = True
-                script_index += 1
-                subtitle_index += 1
+
+            corrected = True
+            script_index += alignment.scripts_consumed
+            subtitle_index = start + alignment.subs_consumed
+        else:
+            # No combination in the search window is a good enough match -
+            # fall back to a plain 1:1 correction against just this one
+            # original segment, so a single mismatched word can't stretch
+            # its caption across several unrelated seconds or throw off
+            # every subtitle timing after it.
+            start_time, end_time = subtitle_items[subtitle_index][1].split(" --> ")
+            logger.warning(f"Mismatch - Script: {script_line}, Subtitle: {subtitle_line}")
+            new_subtitle_items.append(
+                (
+                    len(new_subtitle_items) + 1,
+                    f"{start_time} --> {end_time}",
+                    script_line,
+                )
+            )
+            corrected = True
+            script_index += 1
+            subtitle_index += 1
 
     # Process the remaining lines of the script.
     while script_index < len(script_lines):
