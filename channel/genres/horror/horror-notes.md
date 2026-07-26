@@ -233,3 +233,54 @@ above (never blended), keeps its single escalation detail numeric or named
 rather than atmospheric, and places a longer setup sentence immediately
 before each escalation beat and a short one for the beat itself, per the
 sprint/jog/pause idea.
+
+## Research: the uncanny-to-active-threat ceiling, and Shorts title CTR craft (2026-07-26)
+
+Pending pool at start of this run: 5 of 33 premise/substory combos scripted
+(the liminal building premise, the 3-year-missing-woman premise, and one
+reflection substory), 28 unscripted. Plenty of backlog, so no new premises
+added this run. Research skipped re-covering uncanny-vs-monster,
+liminal-through-audio, the three missing-persons mechanisms, and general
+pacing (all logged 07-23 through 07-25) and went narrower on two follow-ups.
+
+**There is a ceiling on escalation: uncanny stops being uncanny the moment it
+becomes an active, physical threat.** Horror craft sources are specific that
+the uncanny is a register, not just a lower gear of monster horror. An
+object read as uncanny (subtly wrong, faintly threatening, ambiguous) stops
+producing that effect the instant it crosses into overt action, the
+canonical bad example being a living doll that stops being uncanny the
+moment it's "just running around stabbing people," because at that point
+it's a slasher-monster problem, not an uncanny one. This matters for our
+pattern-then-fracture rule specifically at the final escalation beat: our
+existing rule (each beat should be more deliberate, closer, or aware than
+the last) is correct, but "more deliberate" has to keep expressing itself
+through the same impossible-but-non-violent mechanism the story established,
+not resolve into the thing lunging, chasing, or causing physical harm. A
+reflection getting a full minute behind and staying mid-gesture is still
+uncanny. A reflection climbing out of the mirror to grab the narrator would
+cross into monster-horror and, per this principle, would read as less scary,
+not more, despite being a "bigger" event. Practical rule for every script
+this run and going forward: the final PAYOFF beat should be the most aware
+or most deliberate expression of the same non-violent impossible mechanism,
+never a new violent capability the earlier beats didn't already imply.
+Source: [Underpinning Your Horror in the Uncanny](https://countercraft.substack.com/p/underpinning-your-horror-in-the-uncanny), [How to Use the Uncanny in Your Writing](https://mythcreants.com/blog/how-to-use-the-uncanny-in-your-writing/)
+
+**Shorts-specific title CTR craft.** Beyond "under 100 characters" (YouTube's
+hard limit, already in the pending-script README), Shorts-specific guidance
+is narrower: declarative statements outperform questions, the concrete
+keyword/fact should land in the first four or five words (mobile UI often
+truncates past 55 to 60 characters even though the field allows more), and a
+specific number in the title measurably lifts CTR versus a title with none.
+This confirms rather than overturns what our best existing titles already do
+("My Building Only Has 8 Floors. The Elevator Panel Lit Up Floor 11.",
+"Her Watch Hasn't Lost A Second In 3 Years, It's Just 3 Years Behind") and
+gives a concrete standard to hold every future title to: lead with the
+single most concrete, countable fact of the story, state it declaratively,
+and don't bury it after a throat-clearing clause. Source: [YouTube Title Best Practices: 12 Rules for Higher CTR (2026)](https://humbleandbrag.com/blog/youtube-title-best-practices), [YouTube Title Formulas 2026: 25 Formats That Hit 8%+ CTR](https://fluxnote.io/guides/how-to-write-viral-youtube-titles-2026)
+
+**How this changed this run's approach:** every script written this run was
+checked so its final escalation beat sharpens awareness/intent through the
+same established mechanism rather than adding a new violent or physical
+capability, and every youtube_title this run leads with one concrete
+countable fact stated as a declarative sentence rather than a question or a
+vague tease.
