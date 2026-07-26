@@ -100,7 +100,7 @@ but they behave differently once exhausted:
 
 Each finished video gets its own folder in
 `channel/upload_collection/produced/<genre>_<slug-of-subject>_<timestamp>/`:
-```
+```ull
 video.mp4
 thumbnail.jpg
 script.json   {"genre": ..., "subject": ..., "youtube_title": ..., "youtube_tags": [...], "script": ...}
@@ -208,6 +208,22 @@ via `channel/pick_bgm.py` — a small pool (5-10 tracks) is plenty, repeats
 across videos are fine, same as background footage. If a genre's folder is
 empty, that genre just falls back to the generic random pool instead of
 failing the batch — so you can fill these in gradually, one genre at a time.
+
+Tracks pulled from different royalty-free sources are rarely mastered to
+the same loudness (one measured batch spanned nearly 10 dB LUFS within a
+single genre folder), and `bgm_volume` (§7) is just a flat multiplier —
+so an unnormalized pool means perceived music volume varies video to video
+depending on which track got randomly picked, even with `bgm_volume`
+unchanged. After adding new tracks to any `resource/songs/<genre>/`
+folder, normalize them:
+```bash
+docker compose exec -T api python3 channel/normalize_bgm.py          # all genres
+docker compose exec -T api python3 channel/normalize_bgm.py horror   # just one
+```
+Two-pass loudness normalization to -16 LUFS, in place. Safe to re-run any
+time — tracks already close to target are skipped rather than re-encoded,
+so running it after adding a few new files won't degrade ones already
+normalized.
 
 ## 7. Config notes
 
