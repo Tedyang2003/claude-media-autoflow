@@ -62,6 +62,12 @@ RUN if [ "$PIP_USE_OFFICIAL" = "1" ]; then \
         pip install --no-cache-dir --retries 3 --timeout 60 -r requirements.txt; \
     fi
 
+# faster-whisper's GPU mode (device="cuda" in config.toml) needs cuBLAS/cuDNN
+# at runtime. requirements.txt installs these as plain pip packages instead
+# of switching to an nvidia/cuda base image, so ctranslate2 needs to be
+# pointed at where pip put them.
+ENV LD_LIBRARY_PATH="/usr/local/lib/python3.11/site-packages/nvidia/cublas/lib:/usr/local/lib/python3.11/site-packages/nvidia/cudnn/lib:${LD_LIBRARY_PATH}"
+
 # Now copy the rest of the codebase into the image
 COPY . .
 

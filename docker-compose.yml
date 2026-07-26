@@ -14,3 +14,10 @@ services:
       - HF_HOME=/MoneyPrinterTurbo/storage/hf_cache
     volumes: *common-volumes
     restart: always
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
