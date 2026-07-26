@@ -139,3 +139,56 @@ is the wrongness in what the person believes (time-slip), doesn't remember
   (2026-07-26).** Its 7 grounded-procedural premises now live in
   `horror.yaml`; see "two valid registers" above for how the merge changed
   the craft rules.
+
+## Research log - 2026-07-26 (pool restock run)
+
+Pool check first: 25 files already existed, 22 matched a current `horror.yaml`
+combo (3 were orphaned `liminal_*` files left over from the retirement, dead
+weight since nothing in `horror.yaml` matches them anymore, left in place
+rather than deleted since cleanup wasn't in scope this run). That left 29
+unscripted combos, well over the 10-script cap, so no new premises were
+added this run - the backlog already covers it.
+
+Went deeper than the existing "uncanny vs. monster" framing on three fronts,
+since nothing specific was flagged as uncovered in the (now-compacted) notes:
+
+- **Impossible-element tropes (missing time / time-slip / duplication).**
+  Confirmed these map directly onto named tropes: "Missing Time" (a jump
+  with no memory of the interval), "time slip" (moving through time by
+  unknown means, no control or understanding of the mechanism), and
+  doppelganger folklore (a true double "just appears," no birth or
+  explanation, historically read as an omen rather than an origin story to
+  solve). One adjacent trope, "Identity Amnesia" (losing the sense of who
+  you are entirely), is deliberately out of scope for this pool: our
+  narrators always keep a stable sense of self and just have a blank
+  window or a wrong belief, which reads as a sharper, more specific hook
+  than full identity confusion would. No new mechanism needed, the
+  existing four (missing time, changeling, time-slip, duplication) already
+  cover the trope space cleanly.
+- **Grounded true-crime pacing.** The concrete technique worth adopting:
+  *information delay as a deliberate withhold*, not just chronological
+  telling - state that something important is about to be found or change
+  ("what turned up next would reopen the whole case"), let a full beat
+  pass, then deliver it, rather than revealing a detail the moment it's
+  found. This sharpens the existing "order for suspense, not chronology"
+  rule into something more specific: hold, don't just reorder. Also found
+  a named, reusable version of the "one specific checkable mismatch" this
+  file already asks for: the "Suspicious Lack of Theft" trope (valuables or
+  expensive items deliberately left untouched at a scene that's supposed
+  to read as a robbery, implying the real motive or the staging was
+  something else). Used directly in this run's gas station and cold case
+  letter scripts.
+- **Narrated short-form pacing generally.** Retention data confirms
+  completion percentage matters more than absolute seconds, which is
+  already consistent with this pool's 150-300 word target - no reason to
+  shorten scripts to chase a raw length benchmark. One useful reframing:
+  "the best short-form scripts sometimes slow down exactly where the
+  viewer expects acceleration." That's the same instinct behind this
+  file's existing "longer sentence right before the escalation beat, then
+  a short blunt one for the beat itself" rule, just independent
+  confirmation it's the right instinct rather than a new technique.
+
+Net effect on this run: no changes to the core rules above, this research
+sharpened execution (the delay-then-deliver beat, the untouched-valuables
+mismatch) rather than surfacing a new mechanism or register. Applied both
+concretely in the grounded-procedural scripts added this run.
