@@ -124,3 +124,113 @@ around them (duplication)?
   (2026-07-26).** Its 7 grounded-procedural premises now live in
   `horror.yaml`; see "two valid registers" above for how the merge changed
   the craft rules.
+
+## Research log
+
+### 2026-07-26 - impossible-element mechanisms, true-crime pacing, short-form craft
+
+No prior dated research section flagged a specific gap, so this pass went
+deeper on the three fallback areas: concrete missing-time/time-slip/
+duplication tropes, grounded true-crime pacing conventions, and general
+narrated short-form horror craft. Findings, and what each changed or
+confirmed:
+
+- **Missing time should open on a lost object, not a vague feeling.** The
+  classic reference case (L. Ron Hubbard's "Fear") opens with the
+  character noticing his hat is missing before he registers that four
+  hours are also missing. The concrete, countable loss comes first and the
+  time gap is inferred from it, not announced directly. This confirms and
+  sharpens the existing missing-time mechanism note: a script in this
+  mechanism should surface a small, specific, already-known object or
+  detail as wrong first (a missing hat, a full tank now empty, a load of
+  laundry already folded) and let the narrator do the arithmetic on-page
+  that reveals the gap, rather than opening with "I don't remember what
+  happened." This is a stronger HOOK for missing-time stories than
+  starting with the confusion itself.
+- **Folklore doppelganger "tells" are a ready-made pattern-then-fracture
+  device for duplication stories.** European doppelganger folklore holds
+  that a double casts no shadow and has no reflection, i.e. there's a
+  known, checkable test for the impossible thing. That's a mundane,
+  repeatable action (check the shadow, check the mirror) our escalation
+  technique already wants, and it comes with a built-in fracture: the
+  test should keep passing (no shadow, as expected) right up until it
+  doesn't, at which point the double clearing the "should be impossible"
+  test is a sharper, more deliberate final beat than just seeing the
+  double again somewhere new. Useful specifically for the duplication/
+  bilocation mechanism, not a general instruction to add folklore lore
+  dumps into scripts.
+- **True crime structure: narrative order, not discovery order.** Multiple
+  sources on podcast/case writing converge on the same point already in
+  our rules (order PAYOFF for suspense, include a false lead) but add a
+  sharper framing: open on the single most compelling moment of the case
+  (the body found, the detail that overturns the official account) and
+  trust that the hook's only job is earning the next few seconds, not
+  fully contextualizing the case. Full biographical or timeline context
+  can wait until after that moment lands. This is a confirmation of an
+  existing rule, not a new one, but it sharpens "open on the dramatic
+  moment" into "open on the single most compelling fact, full stop, before
+  any context."
+- **Grounded true-crime tropes worth having in the toolbox:** a trusted,
+  ordinary-seeming person turning out to hold the dark secret (versus a
+  stranger), and small case details that only make sense in hindsight.
+  These are character/detail patterns for grounded-procedural premises,
+  not mechanisms to force into impossible-element stories.
+- **General short-form horror craft confirms "one mechanism only."**
+  Advice on short horror repeatedly stresses a small cast, one location,
+  and one central idea driving the whole piece, plus endings that are
+  memorable specifically because they're ambiguous or unsettling rather
+  than resolved. This confirms two things already in practice here: don't
+  bolt a second impossible element onto a story that already established
+  one (the mirror-then-TV-then-microwave mistake was partly this too, not
+  just repetition without escalation), and the LOOP beat carries
+  disproportionate narrative weight, so it should never be rushed or
+  treated as a wrap-up line.
+
+Net effect on this run's scripts: missing-time-flavored beats favor
+opening on a specific lost object where the premise allows it; duplication-
+flavored beats can use a "checkable folklore tell" as the mundane pattern
+that eventually fails; true-crime-flavored scripts open harder on the
+single strangest fact with context deferred; and no script this run
+introduces more than one impossible mechanism.
+
+### 2026-07-26 - grounded-procedural craft, carried forward from an earlier unmerged run
+
+While preparing this run's branch, an earlier, never-merged run's commit
+was found already sitting on the same branch name (10 scripts plus its own
+research addition, never opened as a PR). That work predates this repo's
+actual true_crime merge commit, so its own pool-status notes are stale
+(it believed horror.yaml had zero grounded-procedural premises at all,
+which was true of the branch it was working from but not of what actually
+landed on main) and its 10 scripts are all impossible-element or liminal.
+Its scripts were verified against the current horror.yaml, found valid and
+non-duplicative of anything else in the pending pool, and folded into this
+run rather than discarded (see the PR for the full list). Its
+grounded-procedural research, however, is still accurate and wasn't
+duplicated by this run's own research above, so it's captured here:
+
+- **Concrete staging/inconsistency tropes.** Real staged-scene cases turn
+  on specific, checkable mismatches: obviously valuable items (cash,
+  jewelry) left untouched in a supposed burglary, a claimed distance or
+  timeline contradicted by physical evidence or a witness account. For our
+  writing, the grounded-procedural equivalent of "one undeniable fact" is
+  one specific, checkable physical or record-based mismatch, not a pile of
+  vague unease.
+- **Avoid the "quiet, tight-knit town" opener as a cliche.** True-crime
+  narration reaching for longtime-resident testimony about how peaceful
+  and safe the town was, right before the crime undercuts it, is
+  recognizable enough now to read as a cliche rather than a hook. Establish
+  setting fast without leaning on that specific frame.
+- **The unresolved ending still needs a sharp, specific unanswered detail,
+  not a shrug.** This matches our own rule that grounded-procedural LOOP
+  beats stay unresolved, with an added edge: unresolved has to mean one
+  pointed, still-unexplained fact or contradiction, the same way the
+  impossible-element register's LOOP needs a specific lingering image
+  rather than vague dread, not a story that just trails off.
+
+Sources (from the carried-forward research): [Why Some Crimes Feel
+Familiar](https://www.guyhadleigh.com/blog/why-some-crimes-feel-familiar-the-story-patterns-true-crime-fans-can-t-resist),
+[Crime Reconstruction - TV Tropes](https://tvtropes.org/pmwiki/pmwiki.php/Main/CrimeReconstruction),
+[How Investigators Expose Staged Crime
+Scenes](https://becomecrimesceneinvestigator.com/how-investigators-expose-staged-crime-scenes/),
+[10 Most Unrealistic True Crime Show
+Cliches](https://www.watchmojo.com/articles/10-most-unrealistic-true-crime-show-cliches).
