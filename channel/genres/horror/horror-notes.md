@@ -115,6 +115,9 @@ is the wrongness in what the person believes (time-slip), doesn't remember
 - (Grounded-procedural) Is the LOOP still ambiguous/unresolved, not a solved
   mystery? Does it open on the case's dramatic moment rather than
   biography, with at least one false lead before the reveal?
+- Is the single most intense sentence in the script the actual last line - not
+  buried a sentence earlier, with a checking/confirming/explaining line
+  tacked on after it that reads as relief or a wrap-up?
 - Would any spatial/visual beat still parse through audio-only narration?
 - Does the youtube_title lead with one concrete, declarative fact rather
   than a question or a vague tease?
