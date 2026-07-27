@@ -34,9 +34,9 @@ from app.services.voice import convert_rate_to_percent, parse_voice_name
 from make_thumbnail import build_card_overlay
 
 TITLE_AUDIO_PADDING_SECONDS = 0.4
-# Matches --voice-rate 1.1 passed to cli.py in generate.sh, so the title
+# Matches --voice-rate 1.25 passed to cli.py in generate.sh, so the title
 # card and the story narration read at the same pace.
-VOICE_RATE = 1.1
+VOICE_RATE = 1.25
 CANVAS_SIZE = "1080:1920"
 
 

@@ -196,7 +196,7 @@ for i in $(seq 1 "$COUNT"); do
   fi
   # Stream progress live instead of buffering silently, but still capture
   # the full log (needed below to parse the final JSON result line).
-  # --voice-rate 1.1 (10% faster than edge-tts default) - matches the same
+  # --voice-rate 1.25 (25% faster than edge-tts default) - matches the same
   # rate applied to the title-card narration in make_title_intro.py, so
   # both segments read at a consistent pace.
   RUN_LOG="$(mktemp)"
@@ -210,7 +210,7 @@ for i in $(seq 1 "$COUNT"); do
     --font-size 70 \
     --stroke-width 8 \
     --voice-name "$VOICE" \
-    --voice-rate 1.1 \
+    --voice-rate 1.25 \
     --video-source local \
     --video-materials "$CLIP" \
     "${BGM_ARGS[@]}" \
