@@ -69,8 +69,31 @@ and records the resulting video ID/URL in its `script.json`. A failed
 upload moves the folder back to `evaluated/` so the next run retries it -
 nothing is left half-uploaded or silently dropped.
 
-Title comes from the story's premise (the `subject` field in `script.json`,
-truncated to fit YouTube's 100-character limit). Description is the full
-script text plus a handful of genre-appropriate hashtags. Both are meant as
-a solid starting draft - edit them in YouTube Studio before making anything
-public if you want to fine-tune.
+Title and tags come straight from `script.json`'s `youtube_title`/
+`youtube_tags` fields (required, written by whoever wrote the script - see
+`channel/scripts_pending/README.md`), not derived or truncated here.
+Description is the full script text plus the merged tags as hashtags.
+
+## Optional: Telegram notification on successful upload
+
+If you want a phone notification with the thumbnail every time a video
+successfully posts, create `channel/.state/telegram_config.json`
+(gitignored, never commit it - it holds a bot token):
+```json
+{
+  "bot_token": "<your bot token>",
+  "chat_id": "<your chat id>"
+}
+```
+To get these:
+1. Message [@BotFather](https://t.me/BotFather) on Telegram, send `/newbot`,
+   follow the prompts - it gives you a bot token.
+2. Send your new bot any message (e.g. "hi"), then visit
+   `https://api.telegram.org/bot<YOUR_TOKEN>/getUpdates` in a browser and
+   read your chat ID out of the JSON response (`"chat":{"id": ...}`).
+
+With that file in place, every successful upload sends you the thumbnail
+plus title, genre, story premise, tags, and the real YouTube link. If the
+file isn't there, this is silently skipped - it's optional, not everyone
+using this repo wants a Telegram bot. A notification failure never fails
+the actual upload (the video's already posted by the time this runs).
