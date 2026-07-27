@@ -199,12 +199,18 @@ for i in $(seq 1 "$COUNT"); do
   # --voice-rate 1.25 (25% faster than edge-tts default) - matches the same
   # rate applied to the title-card narration in make_title_intro.py, so
   # both segments read at a consistent pace.
+  # --video-clip-duration 8 + --video-clip-speed 1.3: short jump-cut
+  # segments played back fast, instead of one static 3-minute shot -
+  # matches typical fast-cut short-form pacing rather than a single long
+  # take. video_concat_mode defaults to "random", so this cuts between
+  # multiple random segments taken from the one picked clip.
   RUN_LOG="$(mktemp)"
   docker compose exec api python cli.py \
     --video-subject "$SUBJECT" \
     --video-script "$SCRIPT" \
     --video-aspect 9:16 \
-    --video-clip-duration 180 \
+    --video-clip-duration 8 \
+    --video-clip-speed 1.3 \
     --subtitle-position center \
     --font-name "Fredoka-Bold.ttf" \
     --font-size 70 \
