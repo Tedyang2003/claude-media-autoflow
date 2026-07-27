@@ -212,3 +212,65 @@ Net effect on this run: no changes to the core rules above, this research
 sharpened execution (the delay-then-deliver beat, the untouched-valuables
 mismatch) rather than surfacing a new mechanism or register. Applied both
 concretely in the grounded-procedural scripts added this run.
+
+## Research log - 2026-07-27 (pool restock run)
+
+Pool check first: 35 files existed, 32 matched a current `horror.yaml` combo
+and were complete (script + youtube_title + youtube_tags all present); the
+other 3 are the orphaned `liminal_*` files from the earlier retirement,
+still dead weight, still left in place since cleanup isn't in scope. That
+left 19 unscripted combos across 8 premises, well over the 10 script cap, so
+no new premises were added this run either.
+
+The 2026-07-26 log didn't flag a specific uncovered angle for next time, so
+this run picked its own gaps based on what this run's backlog actually
+needed: the "man mistaken for a stranger" premise (a duplication flavor not
+yet represented in the pool the way changeling/time-slip/missing-time
+already are) and the two camera/doorbell premises with post-disappearance
+device activity, both entirely unscripted going into this run.
+
+- **Vardoger (new named trope, impossible-element).** Norwegian folklore: a
+  spirit or presence that precedes a person to a location, doing or saying
+  things in their voice or manner before they physically arrive, usually
+  read as a benign omen of their impending arrival rather than a sinister
+  double. This is a sharper reference point for the "mistaken for a
+  stranger" premise than generic doppelganger framing, because the folklore
+  version is explicitly benevolent, which gives the craft technique of
+  introducing the phenomenon in a way that could initially read as
+  explainable or even comforting (people who think they just saw you, five
+  minutes ago) before the story withholds that comfort. Used this run:
+  the "corners someone who insists they just spoke to him" beat leans on
+  this benign-first framing before the photo and self-test beats remove it.
+- **Digital/smart home activity continuing after a disappearance.** Confirmed
+  this is a live enough space to be a recognizable fiction convention
+  (searches surfaced multiple existing smart-home horror properties built
+  on exactly this idea) but turned up no concrete new mechanism beyond what
+  this pool already uses for the camera/contact premises: an account, device,
+  or log that keeps behaving as if the person is still present. No new
+  technique here, just confirmation the smart camera and doorbell camera
+  premises are on well trodden, audience tested ground rather than a niche
+  angle, which is reassurance rather than new craft.
+- **True crime podcast tip conventions.** Confirmed anonymous tip lines run
+  by podcast hosts are a real, established practice (not just a fictional
+  device), which matters for the still unscripted "true crime podcast
+  gets an anonymous voicemail" premise: opening on the mundane, established
+  fact that podcasts really do run tip lines is a stronger grounding move
+  than treating the voicemail itself as the first strange thing. Noted for
+  when that premise gets scripted in a future run; not used this run since
+  no substory from that premise was written this time.
+- **Narrated short-form pacing, independent confirmation.** A second pass
+  on retention advice independently reproduced two rules this file already
+  has (pattern-then-fracture escalation, one idea per sentence) rather than
+  surfacing anything new. One specific number worth logging: sources
+  consistently place the "first sign something is wrong" beat around the
+  back third of a short's runtime, not immediately after the hook, which
+  matches this pool's existing CONTEXT-then-PAYOFF pacing (establish the
+  normal pattern first, let the first crack show partway into the PAYOFF,
+  not in the HOOK itself).
+
+Net effect: one genuinely new technique (vardoger's benign-first framing,
+applied to the stranger premise this run), one confirmation with a note for
+a future run (tip line grounding for the podcast premise), one pure
+reassurance finding (smart home device horror is well trodden ground), and
+one independent confirmation of existing pacing rules with a sharper number
+attached. No changes to the core rules or mechanism list above.
