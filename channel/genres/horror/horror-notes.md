@@ -47,16 +47,35 @@ them, kept short on purpose so it stays worth reading in full every run.
   strangest fact of the case, full stop ("she vanished from a locked
   room"), before any context - the hook's only job is earning the next few
   seconds, not contextualizing the case, so biographical/timeline setup
-  waits until after it lands. Order the PAYOFF for suspense, not
-  chronology: a false lead or dead end the investigation actually chased is
-  worth including before the real answer. The equivalent of "one undeniable
-  fact" for this register is one specific, checkable physical or
-  record-based mismatch (valuables untouched in a supposed burglary, a
-  timeline contradicted by evidence) rather than a pile of vague unease.
-  One small, specific human detail about the missing/victim (not a
-  backstory dump) is worth more than none. Avoid the "quiet, tight-knit
-  town" testimony opener specifically - it reads as a cliche now, not a
-  hook.
+  waits until after it lands. Order the PAYOFF for suspense: don't just
+  reorder events, actively withhold - state that something important is
+  about to be found or change ("what turned up next would reopen the whole
+  case"), let a beat pass, then deliver it, rather than revealing a detail
+  the moment it's found. A false lead or dead end the investigation
+  actually chased is worth including before the real answer. The
+  equivalent of "one undeniable fact" for this register is one specific,
+  checkable physical or record-based mismatch - the named, reusable version
+  is "Suspicious Lack of Theft" (valuables or expensive items deliberately
+  left untouched at a scene that's supposed to read as a robbery, implying
+  the real motive or staging was something else) - rather than a pile of
+  vague unease. One small, specific human detail about the missing/victim
+  (not a backstory dump) is worth more than none. Avoid the "quiet,
+  tight-knit town" testimony opener specifically - it reads as a cliche now,
+  not a hook.
+- **Grounded-procedural needs narrated tension, not report voice.** The
+  single clearest failure mode found in real feedback on this pool: a
+  script can hit every structural beat above and still fail if it's voiced
+  like a police report or a Wikipedia summary - "investigators traced,"
+  "a search of the property turned up" is passive, agentless construction
+  that tells rather than shows, and professional writing guidance is
+  unambiguous that passive voice specifically weakens sentences and creates
+  distance ([Police1](https://www.police1.com/police-training/articles/your-english-teacher-was-right-active-voice-is-better-than-passive-voice-tFcliR5eShr8vx5F/)).
+  Third person is fine for this register (see the r/UnresolvedMysteries
+  exception above), but it must stay active and grounded in someone's
+  perspective - a detective, a family member, the narrator recounting what
+  they personally found or were told - never an abstracted, agentless
+  "investigators discovered." If you can't tell who is doing the noticing,
+  it's report voice, not narration.
 - **Narrator confusion can itself be the dread (impossible-element
   flavor).** An unreliable narrator in horror doesn't have to mean a liar -
   more often it means someone who doesn't yet understand what's happening
@@ -91,7 +110,10 @@ them, kept short on purpose so it stays worth reading in full every run.
   survives audio-only narration intact.
 - **Pacing as a craft tool, not incidental.** Vary sentence length on
   purpose: a longer, matter-of-fact sentence right before an escalation beat
-  (the held breath), then a short blunt one for the beat itself.
+  (the held breath), then a short blunt one for the beat itself. The first
+  sign something is wrong should land around the back third of the runtime,
+  not immediately after the HOOK - establish the normal pattern first (this
+  pool's existing CONTEXT-then-PAYOFF shape already does this correctly).
 - **Title CTR.** Lead with the single most concrete, countable fact of the
   story, stated as a declarative sentence in the first 4-5 words (mobile UI
   truncates long titles) - not a question, not buried after a clause. A
@@ -117,7 +139,13 @@ or having no reflection, are a ready-made mundane check for this mechanism
 sharper final beat than just seeing the double again somewhere new). Ask:
 is the wrongness in what the person believes (time-slip), doesn't remember
 (missing time), or in what still impossibly works/exists around them
-(duplication)?
+(duplication)? For a benign-first variant of changeling/duplication,
+**vardoger** (Norwegian folklore: a presence that precedes a person
+somewhere, doing or saying things in their voice/manner before they
+physically arrive) gives a craft technique the generic doppelganger framing
+doesn't: introduce the phenomenon in a way that could initially read as
+explainable or even comforting (people insisting they just saw you five
+minutes ago), then withhold that comfort as the story progresses.
 
 ## Checklist before finalizing a script
 
@@ -135,6 +163,9 @@ is the wrongness in what the person believes (time-slip), doesn't remember
 - Is the mechanism unresolved but the meaning clear - could you state in one
   sentence what the wrongness implies for the narrator, even without
   explaining how it's possible?
+- (Grounded-procedural) Is every sentence actively voiced from someone's
+  perspective, with no agentless "investigators discovered"/"a search
+  turned up" report-voice construction?
 - Would any spatial/visual beat still parse through audio-only narration?
 - Does the youtube_title lead with one concrete, declarative fact rather
   than a question or a vague tease?
@@ -149,6 +180,12 @@ is the wrongness in what the person believes (time-slip), doesn't remember
   "inside the phone") that's easy to see but harder to track by ear alone.
   Worth listening to the rendered narration specifically for whether it
   lands.
+- **Miss: `cold_case_letter_postmark_no_connection.json`** - scored 3.5/10 on
+  external retention feedback specifically for report-voice ("investigators
+  traced," "a search of the property turned up") and an exposition-first
+  hook, despite an otherwise fine grounded-procedural premise. The concrete
+  example behind the "narrated tension, not report voice" rule above -
+  worth a rewrite before this one gets picked.
 
 ## History
 
@@ -159,118 +196,3 @@ is the wrongness in what the person believes (time-slip), doesn't remember
   (2026-07-26).** Its 7 grounded-procedural premises now live in
   `horror.yaml`; see "two valid registers" above for how the merge changed
   the craft rules.
-
-## Research log - 2026-07-26 (pool restock run)
-
-Pool check first: 25 files already existed, 22 matched a current `horror.yaml`
-combo (3 were orphaned `liminal_*` files left over from the retirement, dead
-weight since nothing in `horror.yaml` matches them anymore, left in place
-rather than deleted since cleanup wasn't in scope this run). That left 29
-unscripted combos, well over the 10-script cap, so no new premises were
-added this run - the backlog already covers it.
-
-Went deeper than the existing "uncanny vs. monster" framing on three fronts,
-since nothing specific was flagged as uncovered in the (now-compacted) notes:
-
-- **Impossible-element tropes (missing time / time-slip / duplication).**
-  Confirmed these map directly onto named tropes: "Missing Time" (a jump
-  with no memory of the interval), "time slip" (moving through time by
-  unknown means, no control or understanding of the mechanism), and
-  doppelganger folklore (a true double "just appears," no birth or
-  explanation, historically read as an omen rather than an origin story to
-  solve). One adjacent trope, "Identity Amnesia" (losing the sense of who
-  you are entirely), is deliberately out of scope for this pool: our
-  narrators always keep a stable sense of self and just have a blank
-  window or a wrong belief, which reads as a sharper, more specific hook
-  than full identity confusion would. No new mechanism needed, the
-  existing four (missing time, changeling, time-slip, duplication) already
-  cover the trope space cleanly.
-- **Grounded true-crime pacing.** The concrete technique worth adopting:
-  *information delay as a deliberate withhold*, not just chronological
-  telling - state that something important is about to be found or change
-  ("what turned up next would reopen the whole case"), let a full beat
-  pass, then deliver it, rather than revealing a detail the moment it's
-  found. This sharpens the existing "order for suspense, not chronology"
-  rule into something more specific: hold, don't just reorder. Also found
-  a named, reusable version of the "one specific checkable mismatch" this
-  file already asks for: the "Suspicious Lack of Theft" trope (valuables or
-  expensive items deliberately left untouched at a scene that's supposed
-  to read as a robbery, implying the real motive or the staging was
-  something else). Used directly in this run's gas station and cold case
-  letter scripts.
-- **Narrated short-form pacing generally.** Retention data confirms
-  completion percentage matters more than absolute seconds, which is
-  already consistent with this pool's 150-300 word target - no reason to
-  shorten scripts to chase a raw length benchmark. One useful reframing:
-  "the best short-form scripts sometimes slow down exactly where the
-  viewer expects acceleration." That's the same instinct behind this
-  file's existing "longer sentence right before the escalation beat, then
-  a short blunt one for the beat itself" rule, just independent
-  confirmation it's the right instinct rather than a new technique.
-
-Net effect on this run: no changes to the core rules above, this research
-sharpened execution (the delay-then-deliver beat, the untouched-valuables
-mismatch) rather than surfacing a new mechanism or register. Applied both
-concretely in the grounded-procedural scripts added this run.
-
-## Research log - 2026-07-27 (pool restock run)
-
-Pool check first: 35 files existed, 32 matched a current `horror.yaml` combo
-and were complete (script + youtube_title + youtube_tags all present); the
-other 3 are the orphaned `liminal_*` files from the earlier retirement,
-still dead weight, still left in place since cleanup isn't in scope. That
-left 19 unscripted combos across 8 premises, well over the 10 script cap, so
-no new premises were added this run either.
-
-The 2026-07-26 log didn't flag a specific uncovered angle for next time, so
-this run picked its own gaps based on what this run's backlog actually
-needed: the "man mistaken for a stranger" premise (a duplication flavor not
-yet represented in the pool the way changeling/time-slip/missing-time
-already are) and the two camera/doorbell premises with post-disappearance
-device activity, both entirely unscripted going into this run.
-
-- **Vardoger (new named trope, impossible-element).** Norwegian folklore: a
-  spirit or presence that precedes a person to a location, doing or saying
-  things in their voice or manner before they physically arrive, usually
-  read as a benign omen of their impending arrival rather than a sinister
-  double. This is a sharper reference point for the "mistaken for a
-  stranger" premise than generic doppelganger framing, because the folklore
-  version is explicitly benevolent, which gives the craft technique of
-  introducing the phenomenon in a way that could initially read as
-  explainable or even comforting (people who think they just saw you, five
-  minutes ago) before the story withholds that comfort. Used this run:
-  the "corners someone who insists they just spoke to him" beat leans on
-  this benign-first framing before the photo and self-test beats remove it.
-- **Digital/smart home activity continuing after a disappearance.** Confirmed
-  this is a live enough space to be a recognizable fiction convention
-  (searches surfaced multiple existing smart-home horror properties built
-  on exactly this idea) but turned up no concrete new mechanism beyond what
-  this pool already uses for the camera/contact premises: an account, device,
-  or log that keeps behaving as if the person is still present. No new
-  technique here, just confirmation the smart camera and doorbell camera
-  premises are on well trodden, audience tested ground rather than a niche
-  angle, which is reassurance rather than new craft.
-- **True crime podcast tip conventions.** Confirmed anonymous tip lines run
-  by podcast hosts are a real, established practice (not just a fictional
-  device), which matters for the still unscripted "true crime podcast
-  gets an anonymous voicemail" premise: opening on the mundane, established
-  fact that podcasts really do run tip lines is a stronger grounding move
-  than treating the voicemail itself as the first strange thing. Noted for
-  when that premise gets scripted in a future run; not used this run since
-  no substory from that premise was written this time.
-- **Narrated short-form pacing, independent confirmation.** A second pass
-  on retention advice independently reproduced two rules this file already
-  has (pattern-then-fracture escalation, one idea per sentence) rather than
-  surfacing anything new. One specific number worth logging: sources
-  consistently place the "first sign something is wrong" beat around the
-  back third of a short's runtime, not immediately after the hook, which
-  matches this pool's existing CONTEXT-then-PAYOFF pacing (establish the
-  normal pattern first, let the first crack show partway into the PAYOFF,
-  not in the HOOK itself).
-
-Net effect: one genuinely new technique (vardoger's benign-first framing,
-applied to the stranger premise this run), one confirmation with a note for
-a future run (tip line grounding for the podcast premise), one pure
-reassurance finding (smart home device horror is well trodden ground), and
-one independent confirmation of existing pacing rules with a sharper number
-attached. No changes to the core rules or mechanism list above.
