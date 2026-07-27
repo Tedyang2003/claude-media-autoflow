@@ -215,11 +215,29 @@ _Alignment = namedtuple(
     "_Alignment", ["score", "skip", "subs_consumed", "scripts_consumed", "subtitle_text"]
 )
 
+# Whisper occasionally hallucinates a burst of repeated phantom segments -
+# seen in production: the same phrase repeated 4 times in a row, none of it
+# ever spoken, each one stamped at the exact same single instant (zero
+# duration). No real spoken word is ever this short, so these are always
+# safe to drop outright. This matters even with the skip/combine search
+# below: that search only tolerates a bounded number of leading bogus
+# segments (MAX_SUBTITLE_SKIP), so an unbounded hallucination burst like
+# this one would still exhaust it and leak a zero-duration timestamp onto
+# several consecutive real script lines - filtering these out before
+# alignment even starts has no such ceiling.
+MIN_SEGMENT_DURATION_SECONDS = 0.05
+
 
 def _srt_timestamp_to_seconds(timestamp: str) -> float:
     hms, ms = timestamp.strip().split(",")
     hours, minutes, seconds = (int(part) for part in hms.split(":"))
     return hours * 3600 + minutes * 60 + seconds + int(ms) / 1000
+
+
+def _is_degenerate_segment(subtitle_item) -> bool:
+    start_str, end_str = subtitle_item[1].split(" --> ")
+    duration = _srt_timestamp_to_seconds(end_str) - _srt_timestamp_to_seconds(start_str)
+    return duration < MIN_SEGMENT_DURATION_SECONDS
 
 
 def _split_time_range(start_time: str, end_time: str, weights: list) -> list:
@@ -301,6 +319,15 @@ def _best_alignment(script_lines, script_index, subtitle_items, subtitle_index):
 
 def correct(subtitle_file, video_script):
     subtitle_items = file_to_subtitles(subtitle_file)
+
+    degenerate = [item for item in subtitle_items if _is_degenerate_segment(item)]
+    if degenerate:
+        logger.warning(
+            f"Dropped {len(degenerate)} zero-duration hallucinated segment(s): "
+            f"{[item[2].strip() for item in degenerate]}"
+        )
+        subtitle_items = [item for item in subtitle_items if not _is_degenerate_segment(item)]
+
     normalized_script = utils.normalize_script_for_subtitle_matching(video_script)
     script_lines = utils.split_string_by_punctuations(normalized_script)
 

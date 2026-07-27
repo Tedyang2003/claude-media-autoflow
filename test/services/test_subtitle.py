@@ -223,6 +223,46 @@ class TestSubtitleService(unittest.TestCase):
         self.assertEqual([item[2] for item in items], ["First real line", "Second real line"])
         self.assertEqual(items[1][1], "00:00:02,400 --> 00:00:04,000")
 
+    def test_correct_drops_zero_duration_hallucination_burst(self):
+        """
+        Real production case: Whisper hallucinated 4 consecutive phantom
+        segments ("I'd never met him", never actually spoken) all stamped
+        at the exact same single instant (zero duration). The skip search
+        in _best_alignment only tolerates a bounded run of leading bogus
+        segments (MAX_SUBTITLE_SKIP=2) - a burst longer than that exhausted
+        it, and the mismatch fallback leaked that zero-duration timestamp
+        onto 4 consecutive real script lines, which rendered as captions
+        flashing by instantly and desynced everything after them.
+        """
+        original_srt = (
+            "1\n00:00:54,040 --> 00:00:54,660\nHe could\n\n"
+            "2\n00:00:54,660 --> 00:00:55,340\nstill point to me\n\n"
+            "3\n00:00:55,340 --> 00:00:55,340\nbut I'd never met him\n\n"
+            "4\n00:00:55,340 --> 00:00:55,340\nI'd never met him\n\n"
+            "5\n00:00:55,340 --> 00:00:55,340\nI'd never met him\n\n"
+            "6\n00:00:55,340 --> 00:00:55,340\nI'd never met him\n\n"
+            "7\n00:00:55,340 --> 00:00:57,940\nI asked what I'd been wearing\n\n"
+        )
+
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            subtitle_file = Path(tmp_dir) / "subtitle.srt"
+            subtitle_file.write_text(original_srt, encoding="utf-8")
+
+            subtitle.correct(
+                str(subtitle_file),
+                "He could still point to where I'd been standing. "
+                "I asked what I'd been wearing.",
+            )
+            items = subtitle.file_to_subtitles(str(subtitle_file))
+
+        for item in items:
+            start, end = item[1].split(" --> ")
+            self.assertNotEqual(start, end, f"zero-duration caption survived: {item}")
+        self.assertEqual(
+            [item[2] for item in items],
+            ["He could still point to where I'd been standing", "I asked what I'd been wearing"],
+        )
+
     def test_file_to_subtitles_keeps_last_block_without_trailing_newline(self):
         """
         The final subtitle must be parsed even when the SRT file does not end
