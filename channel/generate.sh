@@ -192,7 +192,14 @@ except Exception:
     pass" 2>/dev/null)"
 
     if [ -n "$VIDEO_PATH" ]; then
-      SLUG="$(echo "$SUBJECT" | tr '[:upper:]' '[:lower:]' | tr -cs 'a-z0-9' '-' | cut -c1-50 | sed 's/-*$//')"
+      # Sluggifying $TITLE (youtube_title) instead of $SUBJECT: SUBJECT is
+      # "<premise>. Specifically: <substory>", and premises alone already
+      # run past the 50-char cutoff below, so the substory - the only part
+      # that actually differs between two stories sharing a premise - never
+      # survived the truncation, producing folders that all looked like
+      # duplicates. youtube_title is unique per story and written to be a
+      # human-readable hook, so it also makes for a more useful folder name.
+      SLUG="$(echo "$TITLE" | tr '[:upper:]' '[:lower:]' | tr -cs 'a-z0-9' '-' | cut -c1-50 | sed 's/-*$//')"
       # channel/upload_collection/ is the whole publishing pipeline, staged
       # as produced -> evaluated -> posting -> posted. Each video gets its
       # own folder (video + thumbnail + script.json bundled together) that
