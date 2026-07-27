@@ -25,7 +25,7 @@
 # pool is exhausted, pick_topic.py exits with an error instead of repeating -
 # add more stories (weekly routine PR, or by hand) to keep generating.
 #
-# Usage: ./channel/generate.sh [count] [stop-at-stage] [genre]
+# Usage: ./channel/generate.sh [count] [stop-at-stage] [genre] [--script FILE] [--clip FILE] [--bgm FILE]
 #   Run with no arguments and it asks interactively (genre, then count -
 #   which defaults to however many scripts are actually available - then
 #   full video vs script-only preview). Or pass any/all of them directly to
@@ -35,6 +35,15 @@
 #     spending time on TTS/render. genre - restrict story picking to that
 #     genre only (horror, revenge, relationship_drama) - a channel should
 #     stick to one genre, so set this for a real run.
+#
+#   --script/--clip/--bgm force a specific pending script / background clip
+#   / bgm track (by filename, not path) instead of letting pick_topic.py /
+#   pick_clip.py / pick_bgm.py choose randomly - for hand-picking exactly
+#   what goes into a single production. --script only makes sense for one
+#   video, so it forces count to 1 (overriding any different count given).
+#   --clip and --bgm can still be combined with a batch (count > 1); every
+#   video in the batch reuses the same forced clip/bgm.
+#   Example: ./channel/generate.sh 1 video horror --script wall_tapping.json --clip raw_003_02.mp4
 set -euo pipefail
 
 # Prevent Windows Git Bash from mangling absolute container paths (e.g.
@@ -43,9 +52,32 @@ export MSYS_NO_PATHCONV=1
 
 cd "$(dirname "$0")/.."
 
+# Pull --script/--clip/--bgm out of the argument list first (they can appear
+# anywhere), leaving the remaining positional args for count/stage/genre.
+SCRIPT_OVERRIDE=""
+CLIP_OVERRIDE=""
+BGM_OVERRIDE=""
+POSITIONAL=()
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --script) SCRIPT_OVERRIDE="$2"; shift 2 ;;
+    --clip) CLIP_OVERRIDE="$2"; shift 2 ;;
+    --bgm) BGM_OVERRIDE="$2"; shift 2 ;;
+    *) POSITIONAL+=("$1"); shift ;;
+  esac
+done
+set -- "${POSITIONAL[@]+"${POSITIONAL[@]}"}"
+
 COUNT="${1:-}"
 STOP_AT="${2:-}"
 GENRE_FILTER="${3:-}"
+
+if [ -n "$SCRIPT_OVERRIDE" ] && [ -n "$COUNT" ] && [ "$COUNT" -ne 1 ]; then
+  echo "--script forces one specific story, which only makes sense for one video - overriding count ($COUNT) to 1." >&2
+fi
+if [ -n "$SCRIPT_OVERRIDE" ]; then
+  COUNT=1
+fi
 
 if [ -z "$GENRE_FILTER" ] && [ -t 0 ]; then
   echo "Which genre? (horror / revenge / relationship_drama, blank = any genre)"
@@ -101,6 +133,13 @@ for i in $(seq 1 "$COUNT"); do
   TITLE=""
   TAGS=""
   SCRIPT=""
+  PICK_TOPIC_ARGS=()
+  if [ -n "$GENRE_FILTER" ]; then
+    PICK_TOPIC_ARGS+=("$GENRE_FILTER")
+  fi
+  if [ -n "$SCRIPT_OVERRIDE" ]; then
+    PICK_TOPIC_ARGS+=(--script "$SCRIPT_OVERRIDE")
+  fi
   while IFS=$'\t' read -r key value; do
     case "$key" in
       SUBJECT) SUBJECT="$value" ;;
@@ -110,7 +149,7 @@ for i in $(seq 1 "$COUNT"); do
       TAGS) TAGS="$value" ;;
       SCRIPT) SCRIPT="$value" ;;
     esac
-  done < <(docker compose exec -T api python channel/pick_topic.py $GENRE_FILTER)
+  done < <(docker compose exec -T api python channel/pick_topic.py "${PICK_TOPIC_ARGS[@]+"${PICK_TOPIC_ARGS[@]}"}")
 
   # pick_topic.py escapes backslashes and newlines in SCRIPT (real paragraph
   # breaks would otherwise truncate the read loop above at the first line).
@@ -125,7 +164,11 @@ for i in $(seq 1 "$COUNT"); do
     exit 1
   fi
 
-  CLIP="$(docker compose exec -T api python channel/pick_clip.py)"
+  PICK_CLIP_ARGS=()
+  if [ -n "$CLIP_OVERRIDE" ]; then
+    PICK_CLIP_ARGS+=(--clip "$CLIP_OVERRIDE")
+  fi
+  CLIP="$(docker compose exec -T api python channel/pick_clip.py "${PICK_CLIP_ARGS[@]+"${PICK_CLIP_ARGS[@]}"}")"
   if [ -z "$CLIP" ]; then
     echo "No clips found in storage/local_videos/vertical_sliced/ - run channel/process_footage.sh first." >&2
     exit 1
@@ -135,7 +178,11 @@ for i in $(seq 1 "$COUNT"); do
   # see channel/pick_bgm.py. Falls back to the pipeline's default bgm
   # behavior (a random track from the generic pool) if that genre folder is
   # empty or missing, rather than failing the batch over it.
-  BGM="$(docker compose exec -T api python channel/pick_bgm.py "$GENRE")"
+  PICK_BGM_ARGS=()
+  if [ -n "$BGM_OVERRIDE" ]; then
+    PICK_BGM_ARGS+=(--bgm "$BGM_OVERRIDE")
+  fi
+  BGM="$(docker compose exec -T api python channel/pick_bgm.py "$GENRE" "${PICK_BGM_ARGS[@]+"${PICK_BGM_ARGS[@]}"}")"
   BGM_ARGS=()
   if [ -n "$BGM" ]; then
     BGM_ARGS=(--bgm-type custom --bgm-file "$BGM")

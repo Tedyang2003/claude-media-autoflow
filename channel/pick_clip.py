@@ -8,7 +8,18 @@ pattern as pick_topic.py's story-pool tracking.
 
 Prints the chosen clip's path (relative to the MoneyPrinterTurbo working
 directory) to stdout.
+
+Usage:
+    python pick_clip.py                 pick one unused clip at random
+    python pick_clip.py --clip <file>   force this specific clip's filename
+
+--clip forces a specific clip by filename (e.g. --clip raw_003_02.mp4)
+instead of picking randomly - for when you want exactly one particular
+piece of footage in a single production. Still goes through the same
+used_clips.json tracking as a random pick, so the rotation stays accurate
+for future random runs.
 """
+import argparse
 import fcntl
 import json
 import random
@@ -49,6 +60,15 @@ def save_used(used):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--clip",
+        default=None,
+        metavar="FILE",
+        help="force this specific clip's filename instead of picking randomly.",
+    )
+    args = parser.parse_args()
+
     clips = sorted(str(p) for p in CLIPS_DIR.glob("*.mp4"))
     if not clips:
         print(f"no clips found in {CLIPS_DIR}", file=sys.stderr)
@@ -56,14 +76,26 @@ def main():
 
     with locked():
         used = load_used()
-        available = [c for c in clips if c not in used]
 
-        if not available:
-            print("clip pool exhausted, resetting rotation", file=sys.stderr)
-            used = set()
-            available = clips
+        if args.clip:
+            matches = [c for c in clips if Path(c).name == args.clip]
+            if not matches:
+                print(
+                    f"no clip named {args.clip!r} found in {CLIPS_DIR}",
+                    file=sys.stderr,
+                )
+                sys.exit(1)
+            clip = matches[0]
+        else:
+            available = [c for c in clips if c not in used]
 
-        clip = random.choice(available)
+            if not available:
+                print("clip pool exhausted, resetting rotation", file=sys.stderr)
+                used = set()
+                available = clips
+
+            clip = random.choice(available)
+
         used.add(clip)
         save_used(used)
 

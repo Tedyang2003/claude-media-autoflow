@@ -30,12 +30,22 @@ to channel/scripts_used/<genre>/ as a local record of what's already been
 rendered.
 
 Usage:
-    python pick_topic.py [genre]           pick one story (and consume its script)
-    python pick_topic.py --count [genre]   print how many stories are available, don't pick
+    python pick_topic.py [genre]                    pick one story (and consume its script)
+    python pick_topic.py --count [genre]            print how many stories are available, don't pick
+    python pick_topic.py [genre] --script <file>     force this specific pending script's filename
 
 Pass a genre name (e.g. `python pick_topic.py horror`) to restrict to that
 genre only - use this to keep a channel focused on a single consistent genre
 instead of mixing tones across uploads.
+
+--script forces a specific pending script by filename (e.g. --script
+wall_tapping.json) instead of picking randomly - for when you want exactly
+one particular story in a single production rather than whatever comes up
+next in rotation. Still goes through the same used_stories.json tracking
+and pending -> scripts_used/ move as a random pick, so it won't get handed
+out again later. The forced file still has to have a genre/premise/substory
+that matches an existing entry in that genre's yaml pool (same requirement
+as any pending script) - this doesn't bypass that.
 """
 import argparse
 import fcntl
@@ -172,7 +182,59 @@ def compute_available(genre_filter):
         if story_key(s["genre"], s["premise"], s["substory"]) not in used
         and story_key(s["genre"], s["premise"], s["substory"]) in pending
     ]
-    return available, pending
+    return available, pending, pool
+
+
+def find_forced_story(script_filename, genre_filter, pending, pool):
+    """Resolves --script <filename> to the same (story, key, script,
+    youtube_title, youtube_tags, pending_file) shape the random-pick path
+    uses, or exits with a clear error if it can't."""
+    matches = [
+        (key, value) for key, value in pending.items()
+        if value[3].name == script_filename
+        and (genre_filter is None or key.startswith(f"{genre_filter}::"))
+    ]
+    if not matches:
+        scope = f"genre {genre_filter!r}" if genre_filter else "any genre"
+        print(
+            f"no pending script file named {script_filename!r} found in {scope} "
+            "under channel/scripts_pending/ - it must still be sitting there "
+            "unconsumed (not already moved to scripts_used/).",
+            file=sys.stderr,
+        )
+        sys.exit(1)
+    if len(matches) > 1:
+        found = ", ".join(str(value[3]) for _, value in matches)
+        print(
+            f"multiple pending scripts named {script_filename!r} found across "
+            f"genres: {found} - pass the genre argument too to disambiguate.",
+            file=sys.stderr,
+        )
+        sys.exit(1)
+
+    key, (script, youtube_title, youtube_tags, pending_file) = matches[0]
+    pool_by_key = {
+        story_key(s["genre"], s["premise"], s["substory"]): s for s in pool
+    }
+    story = pool_by_key.get(key)
+    if story is None:
+        print(
+            f"{pending_file} doesn't match any premise/substory in its genre's "
+            "yaml pool - genre/premise/substory must exactly match an entry "
+            "there, same as any other pending script.",
+            file=sys.stderr,
+        )
+        sys.exit(1)
+    if key in load_used():
+        print(
+            f"{pending_file} is already marked used in used_stories.json - "
+            "that shouldn't normally happen for a file still sitting in "
+            "scripts_pending/. Check channel/.state/used_stories.json.",
+            file=sys.stderr,
+        )
+        sys.exit(1)
+
+    return story, key, script, youtube_title, youtube_tags, pending_file
 
 
 def main():
@@ -189,29 +251,41 @@ def main():
         action="store_true",
         help="print how many stories are available (unused + scripted) and exit, without picking one.",
     )
+    parser.add_argument(
+        "--script",
+        default=None,
+        metavar="FILE",
+        help="force this specific pending script's filename (e.g. wall_tapping.json) "
+        "instead of picking randomly.",
+    )
     args = parser.parse_args()
 
     with locked():
-        available, pending = compute_available(args.genre)
+        available, pending, pool = compute_available(args.genre)
 
         if args.count:
             print(len(available))
             return
 
-        if not available:
-            scope = f"genre {args.genre!r}" if args.genre else "any genre"
-            print(
-                f"no pre-written scripts ready for {scope}. Scripts are written by "
-                "the weekly research routines (or by hand) into "
-                "channel/scripts_pending/<genre>/*.json - wait for the next routine "
-                "run, trigger it manually, or add scripts by hand, then retry.",
-                file=sys.stderr,
+        if args.script:
+            story, key, script, youtube_title, youtube_tags, pending_file = find_forced_story(
+                args.script, args.genre, pending, pool
             )
-            sys.exit(1)
+        else:
+            if not available:
+                scope = f"genre {args.genre!r}" if args.genre else "any genre"
+                print(
+                    f"no pre-written scripts ready for {scope}. Scripts are written by "
+                    "the weekly research routines (or by hand) into "
+                    "channel/scripts_pending/<genre>/*.json - wait for the next routine "
+                    "run, trigger it manually, or add scripts by hand, then retry.",
+                    file=sys.stderr,
+                )
+                sys.exit(1)
 
-        story = random.choice(available)
-        key = story_key(story["genre"], story["premise"], story["substory"])
-        script, youtube_title, youtube_tags, pending_file = pending[key]
+            story = random.choice(available)
+            key = story_key(story["genre"], story["premise"], story["substory"])
+            script, youtube_title, youtube_tags, pending_file = pending[key]
 
         used = load_used()
         used.add(key)
