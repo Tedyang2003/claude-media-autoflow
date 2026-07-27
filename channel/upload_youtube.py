@@ -50,6 +50,8 @@ import json
 import sys
 from pathlib import Path
 
+import requests
+
 try:
     from google.auth.transport.requests import Request
     from google.oauth2.credentials import Credentials
@@ -74,6 +76,7 @@ POSTED_DIR = COLLECTION_DIR / "posted"
 
 CLIENT_SECRET_PATH = CHANNEL_DIR / ".state" / "youtube_client_secret.json"
 TOKEN_PATH = CHANNEL_DIR / ".state" / "youtube_token.json"
+TELEGRAM_CONFIG_PATH = CHANNEL_DIR / ".state" / "telegram_config.json"
 
 SCOPES = ["https://www.googleapis.com/auth/youtube.upload"]
 CATEGORY_ID = "24"  # Entertainment
@@ -157,6 +160,49 @@ def build_description(script: str, tags: list) -> str:
     return f"{script}\n\n{hashtags} #shorts".strip()
 
 
+def notify_telegram(thumbnail_path: Path, data: dict) -> None:
+    # Optional - silently does nothing if telegram_config.json isn't set up,
+    # since not everyone using this repo wants a Telegram bot. See
+    # channel/README.md for how to set the token/chat_id up.
+    if not TELEGRAM_CONFIG_PATH.exists():
+        return
+    try:
+        config = json.loads(TELEGRAM_CONFIG_PATH.read_text(encoding="utf-8"))
+        bot_token = config["bot_token"]
+        chat_id = config["chat_id"]
+
+        tags_line = ", ".join(data.get("youtube_tags", [])[:5])
+        caption = (
+            f"Posted ({data['privacy_status']})\n"
+            f"{data['youtube_title']}\n\n"
+            f"Genre: {data['genre']}\n"
+            f"Story: {data['subject']}\n"
+            f"Tags: {tags_line}\n\n"
+            f"{data['youtube_url']}"
+        )
+        # Telegram caption limit is 1024 chars - truncate the story/subject
+        # line first since it's the least essential part if this runs long,
+        # rather than losing the title/link at the end.
+        if len(caption) > 1024:
+            overflow = len(caption) - 1024
+            data_subject = data["subject"]
+            trimmed_subject = data_subject[: max(0, len(data_subject) - overflow - 1)].rstrip() + "…"
+            caption = caption.replace(data_subject, trimmed_subject)
+
+        with open(thumbnail_path, "rb") as thumbnail_file:
+            response = requests.post(
+                f"https://api.telegram.org/bot{bot_token}/sendPhoto",
+                data={"chat_id": chat_id, "caption": caption},
+                files={"photo": thumbnail_file},
+                timeout=30,
+            )
+        response.raise_for_status()
+    except Exception as exc:
+        # Never let a notification failure fail the actual upload - the
+        # video already posted successfully by the time this runs.
+        print(f"  WARNING: Telegram notification failed: {exc}", file=sys.stderr)
+
+
 def upload_one(youtube, folder: Path, privacy_status: str) -> None:
     script_path = folder / "script.json"
     data = json.loads(script_path.read_text(encoding="utf-8"))
@@ -205,6 +251,9 @@ def upload_one(youtube, folder: Path, privacy_status: str) -> None:
     data["youtube_url"] = video_url
     data["privacy_status"] = privacy_status
     script_path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    if thumbnail_path.exists():
+        notify_telegram(thumbnail_path, data)
 
 
 def main():
