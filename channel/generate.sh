@@ -170,14 +170,32 @@ for i in $(seq 1 "$COUNT"); do
     exit 1
   fi
 
+  # How many distinct clips to request scales with the actual story length
+  # instead of a fixed number: estimate narration seconds from word count
+  # (~150 wpm / 2.5 words per second at normal speed), then divide by 8 -
+  # not the clips' own ~20s file length, but --video-clip-duration below,
+  # since that's how big a chunk of footage actually shows on screen at a
+  # time. That many distinct source clips means every displayed chunk can
+  # be different footage instead of one clip's material reappearing. +2
+  # buffer for estimate error (real TTS timing varies from this naive
+  # estimate), floor of 15 so even a short story gets real variety.
+  WORD_COUNT="$(echo "$SCRIPT" | wc -w)"
+  CLIP_COUNT_NEEDED="$(awk -v words="$WORD_COUNT" 'BEGIN {
+    seconds = words / 2.5
+    chunks = seconds / 8
+    needed = int(chunks + 0.999) + 2
+    floor = 15
+    print (needed > floor) ? needed : floor
+  }')"
+
   # pick_clip.py prints several distinct clips (one per line, see its own
   # docstring for why - short segmented footage needs several clips to
   # cover a typical narration without the same one repeating over and
   # over). Joined with "," for --video-materials, which cli.py already
   # splits back into a list (see its own --video-materials help text).
-  PICK_CLIP_ARGS=()
+  PICK_CLIP_ARGS=(--count "$CLIP_COUNT_NEEDED")
   if [ -n "$CLIP_OVERRIDE" ]; then
-    PICK_CLIP_ARGS+=(--clip "$CLIP_OVERRIDE")
+    PICK_CLIP_ARGS=(--clip "$CLIP_OVERRIDE")
   fi
   CLIPS_RAW="$(docker compose exec -T api python channel/pick_clip.py "${PICK_CLIP_ARGS[@]+"${PICK_CLIP_ARGS[@]}"}")"
   if [ -z "$CLIPS_RAW" ]; then
