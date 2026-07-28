@@ -170,15 +170,21 @@ for i in $(seq 1 "$COUNT"); do
     exit 1
   fi
 
+  # pick_clip.py prints several distinct clips (one per line, see its own
+  # docstring for why - short segmented footage needs several clips to
+  # cover a typical narration without the same one repeating over and
+  # over). Joined with "," for --video-materials, which cli.py already
+  # splits back into a list (see its own --video-materials help text).
   PICK_CLIP_ARGS=()
   if [ -n "$CLIP_OVERRIDE" ]; then
     PICK_CLIP_ARGS+=(--clip "$CLIP_OVERRIDE")
   fi
-  CLIP="$(docker compose exec -T api python channel/pick_clip.py "${PICK_CLIP_ARGS[@]+"${PICK_CLIP_ARGS[@]}"}")"
-  if [ -z "$CLIP" ]; then
+  CLIPS_RAW="$(docker compose exec -T api python channel/pick_clip.py "${PICK_CLIP_ARGS[@]+"${PICK_CLIP_ARGS[@]}"}")"
+  if [ -z "$CLIPS_RAW" ]; then
     echo "No clips found in storage/local_videos/vertical_sliced/ - run channel/process_footage.sh first." >&2
     exit 1
   fi
+  CLIP="$(echo "$CLIPS_RAW" | paste -sd, -)"
 
   # Background music disabled by default - --bgm-volume 0 is the
   # authoritative disable switch (app/services/bgm.py's should_use_bgm()
@@ -198,7 +204,8 @@ for i in $(seq 1 "$COUNT"); do
   fi
 
   echo "=== [$i/$COUNT] ($GENRE): $SUBJECT ==="
-  echo "    background clip: $CLIP"
+  CLIP_COUNT="$(echo "$CLIPS_RAW" | wc -l)"
+  echo "    background clips ($CLIP_COUNT): $CLIP"
   echo "    voice: $VOICE"
   if [ -n "$BGM" ]; then
     echo "    bgm: $BGM"

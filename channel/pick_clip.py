@@ -1,23 +1,33 @@
 #!/usr/bin/env python3
 """
-Picks one unused background clip from storage/local_videos/vertical_sliced/,
-tracking usage in channel/.state/used_clips.json so a batch run (or
-successive runs) won't repeat a clip until every clip in the folder has been
-used, at which point it resets and starts cycling again. Mirrors the same
-pattern as pick_topic.py's story-pool tracking.
+Picks several unused background clips from
+storage/local_videos/vertical_sliced/, tracking usage in
+channel/.state/used_clips.json so a batch run (or successive runs) won't
+repeat a clip until every clip in the folder has been used, at which point
+it resets and starts cycling again. Mirrors the same pattern as
+pick_topic.py's story-pool tracking.
 
-Prints the chosen clip's path (relative to the MoneyPrinterTurbo working
-directory) to stdout.
+Picks more than one clip by default (see --count) because
+channel/process_footage.sh now segments footage into short (e.g. 20s)
+clips - a single clip is nowhere near a typical 60-120s narration, so
+app/services/video.py loops/repeats whatever's fed in to fill the needed
+duration. Feeding in several distinct clips instead means a video draws on
+different footage throughout instead of the same one clip repeating
+over and over.
+
+Prints each chosen clip's path (relative to the MoneyPrinterTurbo working
+directory) to stdout, one per line.
 
 Usage:
-    python pick_clip.py                 pick one unused clip at random
-    python pick_clip.py --clip <file>   force this specific clip's filename
+    python pick_clip.py                  pick 5 unused clips at random (default count)
+    python pick_clip.py --count 8        pick a different number of clips
+    python pick_clip.py --clip <file>    force exactly this one clip's filename
 
 --clip forces a specific clip by filename (e.g. --clip raw_003_02.mp4)
 instead of picking randomly - for when you want exactly one particular
-piece of footage in a single production. Still goes through the same
-used_clips.json tracking as a random pick, so the rotation stays accurate
-for future random runs.
+piece of footage in a single production. Ignores --count (prints just the
+one forced clip). Still goes through the same used_clips.json tracking as
+a random pick, so the rotation stays accurate for future random runs.
 """
 import argparse
 import fcntl
@@ -31,6 +41,7 @@ CHANNEL_DIR = Path(__file__).resolve().parent
 CLIPS_DIR = CHANNEL_DIR.parent / "storage" / "local_videos" / "vertical_sliced"
 STATE_PATH = CHANNEL_DIR / ".state" / "used_clips.json"
 LOCK_PATH = CHANNEL_DIR / ".state" / ".pick_clip.lock"
+DEFAULT_COUNT = 5
 
 
 @contextmanager
@@ -59,13 +70,48 @@ def save_used(used):
     tmp_path.replace(STATE_PATH)
 
 
+def pick_many(clips, used, count):
+    """Picks up to `count` distinct clips, preferring unused ones and
+    resetting the rotation (same as the single-pick path) once it runs out
+    - but never repeats a clip within this one batch, and never returns
+    more than the whole pool actually has."""
+    count = min(count, len(clips))
+    picked = []
+    remaining_pool = list(clips)
+    random.shuffle(remaining_pool)
+
+    available = [c for c in remaining_pool if c not in used]
+    exhausted_pool = [c for c in remaining_pool if c in used]
+
+    for clip in available:
+        if len(picked) >= count:
+            break
+        picked.append(clip)
+
+    if len(picked) < count:
+        print("clip pool exhausted mid-batch, resetting rotation", file=sys.stderr)
+        used = set()
+        for clip in exhausted_pool:
+            if len(picked) >= count:
+                break
+            picked.append(clip)
+
+    return picked, used
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--clip",
         default=None,
         metavar="FILE",
-        help="force this specific clip's filename instead of picking randomly.",
+        help="force exactly this one clip's filename instead of picking randomly (ignores --count).",
+    )
+    parser.add_argument(
+        "--count",
+        type=int,
+        default=DEFAULT_COUNT,
+        help=f"how many distinct clips to pick (default: {DEFAULT_COUNT}).",
     )
     args = parser.parse_args()
 
@@ -85,21 +131,15 @@ def main():
                     file=sys.stderr,
                 )
                 sys.exit(1)
-            clip = matches[0]
+            picked = [matches[0]]
         else:
-            available = [c for c in clips if c not in used]
+            picked, used = pick_many(clips, used, args.count)
 
-            if not available:
-                print("clip pool exhausted, resetting rotation", file=sys.stderr)
-                used = set()
-                available = clips
-
-            clip = random.choice(available)
-
-        used.add(clip)
+        used.update(picked)
         save_used(used)
 
-    print(clip)
+    for clip in picked:
+        print(clip)
 
 
 if __name__ == "__main__":
