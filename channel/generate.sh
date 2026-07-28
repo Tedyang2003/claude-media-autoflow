@@ -79,6 +79,12 @@ if [ -n "$SCRIPT_OVERRIDE" ]; then
   COUNT=1
 fi
 
+# Applied to the whole finished video (title card + story together, audio
+# and video and captions all at once) as the very last step, after
+# make_title_intro.py - see the speed-up step at the end of the per-video
+# loop below. 1.0 = no change.
+FINAL_SPEED_FACTOR=1.25
+
 if [ -z "$GENRE_FILTER" ] && [ -t 0 ]; then
   echo "Which genre? (horror / revenge / relationship_drama, blank = any genre)"
   read -r -p "> " GENRE_FILTER
@@ -201,27 +207,26 @@ for i in $(seq 1 "$COUNT"); do
   fi
   # Stream progress live instead of buffering silently, but still capture
   # the full log (needed below to parse the final JSON result line).
-  # --voice-rate 1.25 (25% faster than edge-tts default) - matches the same
-  # rate applied to the title-card narration in make_title_intro.py, so
-  # both segments read at a consistent pace.
-  # --video-clip-duration 8 + --video-clip-speed 1.3: short jump-cut
-  # segments played back fast, instead of one static 3-minute shot -
-  # matches typical fast-cut short-form pacing rather than a single long
-  # take. video_concat_mode defaults to "random", so this cuts between
-  # multiple random segments taken from the one picked clip.
+  # Voice and clip speed both left at normal (1.0, the default) - the
+  # whole finished video gets sped up uniformly as a post-process step
+  # instead (see FINAL_SPEED_FACTOR below), so narration stays fully
+  # clear and audio/video/captions can't drift out of sync relative to
+  # each other, since they're all scaled by the same factor together.
+  # --video-clip-duration 8: short jump-cut segments instead of one
+  # static 3-minute shot - matches typical fast-cut short-form pacing.
+  # video_concat_mode defaults to "random", so this cuts between multiple
+  # random segments taken from the one picked clip.
   RUN_LOG="$(mktemp)"
   docker compose exec api python cli.py \
     --video-subject "$SUBJECT" \
     --video-script "$SCRIPT" \
     --video-aspect 9:16 \
     --video-clip-duration 8 \
-    --video-clip-speed 1.3 \
     --subtitle-position center \
     --font-name "Fredoka-Bold.ttf" \
     --font-size 70 \
     --stroke-width 8 \
     --voice-name "$VOICE" \
-    --voice-rate 1.25 \
     --video-source local \
     --video-materials "$CLIP" \
     "${BGM_ARGS[@]}" \
@@ -348,6 +353,30 @@ with open('$VIDEO_DIR/script.json', 'w', encoding='utf-8') as f:
         fi
       else
         echo "    WARNING: no combined_videos path from cli.py, skipping title intro" >&2
+      fi
+
+      # Final speed-up: applied once to the whole finished video (title
+      # card + story, audio and video and captions together) instead of
+      # separately speeding up narration/clip generation - setpts and
+      # atempo scale by the same factor, so nothing can drift out of sync
+      # relative to anything else in the video. Best-effort like the
+      # steps above - a failure here just leaves video.mp4 at normal
+      # speed rather than failing the batch.
+      if awk -v f="$FINAL_SPEED_FACTOR" 'BEGIN{exit !(f==1)}'; then
+        echo "    speed: normal (FINAL_SPEED_FACTOR=1)"
+      else
+        SPED_UP_PATH="$VIDEO_DIR/_sped_up.mp4"
+        if docker compose exec -T api ffmpeg -y -i "$VIDEO_DIR/video.mp4" \
+          -filter_complex "[0:v]setpts=PTS/${FINAL_SPEED_FACTOR}[v];[0:a]atempo=${FINAL_SPEED_FACTOR}[a]" \
+          -map "[v]" -map "[a]" \
+          -c:v libx264 -preset medium -c:a aac \
+          "$SPED_UP_PATH" > /dev/null 2>&1; then
+          docker compose exec -T api mv "$SPED_UP_PATH" "$VIDEO_DIR/video.mp4"
+          echo "    speed: ${FINAL_SPEED_FACTOR}x"
+        else
+          echo "    WARNING: final speed-up failed, video left at normal speed" >&2
+          docker compose exec -T api rm -f "$SPED_UP_PATH"
+        fi
       fi
     else
       echo "    WARNING: could not determine output video path to rename" >&2
