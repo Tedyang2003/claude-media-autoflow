@@ -196,3 +196,80 @@ minutes ago), then withhold that comfort as the story progresses.
   (2026-07-26).** Its 7 grounded-procedural premises now live in
   `horror.yaml`; see "two valid registers" above for how the merge changed
   the craft rules.
+
+## 2026-07-28 research log
+
+No specific gap was flagged in a prior dated section, so this pass went
+deeper on the three areas the routine defaults to: impossible-element
+missing-persons mechanisms, grounded true-crime pacing/tropes, and narrated
+short-form horror pacing generally.
+
+- **Missing time and time slip are confirmed as genuinely distinct, not two
+  names for the same thing** ([TV Tropes: Missing
+  Time](https://tvtropes.org/pmwiki/pmwiki.php/Main/MissingTime), [Time slip
+  - Wikipedia](https://en.wikipedia.org/wiki/Time_slip)). Missing time is a
+  duration gap (a chunk of hours vanishes, no discontinuity of place). Time
+  slip is a displacement (the person is confidently, continuously present,
+  just in the wrong day/period). This matches how the notes already
+  separate the two mechanisms; the finding is a caution against stacking
+  them in one story (a time-slip narrator who also has a blank memory gap
+  is blending two mechanisms into one, which the "don't stack two
+  impossible elements" rule already forbids, now with a clearer reason why
+  they read as different phenomena to a listener, not just different
+  flavor text).
+- **Real-world "time slip" witness accounts converge on an audio-native
+  detail: an unnatural drop in ambient sound**, not a visual tell
+  ([anomalien.com round-up](https://anomalien.com/the-mystery-of-time-slips-real-cases-and-theories/),
+  the Moberly-Jourdain Versailles account via
+  [wondrousstories.com](https://wondrousstories.com/time-slips/)). Reported
+  time slips repeatedly describe a "flat," muffled, or unnaturally still
+  quality to the world during the slip, sound dropping out or feeling
+  wrong, rather than anything requiring a visual description. This gives
+  time-slip stories a concrete way to honor the audio-only constraint: let
+  the narrator describe the *sound* of the wrong period (too quiet, muffled,
+  missing an ambient noise that should be there) instead of how it looked.
+- **The doppelganger "appears before the real person arrives" tell shows up
+  as the single most repeated version of the folklore across sources**
+  ([Listverse](https://listverse.com/2013/08/30/10-disturbing-tales-of-doppelgangers/),
+  [Connect Paranormal](https://connectparanormal.net/2026/04/23/doppelgangers-myths-sightings-and-historical-accounts/)),
+  more so than the no-shadow/no-reflection tells. This confirms vardoger
+  (already logged) as the strongest default doppelganger mechanism rather
+  than just one option among several.
+- **Grounded-procedural gets a second reusable checkable-mismatch trope**
+  alongside "Suspicious Lack of Theft": staged-scene sources
+  ([becomecrimesceneinvestigator.com](https://becomecrimesceneinvestigator.com/how-investigators-expose-staged-crime-scenes/),
+  [Encyclopedia.com](https://www.encyclopedia.com/science/encyclopedias-almanacs-transcripts-and-maps/crime-scene-staging))
+  repeatedly name a point of entry that's physically inconsistent with the
+  story being told, most commonly a door or window broken from the wrong
+  side to match a claimed break-in. Naming this **"Wrong-Direction Entry"**:
+  a forced point of entry, a lock, a record, or a log that's physically
+  right but directionally or sequentially wrong for the story being told
+  (broken from inside, timestamped after the fact, billed to no one). It's
+  the same kind of single, specific, checkable physical fact as Suspicious
+  Lack of Theft, just a different flavor of mismatch, and gives more
+  variety than reaching for the same trope every time.
+- **True-crime video structure write-ups converge on a "what's confirmed
+  versus what's still open" close** rather than a vague trail-off (general
+  true-crime production guidance surveyed this pass, e.g. structural
+  breakdowns emphasizing a hook detail, layered context, and a final
+  known-vs-unclear split). This gives a concrete template for the
+  grounded-procedural LOOP beat: state the one fact that got confirmed,
+  then land on the one specific fact that never did, rather than an
+  open-ended "and she was never found."
+- **General narrated-horror pacing write-ups reinforce, but don't add to,
+  the existing pacing rule** (restraint over volume, a measured reluctant
+  narrator, pauses doing the work): nothing new here worth logging as a
+  separate rule, the existing "pacing as a craft tool" entry already covers
+  it.
+
+How this changed this run's approach: the time-slip script written this
+run (see `missing_woman_no_memory_of_gap.json`) leans on described
+silence/muffled sound rather than a visual tell to carry the wrongness; the
+grounded-procedural scripts use Wrong-Direction Entry as a second option
+alongside Suspicious Lack of Theft so the pool isn't reusing one trope for
+every checkable-mismatch beat, and close on the confirmed-fact / still-open
+-fact framing instead of trailing off. No existing core rule was
+overturned, this pass confirmed and sharpened what was already here. New
+premises were not added this run: the pool already had 41 unscripted
+premise/substory combos against a 10-script cap, well past what step 5
+needed.
