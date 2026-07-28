@@ -174,18 +174,21 @@ for i in $(seq 1 "$COUNT"); do
     exit 1
   fi
 
-  # Genre-matched music from resource/songs/<genre>/, if you've populated it -
-  # see channel/pick_bgm.py. Falls back to the pipeline's default bgm
-  # behavior (a random track from the generic pool) if that genre folder is
-  # empty or missing, rather than failing the batch over it.
-  PICK_BGM_ARGS=()
+  # Background music disabled by default - --bgm-volume 0 is the
+  # authoritative disable switch (app/services/bgm.py's should_use_bgm()
+  # gates purely on volume > 0, regardless of type), so this skips bgm
+  # entirely rather than falling back to cli.py's own default (a random
+  # track from the generic pool) if left unset. channel/pick_bgm.py and
+  # resource/songs/<genre>/ are untouched - only used if --bgm explicitly
+  # forces a track for this run, which still works as an opt-in escape
+  # hatch even though the default is now off.
+  BGM=""
+  BGM_ARGS=(--bgm-volume 0)
   if [ -n "$BGM_OVERRIDE" ]; then
-    PICK_BGM_ARGS+=(--bgm "$BGM_OVERRIDE")
-  fi
-  BGM="$(docker compose exec -T api python channel/pick_bgm.py "$GENRE" "${PICK_BGM_ARGS[@]+"${PICK_BGM_ARGS[@]}"}")"
-  BGM_ARGS=()
-  if [ -n "$BGM" ]; then
-    BGM_ARGS=(--bgm-type custom --bgm-file "$BGM")
+    BGM="$(docker compose exec -T api python channel/pick_bgm.py "$GENRE" --bgm "$BGM_OVERRIDE")"
+    if [ -n "$BGM" ]; then
+      BGM_ARGS=(--bgm-type custom --bgm-file "$BGM")
+    fi
   fi
 
   echo "=== [$i/$COUNT] ($GENRE): $SUBJECT ==="
@@ -193,6 +196,8 @@ for i in $(seq 1 "$COUNT"); do
   echo "    voice: $VOICE"
   if [ -n "$BGM" ]; then
     echo "    bgm: $BGM"
+  else
+    echo "    bgm: disabled"
   fi
   # Stream progress live instead of buffering silently, but still capture
   # the full log (needed below to parse the final JSON result line).
