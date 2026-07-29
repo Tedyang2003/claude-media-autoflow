@@ -273,3 +273,69 @@ overturned, this pass confirmed and sharpened what was already here. New
 premises were not added this run: the pool already had 41 unscripted
 premise/substory combos against a 10-script cap, well past what step 5
 needed.
+
+## 2026-07-29 research log
+
+No specific gap was flagged in the 07-28 section, so this pass targeted the
+least fleshed out of the four impossible-element mechanisms (changeling,
+only briefly defined so far), plus true-crime short-form structure and
+investigative vocabulary for the grounded-procedural register, since those
+had only been touched on generally last time.
+
+- **Capgras delusion gives the changeling mechanism a real psychological
+  anchor, and it points away from a visual "looks subtly different" tell
+  and toward a recognition-without-feeling one**
+  ([Psychology Today](https://www.psychologytoday.com/us/blog/trouble-in-mind/201208/the-capgras-delusion-you-are-not-my-wife),
+  [Brain & Life](https://www.brainandlife.org/articles/capgras-syndrome-when-loved-one-feels-like-imposter)).
+  The real syndrome is a disconnect between recognizing a face and feeling
+  the emotional response that's supposed to come with it, not the face
+  itself being wrong. Applied to audio-only narration this is a better fit
+  than a physical-difference tell anyway (nothing to physically describe):
+  the narrator can say a voice/face/detail was factually, checkably
+  correct, and the wrongness was entirely that recognizing it didn't feel
+  like anything, or felt like recognizing a stranger performing someone
+  familiar. `texts_voicemail_not_recorded.json` this run uses this
+  directly: the voicemail greeting is confirmed to be the narrator's own
+  voice, "every inflection right," but is described as sounding like
+  "someone else wearing my voice from the inside" rather than physically
+  different.
+- **Bilocation folklore confirms vardoger as the strongest default rather
+  than surfacing a stronger alternative**
+  ([Mysterious Universe](https://mysteriousuniverse.org/2017/01/seeing-double-strange-cases-of-bilocation/),
+  [Occult World](https://occult-world.com/bilocation/)). Other cultural
+  variants exist (the Egyptian "ka," Native American "twin spirits") but
+  they're described far more thinly across sources than vardoger's
+  "arrives before you and is noticed by others" structure, so no change to
+  the existing recommendation; logging this mainly to close out the
+  question rather than leave it unexamined.
+- **True-crime short-form structure write-ups independently converge on
+  two things this pool already does, which is worth confirming rather than
+  treating as new**: open on the crime/disappearance moment itself, not
+  biography ([FluxNote true crime channel
+  guide](https://fluxnote.io/guides/start-faceless-true-crime-youtube-channel)),
+  and a "loop" ending that calls back to the opening line so the video
+  rewards a replay
+  ([Virvid: Looping Structure](https://virvid.ai/blog/looping-structure-shorts-retention-2026)).
+  The second point is a direct match for this channel's existing LOOP beat
+  guidance in `style_base.txt` ("circles back to the opening image/line in
+  a way that rewards a rewatch") - independent confirmation the existing
+  structure is aligned with current retention data, not a new instruction.
+- **Real investigative vocabulary gives the grounded-procedural register
+  a source of authenticity beyond the two checkable-mismatch tropes
+  already logged**: terms like "welfare check" and "person of interest"
+  have specific, narrow real-world meanings (a person of interest is
+  explicitly not an arrest or an accusation) ([Wikipedia: Person of
+  interest](https://en.wikipedia.org/wiki/Person_of_interest), [Wikipedia:
+  Wellness check](https://en.wikipedia.org/wiki/Wellness_check)). Using
+  this vocabulary precisely, rather than looser phrasing like "a suspect,"
+  is a small, free way to make a grounded script read as procedurally
+  literate instead of approximated, and is worth reaching for in future
+  grounded scripts where it fits naturally.
+
+How this changed this run's approach: `texts_voicemail_not_recorded.json`
+applies the Capgras recognition-without-feeling technique directly instead
+of describing a physical mismatch. No core rule was overturned; the
+true-crime structure findings confirmed the existing LOOP/hook guidance
+rather than adding to it. New premises were not added this run: the pool
+had 31 unscripted premise/substory combos against a 10-script cap, well
+past what step 5 needed.
