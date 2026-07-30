@@ -339,3 +339,74 @@ true-crime structure findings confirmed the existing LOOP/hook guidance
 rather than adding to it. New premises were not added this run: the pool
 had 31 unscripted premise/substory combos against a 10-script cap, well
 past what step 5 needed.
+
+## 2026-07-30 research log
+
+No specific gap was flagged in the 07-29 section. Between missing time,
+time slip, changeling/Capgras, and vardoger, all four impossible-element
+mechanisms had at least one dedicated research pass by that point, so this
+run targeted three narrower angles instead of a fifth mechanism: a second
+duplication-flavor structure beyond vardoger, a third grounded-procedural
+checkable-mismatch trope, and a more specific version of the pacing rule
+mapped directly onto this channel's 4-beat structure.
+
+- **Historical bilocation accounts (Émilie Sagée, Padre Pio) describe a
+  structurally different duplicate from vardoger**
+  ([Curious Archive](https://www.curiousarchive.com/emilie-sagee-bilocation-doppelganger/),
+  [Mysterious Universe](https://mysteriousuniverse.org/2017/01/seeing-double-strange-cases-of-bilocation/)).
+  Vardoger precedes the person and is gone by the time they arrive, so the
+  two copies are never confirmed together. The bilocation accounts are the
+  opposite structure: both copies are witnessed at the same time, in the
+  same room, by the same people, with one version active (writing on a
+  blackboard) and the other passive (sitting motionless). That gives
+  duplication a second usable shape distinct from vardoger's "always one
+  step ahead": simultaneous coexistence where only one copy is doing
+  anything, and the story's escalation can come from the passive copy
+  slowly becoming active, or the active one going still, rather than from
+  arrival timing. Worth keeping as a second option under "duplication,"
+  not a replacement for vardoger, so the pool doesn't reach for the same
+  doppelganger shape every time.
+- **Cell site location data gives grounded-procedural a third named
+  checkable mismatch, alongside Suspicious Lack of Theft and
+  Wrong-Direction Entry**
+  ([Forbes: Cell Site Location
+  Information](https://www.forbes.com/sites/larsdaniel/2024/12/18/how-digital-forensics-experts-know-where-youve-been-cell-site-location-information/),
+  [SEARCH Investigations: cell phone data in missing persons
+  cases](https://www.searchinvestigations.org/blog/cell-phone-data-missing-persons-investigation)).
+  Real investigations use phone-to-tower connection logs to establish a
+  timeline and rough location, but those logs only give a zone, not a
+  point, and are legally obtained through carriers rather than pulled
+  instantly. This supports a third reusable checkable-mismatch trope:
+  **record data (a bank account, a phone log, a filing) that's internally
+  consistent and verifiable, but sequenced impossibly relative to a known
+  event** - a check written from an account already closed, a filing dated
+  before the triggering event could have been known, a log entry timestamped
+  during a window the equipment was confirmed off. This is a broader
+  category than Wrong-Direction Entry (which is specifically about a
+  physical point of entry); `storage_unit_name_reported_missing_same_month.json`
+  this run uses this directly, a deposit check written from a bank account
+  that had already been closed two years before the check was dated.
+- **Structural pacing write-ups map short-form narration onto three
+  tempo zones that line up cleanly with this channel's existing 4-beat
+  spine**: a fast, tight hook zone with few pauses, a steady body zone
+  paced roughly one beat per breath, and a slower reveal zone with a
+  longer pause held right before the payoff line (general narrated-short-form
+  pacing guidance surveyed this pass). This isn't a new rule, the existing
+  "pacing as a craft tool" entry already calls for a longer matter of fact
+  sentence before an escalation beat and a short blunt one for the beat
+  itself, but it gives a clearer map of where in the HOOK/CONTEXT/PAYOFF/LOOP
+  structure that tempo shift should happen: tighten sentence length through
+  CONTEXT, hold the longest sentence of the script immediately before the
+  final PAYOFF beat, then cut to the shortest sentence in the script for
+  LOOP. Worth naming explicitly since it's easy to vary sentence length
+  randomly rather than at the two specific spots that matter for retention.
+
+How this changed this run's approach: the bilocation-as-simultaneous-copy
+structure and the closed-account checkable mismatch were both new
+technique options, not corrections to anything existing, so no core rule
+changed. New premises were not added this run: the pool had 21 unscripted
+premise/substory combos against a 10-script cap, well past what step 5
+needed. The 10 scripts written this run were deliberately spread across 10
+different premises rather than concentrated on a few, so the remaining
+backlog stays broad rather than getting lopsided toward whichever premises
+happen to get picked first by a future run.
