@@ -410,3 +410,82 @@ needed. The 10 scripts written this run were deliberately spread across 10
 different premises rather than concentrated on a few, so the remaining
 backlog stays broad rather than getting lopsided toward whichever premises
 happen to get picked first by a future run.
+
+## 2026-07-31 research log
+
+No specific gap was flagged in the 07-30 section. By this point missing
+time was the thinnest-researched of the four impossible-element mechanisms
+(only distinguished from time slip on 07-28, no dedicated deep dive the way
+changeling got Capgras or duplication got vardoger/bilocation), so this run
+gave missing time its own pass, plus a new grounded-procedural trope beyond
+the three checkable-mismatch tropes already logged, plus YouTube Shorts
+title/tag specifics.
+
+- **Missing time accounts converge on two concrete, checkable details
+  beyond "a gap in memory": a discontinuity of place, not just of time, and
+  an abrupt on/off boundary rather than a fade.** General missing-time
+  write-ups ([Hangar1publishing](https://hangar1publishing.com/blogs/ufos-uaps-and-aliens/missing-time-phenomena),
+  [AWAKEN Center](https://awakenche.org/knowledge-base/lost-time-experiences/))
+  repeatedly describe suddenly finding yourself somewhere else, miles down
+  a road, with no memory of the trip between, and memory stopping abruptly
+  and resuming just as abruptly rather than gradually. This gives missing
+  time a technique it hasn't been using in this pool yet: instead of only a
+  duration gap ("three hours are gone"), pair it with a specific, countable
+  spatial displacement the narrator can only notice after the fact (an
+  odometer reading, a highway exit sign, a receipt timestamp from a town
+  they don't remember driving to). That keeps the "already-known object or
+  detail that's wrong" HOOK technique this pool already uses, just applied
+  to place instead of only time, and it's audio-safe because it's a named
+  number or place, not a visual. The skeptical explanation surfaced
+  alongside this (dissociation, sleepwalking, seizure) is useful mainly as
+  a red herring an impossible-element script can gesture at and then
+  contradict with a detail that doesn't fit a mundane explanation, not as
+  something to resolve the story with.
+- **Grounded-procedural gets a fourth reusable trope: Conflicting
+  Witness Testimony**, alongside Suspicious Lack of Theft, Wrong-Direction
+  Entry, and the closed-account/impossible-sequencing trope. General
+  cold-case and investigative write-ups on witness reliability
+  ([Cold Case Inc](https://coldcaseinc.com/the-psychology-of-cold-case-investigations-why-do-mysteries-stay-unsolved/),
+  [Wikipedia: prior consistent/inconsistent statements](https://en.wikipedia.org/wiki/Prior_consistent_statements_and_prior_inconsistent_statements))
+  and general reporting patterns across multiple real missing-person cases
+  converge on the same shape: two people who were both present for the
+  same moment give flatly contradictory accounts of one specific detail
+  (what was said, who did what, whether an event happened at all), not
+  vague "witnesses disagree" but one pointed, nameable contradiction. This
+  is a distinct trope from the other three because the mismatch isn't in a
+  record or a scene, it's between two people's own statements, which gives
+  a grounded-procedural LOOP a new way to stay unresolved: land on the
+  single contradiction that was never resolved, and note that both people
+  had reason to say what they said, rather than implying which one was
+  lying. (Researched as a general pattern only; no specific real case name
+  or identifying detail is used in these notes or in any script.)
+- **YouTube Shorts title guidance sharpens the existing Title CTR rule
+  with a number, not just a direction.** General 2026 Shorts SEO write-ups
+  ([humbleandbrag.com](https://humbleandbrag.com/blog/youtube-title-best-practices),
+  [joinbrands.com](https://joinbrands.com/blog/youtube-shorts-best-practices/))
+  recommend titles read fully at a glance on mobile, generally landing well
+  under the platform's hard character cap, and state the hook as a
+  declarative fact rather than a question. This matches the existing rule
+  (concrete fact in the first 4-5 words) but adds a practical ceiling: aim
+  for titles closer to 40-60 characters where the story allows it, not just
+  under the README's 100-character hard limit, since mobile UI truncation
+  in practice starts well before 100. This is a tightening of the existing
+  rule, not a new one.
+
+How this changed this run's approach: missing time scripts written this
+run pair the duration gap with a specific spatial displacement detail
+(a countable number, not a description) rather than a gap alone. One
+grounded-procedural script this run uses Conflicting Witness Testimony
+as its checkable-mismatch beat instead of reaching for Suspicious Lack of
+Theft again. Titles written this run were kept tighter than the 100-character
+ceiling where the story allowed it. No core rule was overturned. New
+premises were not added this run: the pool had 11 unscripted/incomplete
+premise/substory combos against a 10-script cap, already enough to fill
+step 5 without inventing new premises; the 1 combo left over after this
+run's 10 scripts is flagged below for whoever runs this routine next.
+
+**Flag for next run:** after this run, exactly one premise/substory combo
+remains unscripted: the "police reopen a decades-old missing persons case
+after a letter" premise's "handwriting confirmed to match, letter dated
+after they vanished" substory. Write that one first before pulling any
+other backlog.
