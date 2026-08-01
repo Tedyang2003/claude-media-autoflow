@@ -410,3 +410,84 @@ needed. The 10 scripts written this run were deliberately spread across 10
 different premises rather than concentrated on a few, so the remaining
 backlog stays broad rather than getting lopsided toward whichever premises
 happen to get picked first by a future run.
+
+## 2026-08-01 research log
+
+No specific gap was flagged in the 07-30 section. Rather than a fifth
+generic mechanism pass, this run researched three angles chosen to match
+the actual backlog on hand this time (a haunted-camera premise, two
+premonition-flavored texting premises, and a memory-distortion rideshare
+premise), plus confirmed the folklore vocabulary already in use.
+
+- **Stone Tape Theory gives the "camera only shows him on the spot he
+  died" premise a real distinguishing concept: residual versus intelligent
+  haunting**
+  ([The Lineup](https://the-line-up.com/stone-tape-theory), [What if
+  Monsters](https://whatifmonsters.com/investigation-science/stone-tape-theory/)).
+  A residual haunting is explicitly non-interactive, a location "replaying"
+  a recorded moment with no awareness of being observed, as opposed to an
+  intelligent haunting that reacts to the living. This gives a clean
+  pattern-then-fracture shape for a haunted-recording premise: establish
+  the figure behaving like a passive, non-interactive replay (the actual
+  definition of residual), then fracture that specific expectation by
+  having it react to being watched, which reads as a bigger escalation
+  than "it moved" because it breaks the established rule of what kind of
+  haunting this was supposed to be. `nightshift_camera_installed_after_death.json`
+  this run uses this directly: the figure is establishedly stationary and
+  loop-like for weeks, then turns to face the camera specifically once the
+  narrator stays to watch instead of walking over.
+- **Crisis apparitions and their named cross-cultural variants give
+  premonition/foreknowledge stories a folklore anchor distinct from
+  vardoger**
+  ([Higgypop](https://www.higgypop.com/news/crisis-apparitions/),
+  [Connect Paranormal](https://connectparanormal.net/2025/07/19/understanding-crisis-apparitions-messages-from-beyond/)).
+  A crisis apparition is a sensed presence of someone at a distance during
+  their own crisis, classified as a form of precognition; named cultural
+  variants include the Celtic "fetch" and Japanese "ikiryo" (a living
+  person's spirit appearing during their own distress), distinct from
+  vardoger's "always arrives first" structure. This confirms foreknowledge
+  as its own mechanism, not a reuse of vardoger, and gives contact-based
+  premonition premises (texts, voicemails) a cleaner throughline: the
+  wrongness is a presence or message that already knows something before
+  it's true, not a double that precedes arrival. Both `texts_contact_predicts_conversation.json`
+  and `apartment_voicemail_messages_before_moved_in.json` this run use this
+  framing, escalating from small foreknowledge to knowledge of things the
+  narrator herself hadn't decided or said yet, which is a more deliberate
+  final beat than simply "it knew something" repeated.
+- **The Mandela Effect is a real, named term for collective false memory,
+  not just generic "gaslighting," and it gives a concrete, checkable audio
+  hook: one person's memory staying accurate while everyone else's and the
+  documented record both shift to match a different version of events**
+  ([Cleveland Clinic](https://health.clevelandclinic.org/mandela-effect),
+  [Psychology Today](https://www.psychologytoday.com/us/blog/social-instincts/202312/the-mandela-effect-how-do-collective-false-memories-work)).
+  Applied to a personal-stakes horror premise rather than a pop-culture
+  trivia example, this supports a specific escalation shape: the narrator's
+  own memory of an event stays exactly consistent while first a family
+  member's memory of it, then a saved public record (a news article) both
+  come back wrong in a way that erases her presence rather than merely
+  disputing details. `rideshare_route_ends_at_own_crash_site.json` this run
+  uses this directly, with the fracture beat being the archived news
+  article itself changing to name different people at the same intersection,
+  which is a more deliberate/aware final beat than a family member simply
+  forgetting.
+
+How this changed this run's approach: all three findings were applied to
+specific scripts written this run rather than staying abstract, and none
+overturned an existing core rule. The grounded-procedural register wasn't
+re-researched this pass since three checkable-mismatch tropes already
+exist from prior runs and the three grounded scripts written this run
+(hiker box, cold case letter, podcast voicemail) reused those along with
+the confirmed-fact/still-open-fact close instead of needing a new trope.
+New premises were not added this run: the pool had 11 unscripted
+premise/substory combos against a 10-script cap, enough to fill the cap
+without inventing new ones. 10 of those 11 were scripted this run; the
+eleventh (`podcast voicemail arrives again word for word an hour after the
+host uploads the episode`) was deliberately left for a future run rather
+than forced out today; it leans on timing coincidence more than a clean
+checkable mismatch or escalating mechanism, and is worth a slower pass
+rather than rushing it to hit a count. The known miss
+`cold_case_letter_postmark_no_connection.json` still needs the report-voice
+rewrite flagged in the "Known misses" section above; it wasn't touched this
+run since it already has a complete pending file and fixing it was out of
+this run's scope (new/missing combos only), not because the issue is
+resolved.
