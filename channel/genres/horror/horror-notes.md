@@ -410,3 +410,94 @@ needed. The 10 scripts written this run were deliberately spread across 10
 different premises rather than concentrated on a few, so the remaining
 backlog stays broad rather than getting lopsided toward whichever premises
 happen to get picked first by a future run.
+
+## 2026-08-02 research log
+
+No specific gap was flagged in the 07-30 section. By this point all four
+impossible-element mechanisms and three grounded-procedural checkable
+mismatches had dedicated passes, so this run went looking for techniques to
+apply to the specific substories still sitting unscripted in the pool
+(texts predicting a conversation, an imaginary friend matching a former
+resident, and an anonymous voicemail whose recording age doesn't match the
+case) rather than a fifth mechanism in the abstract.
+
+- **Electrical Network Frequency (ENF) analysis gives the grounded-procedural
+  register a real, specific technique for "how would anyone actually know
+  this recording's age," not just a plot assertion**
+  ([Wikipedia: Electrical network frequency
+  analysis](https://en.wikipedia.org/wiki/Electrical_network_frequency_analysis),
+  [Media Medic Studio explainer](https://www.mediamedic.studio/what-is-the-electrical-network-frequency-analysis/)).
+  Mains hum leaking into a recording carries a faint, constantly drifting
+  frequency signature tied to the power grid at the moment of recording;
+  forensic labs compare it against historical grid-frequency archives to
+  date a recording to a specific window, and the same technique detects
+  edits or splices. This is a genuine, checkable forensic method (with a
+  real limitation worth respecting: it gets unreliable under about ten
+  minutes of audio), which makes it a strong fourth checkable-mismatch tool
+  alongside Suspicious Lack of Theft, Wrong-Direction Entry, and the closed
+  record data trope, specifically for the podcast/voicemail family of
+  premises where "how was this dated" needs an answer that isn't just
+  asserted. Used directly in
+  `podcast_voicemail_voice_analysis_recent_recording.json` this run.
+- **Forensic voice age estimation is a distinct technique from ENF dating and
+  shouldn't be conflated with it**: age estimation profiles the speaker's
+  vocal biomarkers (pitch stability, timbre, articulation rate) to guess how
+  old the person sounds, while ENF dates when the file itself was recorded
+  ([ScienceDirect on subjective age estimation of telephonic
+  voices](https://www.sciencedirect.com/science/article/abs/pii/S0167639399000710),
+  [voice-aging ML overview](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7570582/)).
+  Logging this distinction so a future script doesn't accidentally blend
+  "the recording is recent" with "the voice sounds young" as if they were
+  the same finding; they answer different questions and a script should
+  only claim the one it actually needs.
+- **The imaginary-friend-matches-a-real-former-resident trope is well
+  established across horror media** (The Amityville Horror, The Conjuring)
+  ([Bloody Disgusting history of sinister imaginary
+  friends](https://bloody-disgusting.com/editorials/3614204/horrors-history-sinister-imaginary-friends/)),
+  but every produced example found relies on the friend eventually being
+  *seen*, a visual reveal this channel's audio-only format can't use. The
+  workable substitute is the same escalation shape already used for
+  vardoger and Capgras: keep the friend's existence entirely mediated
+  through what the child reports, and escalate by having the child's
+  unprompted details get more specific and more clearly aimed at the
+  listener (the babysitter) rather than ever giving the friend a directly
+  narrated voice or presence of its own.
+- **Déjà vécu (the sustained sensation of having already lived through a
+  whole sequence of events, distinct from ordinary fleeting déjà vu) is a
+  closer psychological fit for a "text predicts my exact conversation"
+  premise than framing it as generic precognition**
+  ([Psyche: the many kinds of déjà experience](https://psyche.co/ideas/deja-vu-is-just-one-of-many-uncanny-kinds-of-deja-experiences),
+  [CNN: déjà vécu when it becomes your
+  reality](https://www.cnn.com/2017/06/01/health/deja-vu-vecu-mosaic-partner/index.html)).
+  The clinical framing is explicitly about memory, not prophecy, which
+  gives a narrator a plainer, more grounded way to describe the wrongness
+  (a conversation already feels lived-in before it happens) instead of
+  reaching for "psychic" language that reads as a different, more cartoonish
+  genre. Used in `texts_contact_predicts_conversation.json` this run to
+  frame the dread as the narrator's own memory feeling wrong, not as a
+  supernatural power being demonstrated at her.
+- **Standard property-management practice is to rekey locks between
+  tenants**, confirmed across multiple locksmith/landlord guides surveyed
+  this pass (general rekey-on-turnover guidance, e.g.
+  [ASAP Locksmith Pros: rekeying after move-ins](https://asap-locksmith-pros.com/when-to-rekey-locks-after-moving-roommate-lost-keys/)).
+  No single case matching this pool's exact premise turned up, but the
+  practice itself is the useful find: it gives the "her old key still
+  works" premise a concrete, checkable normal-world baseline to violate
+  (a landlord confirming the cylinder was physically swapped, even showing
+  the invoice) rather than leaving "why would the key still work" as vague
+  atmosphere. Used in `missing_woman_apartment_key_still_works.json` this
+  run.
+
+How this changed this run's approach: three scripts this run (the podcast
+voicemail dating, the imaginary friend, and the predictive text) each
+lean on one of these findings directly instead of an asserted or vague
+mechanism; `missing_woman_apartment_key_still_works.json` uses the
+rekey-baseline finding to make the impossibility checkable rather than
+atmospheric. No core rule was overturned. The backlog had 11 unscripted
+premise/substory combos against the 10-script cap, one over: the
+`hiker_box_...second_and_third_box...` substory was deliberately left for
+a future run rather than padding this one to reach it, since it reads as
+closer to an escalating scavenger-hunt device than a clean fit for either
+register and was worth sitting with rather than forcing a write this pass.
+New premises were not added this run since 11 unscripted combos already
+covered what step 5 needed.
