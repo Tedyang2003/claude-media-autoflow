@@ -411,6 +411,164 @@ different premises rather than concentrated on a few, so the remaining
 backlog stays broad rather than getting lopsided toward whichever premises
 happen to get picked first by a future run.
 
+## 2026-07-31 research log
+
+No specific gap was flagged in the 07-30 section. By this point missing
+time was the thinnest-researched of the four impossible-element mechanisms
+(only distinguished from time slip on 07-28, no dedicated deep dive the way
+changeling got Capgras or duplication got vardoger/bilocation), so this run
+gave missing time its own pass, plus a new grounded-procedural trope beyond
+the three checkable-mismatch tropes already logged, plus YouTube Shorts
+title/tag specifics.
+
+- **Missing time accounts converge on two concrete, checkable details
+  beyond "a gap in memory": a discontinuity of place, not just of time, and
+  an abrupt on/off boundary rather than a fade.** General missing-time
+  write-ups ([Hangar1publishing](https://hangar1publishing.com/blogs/ufos-uaps-and-aliens/missing-time-phenomena),
+  [AWAKEN Center](https://awakenche.org/knowledge-base/lost-time-experiences/))
+  repeatedly describe suddenly finding yourself somewhere else, miles down
+  a road, with no memory of the trip between, and memory stopping abruptly
+  and resuming just as abruptly rather than gradually. This gives missing
+  time a technique it hasn't been using in this pool yet: instead of only a
+  duration gap ("three hours are gone"), pair it with a specific, countable
+  spatial displacement the narrator can only notice after the fact (an
+  odometer reading, a highway exit sign, a receipt timestamp from a town
+  they don't remember driving to). That keeps the "already-known object or
+  detail that's wrong" HOOK technique this pool already uses, just applied
+  to place instead of only time, and it's audio-safe because it's a named
+  number or place, not a visual. The skeptical explanation surfaced
+  alongside this (dissociation, sleepwalking, seizure) is useful mainly as
+  a red herring an impossible-element script can gesture at and then
+  contradict with a detail that doesn't fit a mundane explanation, not as
+  something to resolve the story with.
+- **Grounded-procedural gets a fourth reusable trope: Conflicting
+  Witness Testimony**, alongside Suspicious Lack of Theft, Wrong-Direction
+  Entry, and the closed-account/impossible-sequencing trope. General
+  cold-case and investigative write-ups on witness reliability
+  ([Cold Case Inc](https://coldcaseinc.com/the-psychology-of-cold-case-investigations-why-do-mysteries-stay-unsolved/),
+  [Wikipedia: prior consistent/inconsistent statements](https://en.wikipedia.org/wiki/Prior_consistent_statements_and_prior_inconsistent_statements))
+  and general reporting patterns across multiple real missing-person cases
+  converge on the same shape: two people who were both present for the
+  same moment give flatly contradictory accounts of one specific detail
+  (what was said, who did what, whether an event happened at all), not
+  vague "witnesses disagree" but one pointed, nameable contradiction. This
+  is a distinct trope from the other three because the mismatch isn't in a
+  record or a scene, it's between two people's own statements, which gives
+  a grounded-procedural LOOP a new way to stay unresolved: land on the
+  single contradiction that was never resolved, and note that both people
+  had reason to say what they said, rather than implying which one was
+  lying. (Researched as a general pattern only; no specific real case name
+  or identifying detail is used in these notes or in any script.)
+- **YouTube Shorts title guidance sharpens the existing Title CTR rule
+  with a number, not just a direction.** General 2026 Shorts SEO write-ups
+  ([humbleandbrag.com](https://humbleandbrag.com/blog/youtube-title-best-practices),
+  [joinbrands.com](https://joinbrands.com/blog/youtube-shorts-best-practices/))
+  recommend titles read fully at a glance on mobile, generally landing well
+  under the platform's hard character cap, and state the hook as a
+  declarative fact rather than a question. This matches the existing rule
+  (concrete fact in the first 4-5 words) but adds a practical ceiling: aim
+  for titles closer to 40-60 characters where the story allows it, not just
+  under the README's 100-character hard limit, since mobile UI truncation
+  in practice starts well before 100. This is a tightening of the existing
+  rule, not a new one.
+
+*(Note added during manual reconciliation: this run's branch was never merged before the 2026-08-02 run independently covered most of the same backlog. Most of the specific scripts named below were superseded by that run's versions of the same premise/substory combos - the research findings themselves are kept since they're still accurate and reusable.)*
+
+How this changed this run's approach: missing time scripts written this
+run pair the duration gap with a specific spatial displacement detail
+(a countable number, not a description) rather than a gap alone. One
+grounded-procedural script this run uses Conflicting Witness Testimony
+as its checkable-mismatch beat instead of reaching for Suspicious Lack of
+Theft again. Titles written this run were kept tighter than the 100-character
+ceiling where the story allowed it. No core rule was overturned. New
+premises were not added this run: the pool had 11 unscripted/incomplete
+premise/substory combos against a 10-script cap, already enough to fill
+step 5 without inventing new premises; the 1 combo left over after this
+run's 10 scripts is flagged below for whoever runs this routine next.
+
+## 2026-08-01 research log
+
+No specific gap was flagged in the 07-30 section. Rather than a fifth
+generic mechanism pass, this run researched three angles chosen to match
+the actual backlog on hand this time (a haunted-camera premise, two
+premonition-flavored texting premises, and a memory-distortion rideshare
+premise), plus confirmed the folklore vocabulary already in use.
+
+- **Stone Tape Theory gives the "camera only shows him on the spot he
+  died" premise a real distinguishing concept: residual versus intelligent
+  haunting**
+  ([The Lineup](https://the-line-up.com/stone-tape-theory), [What if
+  Monsters](https://whatifmonsters.com/investigation-science/stone-tape-theory/)).
+  A residual haunting is explicitly non-interactive, a location "replaying"
+  a recorded moment with no awareness of being observed, as opposed to an
+  intelligent haunting that reacts to the living. This gives a clean
+  pattern-then-fracture shape for a haunted-recording premise: establish
+  the figure behaving like a passive, non-interactive replay (the actual
+  definition of residual), then fracture that specific expectation by
+  having it react to being watched, which reads as a bigger escalation
+  than "it moved" because it breaks the established rule of what kind of
+  haunting this was supposed to be. `nightshift_camera_installed_after_death.json`
+  this run uses this directly: the figure is establishedly stationary and
+  loop-like for weeks, then turns to face the camera specifically once the
+  narrator stays to watch instead of walking over.
+- **Crisis apparitions and their named cross-cultural variants give
+  premonition/foreknowledge stories a folklore anchor distinct from
+  vardoger**
+  ([Higgypop](https://www.higgypop.com/news/crisis-apparitions/),
+  [Connect Paranormal](https://connectparanormal.net/2025/07/19/understanding-crisis-apparitions-messages-from-beyond/)).
+  A crisis apparition is a sensed presence of someone at a distance during
+  their own crisis, classified as a form of precognition; named cultural
+  variants include the Celtic "fetch" and Japanese "ikiryo" (a living
+  person's spirit appearing during their own distress), distinct from
+  vardoger's "always arrives first" structure. This confirms foreknowledge
+  as its own mechanism, not a reuse of vardoger, and gives contact-based
+  premonition premises (texts, voicemails) a cleaner throughline: the
+  wrongness is a presence or message that already knows something before
+  it's true, not a double that precedes arrival. Both `texts_contact_predicts_conversation.json`
+  and `apartment_voicemail_messages_before_moved_in.json` this run use this
+  framing, escalating from small foreknowledge to knowledge of things the
+  narrator herself hadn't decided or said yet, which is a more deliberate
+  final beat than simply "it knew something" repeated.
+- **The Mandela Effect is a real, named term for collective false memory,
+  not just generic "gaslighting," and it gives a concrete, checkable audio
+  hook: one person's memory staying accurate while everyone else's and the
+  documented record both shift to match a different version of events**
+  ([Cleveland Clinic](https://health.clevelandclinic.org/mandela-effect),
+  [Psychology Today](https://www.psychologytoday.com/us/blog/social-instincts/202312/the-mandela-effect-how-do-collective-false-memories-work)).
+  Applied to a personal-stakes horror premise rather than a pop-culture
+  trivia example, this supports a specific escalation shape: the narrator's
+  own memory of an event stays exactly consistent while first a family
+  member's memory of it, then a saved public record (a news article) both
+  come back wrong in a way that erases her presence rather than merely
+  disputing details. `rideshare_route_ends_at_own_crash_site.json` this run
+  uses this directly, with the fracture beat being the archived news
+  article itself changing to name different people at the same intersection,
+  which is a more deliberate/aware final beat than a family member simply
+  forgetting.
+
+*(Note added during manual reconciliation: this run's branch was never merged before the 2026-08-02 run independently covered most of the same backlog. Most of the specific scripts named below were superseded by that run's versions of the same premise/substory combos - the research findings themselves are kept since they're still accurate and reusable.)*
+
+How this changed this run's approach: all three findings were applied to
+specific scripts written this run rather than staying abstract, and none
+overturned an existing core rule. The grounded-procedural register wasn't
+re-researched this pass since three checkable-mismatch tropes already
+exist from prior runs and the three grounded scripts written this run
+(hiker box, cold case letter, podcast voicemail) reused those along with
+the confirmed-fact/still-open-fact close instead of needing a new trope.
+New premises were not added this run: the pool had 11 unscripted
+premise/substory combos against a 10-script cap, enough to fill the cap
+without inventing new ones. 10 of those 11 were scripted this run; the
+eleventh (`podcast voicemail arrives again word for word an hour after the
+host uploads the episode`) was deliberately left for a future run rather
+than forced out today; it leans on timing coincidence more than a clean
+checkable mismatch or escalating mechanism, and is worth a slower pass
+rather than rushing it to hit a count. The known miss
+`cold_case_letter_postmark_no_connection.json` still needs the report-voice
+rewrite flagged in the "Known misses" section above; it wasn't touched this
+run since it already has a complete pending file and fixing it was out of
+this run's scope (new/missing combos only), not because the issue is
+resolved.
+
 ## 2026-08-02 research log
 
 No specific gap was flagged in the 07-30 section. By this point all four
@@ -501,3 +659,84 @@ closer to an escalating scavenger-hunt device than a clean fit for either
 register and was worth sitting with rather than forcing a write this pass.
 New premises were not added this run since 11 unscripted combos already
 covered what step 5 needed.
+
+## 2026-08-03 research log
+
+The 08-02 section flagged one concrete, specific gap rather than a general
+area: the `hiker_box_...second_and_third_box...` substory was left
+unscripted because it read as "closer to an escalating scavenger-hunt
+device than a clean fit for either register." This pass targeted that
+directly, plus material for two new premises since the backlog had shrunk
+to a single unscripted combo (the same leftover) against the 10-script cap.
+
+- **Chain letter / cursed-forward horror gives a transferable technique for
+  "why does a second and third discovery escalate instead of just
+  repeating": the specificity of the threat narrows with each iteration,
+  not the number of iterations itself**
+  ([TV Tropes: Chain Letter](https://tvtropes.org/pmwiki/pmwiki.php/Main/ChainLetter),
+  [Vice: the history of the chain letter](https://www.vice.com/en/article/email-this-or-your-crush-will-die-the-history-of-the-chain-letter/)).
+  The format's actual engine isn't "more copies appear," it's that each
+  copy's threat gets more personally targeted at the specific reader. This
+  is the fix for the flagged hiker-box substory: the failure mode isn't
+  "multiple boxes" itself, it's multiple boxes that each just repeat "a
+  warning was inside." Escalation has to live in what the notes *say*, not
+  in how many boxes there are.
+- **Applying that fix in the grounded-procedural register (not
+  impossible-element) resolves the "fits neither register" problem
+  directly, rather than needing a new mechanism.** The sibling substories
+  on this same premise (`hiker_box_evidence_matches_unsolved_case.json`,
+  `hiker_box_not_first_found_county.json`) are both grounded-procedural, so
+  keeping this one in that register too avoids introducing an unearned
+  impossible element into a premise that otherwise plays straight. The
+  escalating-specificity technique above still works without anything
+  paranormal: each note is more accurately, checkably informed about the
+  hiker personally (something no public record explains), which is
+  disturbing precisely because it implies a deliberate, aware, living
+  person doing the targeting, not a ghost. That's genuinely grounded dread
+  ("someone has been watching me specifically") rather than a puzzle-box
+  scavenger hunt. Used directly in
+  `hiker_box_second_and_third_box_notes_escalate.json` this run: investigators
+  confirm the details in the later notes were never public and don't match
+  any records the hiker themselves ever filed, and who left them stays
+  unidentified.
+- **Bilocation's "simultaneous, one active one passive" structure (logged
+  07-30 from the Émilie Sagée case) had not yet been used to anchor an
+  actual premise, only named as an available technique.** Confirmed this by
+  rereading all 17 existing premises; none currently use simultaneous
+  coexistence as the core mechanism (the existing doppelganger premise uses
+  vardoger, arrival-before-person, not simultaneous witnessing). This
+  supported writing a new premise around it directly instead of researching
+  a fifth mechanism from scratch: a photo/video of a passive, motionless
+  copy of the narrator arrives while the narrator is elsewhere with
+  witnesses, and the passive copy grows more active across repetitions
+  (mirroring the "passive copy slowly becoming active" escalation shape the
+  07-30 note flagged as the technique this structure enables). New premise
+  this run: a woman's own phone number keeps texting her family photos of
+  her sitting motionless in her apartment, taken at the exact moments she's
+  confirmed elsewhere.
+- **Hotel guest checkout records are a real, distinct source of the
+  "record data sequenced impossibly relative to a known event" checkable
+  mismatch (logged 07-30 from cell site data), not yet used in this pool's
+  existing premises**, which cover phone logs, bank accounts, and postal
+  records but not lodging records. General hotel front-desk/lost-and-found
+  procedure write-ups surveyed this pass (no single real case reused,
+  consistent with this routine's fictional-premise requirement) confirm
+  checkout is logged as a discrete, timestamped front-desk transaction
+  separate from housekeeping's physical room status, which is exactly the
+  kind of two-systems-disagree mismatch the existing checkable-mismatch
+  tropes rely on (a checkout logged on the record while the room itself
+  shows no one ever left). Used to build a new grounded-procedural premise
+  this run: a housekeeper finds a guest's room untouched days after the
+  front desk logged a checkout, with a signature that doesn't match anyone
+  ever registered to the room.
+
+How this changed this run's approach: the flagged hiker-box substory now
+has a script using escalating specificity (not escalating incident count)
+as its solution, staying in the grounded-procedural register to match its
+siblings. Two new premises were added this run since the backlog had
+shrunk to one unscripted combo: one impossible-element (bilocation, a
+mechanism previously only discussed, never instantiated in an actual
+premise) and one grounded-procedural (hotel checkout records, a new
+checkable-mismatch domain), keeping the pool's register balance roughly
+even rather than adding two of the same flavor. No core rule was
+overturned.
