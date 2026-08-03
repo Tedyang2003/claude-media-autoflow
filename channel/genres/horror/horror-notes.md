@@ -501,3 +501,84 @@ closer to an escalating scavenger-hunt device than a clean fit for either
 register and was worth sitting with rather than forcing a write this pass.
 New premises were not added this run since 11 unscripted combos already
 covered what step 5 needed.
+
+## 2026-08-03 research log
+
+The 08-02 section flagged one concrete, specific gap rather than a general
+area: the `hiker_box_...second_and_third_box...` substory was left
+unscripted because it read as "closer to an escalating scavenger-hunt
+device than a clean fit for either register." This pass targeted that
+directly, plus material for two new premises since the backlog had shrunk
+to a single unscripted combo (the same leftover) against the 10-script cap.
+
+- **Chain letter / cursed-forward horror gives a transferable technique for
+  "why does a second and third discovery escalate instead of just
+  repeating": the specificity of the threat narrows with each iteration,
+  not the number of iterations itself**
+  ([TV Tropes: Chain Letter](https://tvtropes.org/pmwiki/pmwiki.php/Main/ChainLetter),
+  [Vice: the history of the chain letter](https://www.vice.com/en/article/email-this-or-your-crush-will-die-the-history-of-the-chain-letter/)).
+  The format's actual engine isn't "more copies appear," it's that each
+  copy's threat gets more personally targeted at the specific reader. This
+  is the fix for the flagged hiker-box substory: the failure mode isn't
+  "multiple boxes" itself, it's multiple boxes that each just repeat "a
+  warning was inside." Escalation has to live in what the notes *say*, not
+  in how many boxes there are.
+- **Applying that fix in the grounded-procedural register (not
+  impossible-element) resolves the "fits neither register" problem
+  directly, rather than needing a new mechanism.** The sibling substories
+  on this same premise (`hiker_box_evidence_matches_unsolved_case.json`,
+  `hiker_box_not_first_found_county.json`) are both grounded-procedural, so
+  keeping this one in that register too avoids introducing an unearned
+  impossible element into a premise that otherwise plays straight. The
+  escalating-specificity technique above still works without anything
+  paranormal: each note is more accurately, checkably informed about the
+  hiker personally (something no public record explains), which is
+  disturbing precisely because it implies a deliberate, aware, living
+  person doing the targeting, not a ghost. That's genuinely grounded dread
+  ("someone has been watching me specifically") rather than a puzzle-box
+  scavenger hunt. Used directly in
+  `hiker_box_second_and_third_box_notes_escalate.json` this run: investigators
+  confirm the details in the later notes were never public and don't match
+  any records the hiker themselves ever filed, and who left them stays
+  unidentified.
+- **Bilocation's "simultaneous, one active one passive" structure (logged
+  07-30 from the Émilie Sagée case) had not yet been used to anchor an
+  actual premise, only named as an available technique.** Confirmed this by
+  rereading all 17 existing premises; none currently use simultaneous
+  coexistence as the core mechanism (the existing doppelganger premise uses
+  vardoger, arrival-before-person, not simultaneous witnessing). This
+  supported writing a new premise around it directly instead of researching
+  a fifth mechanism from scratch: a photo/video of a passive, motionless
+  copy of the narrator arrives while the narrator is elsewhere with
+  witnesses, and the passive copy grows more active across repetitions
+  (mirroring the "passive copy slowly becoming active" escalation shape the
+  07-30 note flagged as the technique this structure enables). New premise
+  this run: a woman's own phone number keeps texting her family photos of
+  her sitting motionless in her apartment, taken at the exact moments she's
+  confirmed elsewhere.
+- **Hotel guest checkout records are a real, distinct source of the
+  "record data sequenced impossibly relative to a known event" checkable
+  mismatch (logged 07-30 from cell site data), not yet used in this pool's
+  existing premises**, which cover phone logs, bank accounts, and postal
+  records but not lodging records. General hotel front-desk/lost-and-found
+  procedure write-ups surveyed this pass (no single real case reused,
+  consistent with this routine's fictional-premise requirement) confirm
+  checkout is logged as a discrete, timestamped front-desk transaction
+  separate from housekeeping's physical room status, which is exactly the
+  kind of two-systems-disagree mismatch the existing checkable-mismatch
+  tropes rely on (a checkout logged on the record while the room itself
+  shows no one ever left). Used to build a new grounded-procedural premise
+  this run: a housekeeper finds a guest's room untouched days after the
+  front desk logged a checkout, with a signature that doesn't match anyone
+  ever registered to the room.
+
+How this changed this run's approach: the flagged hiker-box substory now
+has a script using escalating specificity (not escalating incident count)
+as its solution, staying in the grounded-procedural register to match its
+siblings. Two new premises were added this run since the backlog had
+shrunk to one unscripted combo: one impossible-element (bilocation, a
+mechanism previously only discussed, never instantiated in an actual
+premise) and one grounded-procedural (hotel checkout records, a new
+checkable-mismatch domain), keeping the pool's register balance roughly
+even rather than adding two of the same flavor. No core rule was
+overturned.

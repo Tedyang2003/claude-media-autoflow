@@ -130,3 +130,13 @@ topics:
       - The rental paperwork lists a name that was reported missing the same month the unit was first leased.
       - Facility footage shows the cash rent being paid by hand every month, but the camera never once catches a face.
       - Taped inside a drawer, the buyer finds a spare key that opens the front door of their own house.
+  - premise: A woman's family group chat keeps getting photos sent from her own number showing her sitting motionless in her apartment, taken at the exact times she's confirmed to be somewhere else with witnesses.
+    substories:
+      - She has the building's doorman check the apartment during one of these moments, and he confirms someone matching her exactly is sitting in the chair, but it doesn't respond when he knocks.
+      - She sets up her own camera to record the apartment while she's out, and in the footage the motionless copy of her slowly turns its head to face the lens at the exact second she checks her phone somewhere else.
+      - She cancels her plans to stay home and confront it, and for the first time in weeks no photo arrives at all, but her friends start receiving them instead, timestamped from inside her apartment while she's standing in the doorway looking at an empty room.
+  - premise: A hotel housekeeper finds a guest's room untouched days after the front desk logged a checkout, and the signature on the checkout slip doesn't match anyone ever registered to the room.
+    substories:
+      - The guest's car is still in the parking garage with the keys in the ignition, but the checkout was processed as a card payment at a register that maintenance records show was being serviced that exact hour.
+      - Investigators request footage from the guest's floor, but the checkout falls inside a window when that wing's cameras were down for a firmware update, one that was scheduled weeks in advance.
+      - A welfare check at the guest's home address turns up nothing, but hotel staff find a second room key already checked out under a different first name with the same last name, activated the same night the guest went missing.

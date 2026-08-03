@@ -1,0 +1,14 @@
+{
+  "genre": "horror",
+  "premise": "A hotel housekeeper finds a guest's room untouched days after the front desk logged a checkout, and the signature on the checkout slip doesn't match anyone ever registered to the room.",
+  "substory": "The guest's car is still in the parking garage with the keys in the ignition, but the checkout was processed as a card payment at a register that maintenance records show was being serviced that exact hour.",
+  "youtube_title": "A Hotel Checkout Was Logged While The Register Was Offline",
+  "youtube_tags": [
+    "hotel mystery",
+    "cold case",
+    "true crime story",
+    "unsolved mystery",
+    "missing person"
+  ],
+  "script": "I clean rooms at a hotel downtown, and three days after the front desk logged a guest's checkout, his room hadn't been touched at all.\n\nThe bed was still made from housekeeping's last visit, towels folded exactly the way we leave them, nothing used, nothing packed. I assumed the front desk had the wrong room number until I checked his key log myself. It showed a checkout charge processed two mornings earlier, five sixteen a.m., at the front register.\n\nI mentioned it to my manager mostly to get the room back into rotation. She pulled the transaction to close it out and found the guest's car still parked in our garage, keys sitting in the ignition, exactly where valet had left it four days before. Nobody had touched it since.\n\nThat should have been enough to call the police right there, and eventually it was. What actually stopped my manager mid sentence was the maintenance log. Our front register had been taken offline for a scheduled software update between five and five thirty that same morning, confirmed by the technician who ran the update remotely and logged every minute of the outage himself.\n\nA checkout was processed, on paper, on a system that was verifiably down at that exact time.\n\nThe card used for that reservation has been frozen for the investigation since. What's confirmed is that a payment cleared through our system at five sixteen that morning. What's never been explained is how, on a register that wasn't running."
+}
