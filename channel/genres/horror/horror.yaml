@@ -140,3 +140,13 @@ topics:
       - The guest's car is still in the parking garage with the keys in the ignition, but the checkout was processed as a card payment at a register that maintenance records show was being serviced that exact hour.
       - Investigators request footage from the guest's floor, but the checkout falls inside a window when that wing's cameras were down for a firmware update, one that was scheduled weeks in advance.
       - A welfare check at the guest's home address turns up nothing, but hotel staff find a second room key already checked out under a different first name with the same last name, activated the same night the guest went missing.
+  - premise: A residential building installs a fingerprint scanner on the lobby door, and it keeps logging one tenant entering at times she was demonstrably elsewhere, with a match confidence higher than her own verified entries have ever recorded.
+    substories:
+      - She checks the log after a neighbor mentions passing her in the lobby, and finds an entry timestamped during a meeting she was actually sitting in, matched at a confidence score higher than any entry that was actually her.
+      - She has building security pull the scanner's own overhead camera for that exact timestamp, and the frame is empty, but the log shows a scan that ran the full two seconds a real finger needs to complete one.
+      - Management flags her card for manual re-enrollment because the scanner's stored fingerprint template changed on its own between two of her verified entries, and the new template is the one approving the other entries.
+  - premise: A missing graduate student's social media accounts keep posting for weeks after she disappears, and investigators confirm the writing is unmistakably hers, but the login records behind every post don't match anywhere she could have physically been.
+    substories:
+      - The login traces to a residential address two states away, and no one who has ever lived there has any connection to her or her family.
+      - A private message sent from her account references a conversation she'd only ever had out loud with her sister, timestamped days before her sister had told anyone else it happened.
+      - A forensic linguist confirms the posts carry a small misspelling she'd made her entire life, but the exact interval between posts is too precise to match any device she's known to have used.

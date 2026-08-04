@@ -740,3 +740,92 @@ premise) and one grounded-procedural (hotel checkout records, a new
 checkable-mismatch domain), keeping the pool's register balance roughly
 even rather than adding two of the same flavor. No core rule was
 overturned.
+
+## 2026-08-04 research log
+
+No specific gap was flagged in the 08-03 section. This run found the
+backlog fully cleared for the first time (all 57 premise/substory combos
+across all 19 premises already had complete pending files), so unlike
+prior runs this pass researched material specifically to seed brand new
+premises rather than to inform scripts for an existing backlog. Targeted
+a fourth duplication variant for the impossible-element flavor (the
+existing three, vardoger, Capgras/changeling, and bilocation, all had
+dedicated passes already) and a fifth grounded-procedural checkable
+mismatch domain (digital/social account activity, not yet touched
+alongside the existing phone log, bank/record, physical entry, and
+witness-testimony tropes).
+
+- **Fingerprint uniqueness holds even between identical twins, which
+  gives duplication a fourth mechanism distinct from vardoger,
+  Capgras/changeling, and bilocation: a biometric system that should be
+  nearly impossible to fool instead confirms a match it has no business
+  confirming.** Forensic biometrics research
+  ([PLOS One](https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0035704),
+  [Live Science](https://www.livescience.com/do-identical-twins-have-identical-fingerprints.html))
+  confirms fingerprint verification systems reliably distinguish even
+  genetically identical twins, with roughly 1 in 64 billion odds of two
+  real fingerprints matching and modern scanners maintaining strong
+  accuracy against twin impostors specifically. That baseline is what
+  makes an anomaly checkable and countable rather than vague: a scanner
+  logging a match score higher than the subject's own best real score, or
+  approving a full scan with no physical hand ever visible on camera, is a
+  violation of a specific, real, high precision system, not an assertion
+  that "something is wrong with the lock." This is a genuinely different
+  duplication shape from the other three: vardoger precedes arrival and is
+  gone by the time the real person shows up, bilocation shows two copies
+  witnessed together, and this one never shows a copy at all, only a
+  system's own confidence record quietly exceeding what the real person
+  has ever produced, then the system's own stored reference template
+  changing on its own. Used to build a new premise this run: a lobby
+  fingerprint scanner logging a tenant's entries with impossible match
+  confidence and, eventually, a self altered stored template.
+- **Forensic authorship analysis (stylometry) is a real, named
+  investigative technique distinct from voice/ENF dating, and gives
+  grounded-procedural a fifth checkable mismatch domain: digital account
+  activity that continues after a disappearance.** Forensic linguistics
+  literature ([ResearchGate summary](https://www.researchgate.net/publication/289433425_Authorship_Verification_of_Online_Messages_for_Forensic_Investigation),
+  [CREST Research](https://crestresearch.ac.uk/comment/forensic-authorship-analysis/))
+  describes authorship verification comparing vocabulary, spelling habits,
+  and stylistic mannerisms to confirm or rule out whether the same person
+  wrote two texts, already used in real investigations to check whether
+  messages from a victim's phone were actually written by a suspect. This
+  is a genuinely different kind of checkable fact than the four existing
+  tropes (Suspicious Lack of Theft, Wrong-Direction Entry, closed-record
+  sequencing, Conflicting Witness Testimony): it lets a script assert that
+  the writing itself is confirmed genuine by a named technique, which then
+  throws the actual anomaly onto something else entirely (a login
+  location, a message timestamp, a posting interval), rather than casting
+  doubt on the writing. Login and device forensics research surveyed
+  alongside this ([Forensic Focus](https://www.forensicfocus.com/webinars/using-geolocation-artifacts-and-timeline-analysis-to-solve-the-case-a-digital-forensics-case-study/),
+  general IP and geolocation investigative write-ups) confirms real
+  investigations already pull login IPs and device identifiers as
+  standard practice, giving a concrete vocabulary (device signature, login
+  record, IP trace) to use instead of a vague "the account kept posting."
+  Used to build a new grounded-procedural premise this run: a missing
+  graduate student's social media keeps posting after she disappears, the
+  writing confirmed genuinely hers by a forensic linguist, while the login
+  records behind the posts don't hold up.
+- **General 2026 narrated-horror-shorts guidance surveyed this pass
+  reinforces, but doesn't add to, existing pacing and hook rules**
+  ([thelittlehouseofhorrors.com short-form horror writing
+  guide](https://thelittlehouseofhorrors.com/the-short-form-scare-a-guide-for-students-for-writing-horror-for-tiktok-and-youtube-shorts/),
+  general 2026 Shorts scriptwriting write-ups): horror hooks should create
+  immediate unease rather than generic curiosity, scripts should have "no
+  room for warm up," and every line should either advance the premise or
+  sharpen it. This matches the existing HOOK and pacing rules already in
+  this file rather than adding anything new; logging it mainly to confirm
+  the existing approach remains current, consistent with how this section
+  has treated general pacing research in prior runs.
+
+How this changed this run's approach: two new premises were added this
+run, since the backlog was fully empty for the first time rather than
+just thin, one impossible-element (the fingerprint scanner duplication
+mechanism above) and one grounded-procedural (the social media stylometry
+and login mismatch above), keeping the register balance even. Both new
+premises use a checkable, countable, audio-safe detail as their anchor (a
+percentage match score, a two second scan duration, an IP trace, a
+precise posting interval) rather than mood language, consistent with the
+audio-only constraint rule already in this file. No core rule was
+overturned. All 6 scripts written this run (3 substories per new premise)
+come from these two new premises; no existing premise needed a script
+this run since all 57 prior combos already had complete pending files.
