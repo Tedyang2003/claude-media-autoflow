@@ -140,3 +140,13 @@ topics:
       - The guest's car is still in the parking garage with the keys in the ignition, but the checkout was processed as a card payment at a register that maintenance records show was being serviced that exact hour.
       - Investigators request footage from the guest's floor, but the checkout falls inside a window when that wing's cameras were down for a firmware update, one that was scheduled weeks in advance.
       - A welfare check at the guest's home address turns up nothing, but hotel staff find a second room key already checked out under a different first name with the same last name, activated the same night the guest went missing.
+  - premise: A group of friends invents a fake missing person as an online hoax, complete with a name, a stitched together face, and a fake missing poster, and evidence of that fabricated person starts turning up in places none of them put it.
+    substories:
+      - One of them finds a physical missing poster for the fake person stapled to a real telephone pole in a town none of them have ever set foot in, and the phone number printed on it rings when she calls it.
+      - A friend's mother recognizes the fake face immediately and insists she went to high school with that exact person, decades before any of them made her up.
+      - One of them runs the fake case number they invented through an actual police records search out of curiosity, and it comes back matching a real, decades old missing persons file already filed under that same number.
+  - premise: A missing woman's bank card gets used at ATMs in a handful of different towns over the two weeks after she's reported missing, but every single withdrawal is for the exact same specific amount, a number that means something private only to her family.
+    substories:
+      - Her sister recognizes the amount immediately as a signal the two of them made up as kids, but the withdrawal locations zigzag across the map in a route that makes no geographic sense for someone actually traveling.
+      - The one withdrawal caught clearly on camera shows a woman who matches her exactly, down to a scar investigators never released to the public, wearing the exact clothes her family confirms are still hanging untouched in her closet at home.
+      - The withdrawals stop for good, and two years later on the anniversary of her disappearance, the same amount gets declined for insufficient funds at an ATM in her hometown, from an account the bank's own records say had already been closed before the first withdrawal ever went through.
