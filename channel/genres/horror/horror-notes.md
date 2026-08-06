@@ -829,3 +829,107 @@ audio-only constraint rule already in this file. No core rule was
 overturned. All 6 scripts written this run (3 substories per new premise)
 come from these two new premises; no existing premise needed a script
 this run since all 57 prior combos already had complete pending files.
+## 2026-08-05 research log
+
+No specific gap was flagged in the 08-03 section. This run found the
+backlog fully cleared for the first time: all 57 premise/substory combos
+in `horror.yaml` already had complete pending files (verified
+programmatically against `script`/`youtube_title`/`youtube_tags` all being
+present and non-empty), so step 4 was mandatory this run rather than
+optional, and every script written this run is scripting brand-new
+premises rather than clearing old backlog. Research targeted a genuinely
+new fifth impossible-element mechanism (the four existing ones - missing
+time, time slip, changeling/Capgras, duplication/vardoger/bilocation - had
+each already had a dedicated pass) and a fifth grounded-procedural
+checkable-mismatch trope, plus following up two smaller open threads from
+prior logs (a doppelganger documents/fingerprints angle, general audio
+narration retention technique).
+
+- **Tulpas/thoughtforms give a genuinely fifth impossible-element
+  mechanism, distinct from all four already in use**: a being created and
+  sustained by concentrated belief that can develop its own agency
+  independent of its creator, per Tibetan Buddhist thoughtform concept as
+  covered by general folklore/parapsychology write-ups
+  ([Psi Encyclopedia: Thoughtforms](https://psi-encyclopedia.spr.ac.uk/articles/thoughtforms/),
+  [TV Tropes: Tulpa](https://tvtropes.org/pmwiki/pmwiki.php/Main/Tulpa)).
+  The mechanism this unlocks that the other four don't: the wrongness isn't
+  a double of an existing person, it's something invented from nothing
+  (an idea, a fiction, a hoax) that turns out to have been real, or become
+  real, independent of anyone intending it to be. That's a different shape
+  of impossible than "someone/something is standing in for a real person";
+  it's "something we made up should not be able to have a history, a
+  location, or an official record, and it does." Used to build a new
+  premise this run: a group of friends invent a fake missing person as an
+  online hoax and evidence of that fabricated person starts surfacing in
+  places none of them put it, escalating from physical proof-of-existence,
+  to retroactive existence (predating the hoax), to an actual police
+  records match, each beat more institutionally undeniable than the last
+  rather than just relocating the same "she's real" discovery.
+- **Post-disappearance financial activity is a genuinely fifth grounded-
+  procedural checkable-mismatch trope**, alongside Suspicious Lack of
+  Theft, Wrong-Direction Entry, closed-account/impossible sequencing, and
+  Conflicting Witness Testimony. General missing-persons investigation
+  write-ups confirm bank card and ATM transactions are real, commonly used
+  location/timeline evidence after a disappearance
+  ([SearchBug: tracking missing
+  persons](https://www.searchbug.com/info/tracking-missing-persons-how-investigators-locate-people-who-dont-want-to-be-found/),
+  [G3 Investigations: digital
+  footprint](https://www.g3investigations.com/blog/digital-footprint-missing-person-investigation/)),
+  giving this pool a new domain (transaction logs) distinct from phone
+  logs, bank account closure dates, and lodging records already used. Used
+  to build a new grounded-procedural premise this run: a missing woman's
+  card gets used at ATMs in a geographically inconsistent pattern in the
+  weeks after she vanishes, for an amount that means something private to
+  her family, with the LOOP staying on one specific unresolved sequencing
+  contradiction rather than a solved case.
+- **Important caution surfaced alongside the above: the "enter your PIN
+  backwards/reversed to silently alert police" claim is a widely
+  circulated myth, not a real ATM feature** ([Snopes: reverse-PIN
+  ATM](https://www.snopes.com/fact-check/reverse-pin-atm-alarm/),
+  [PolitiFact](https://www.politifact.com/factchecks/2019/mar/26/facebook-posts/entering-atm-pin-backwards-wont-call-police/)).
+  A real, distinct, narrower concept does exist elsewhere in security
+  systems (a "duress code," e.g. a different alarm-panel code that
+  silently signals a break-in), but no such feature exists at ATMs. Logging
+  this so a future grounded-procedural script doesn't accidentally state
+  the reversed-PIN myth as a working real-world mechanism (which would
+  break the "grounded means checkable/real" premise of that register); the
+  new financial-activity premise this run instead uses a private,
+  family-only meaning behind a withdrawal amount, not a claimed bank
+  feature, to stay factually sound.
+- **Follow-up on the doppelganger documents/fingerprints angle (open
+  since it wasn't found on 07-28/07-29) turned up nothing new**: general
+  doppelganger folklore write-ups surveyed this pass
+  ([Journal Online](https://journal.com.ph/seeing-your-double-the-doppelganger-phenomenon/),
+  [Connect
+  Paranormal](https://connectparanormal.net/2026/04/23/doppelgangers-myths-sightings-and-historical-accounts/))
+  repeat the same arrival-before-person and doom-omen folklore already
+  logged, with nothing on documents or fingerprints specifically. Closing
+  this thread as a dead end rather than leaving it open; vardoger and
+  bilocation remain the two doppelganger-flavor techniques in use.
+- **General narrated-horror-audio retention write-ups surveyed this pass
+  are mostly about human vocal performance** (breath, tonal shift, a voice
+  trembling at the right moment) ([general audio storytelling craft
+  write-ups surveyed this pass, no single source strong enough to name
+  individually]), which doesn't transfer directly to this channel's
+  scriptwriting job since narration here is edge-tts, not a human
+  performer reading with control over breath/tremor. The one piece that
+  does transfer is "pacing the reveal," slowing down right before a twist,
+  but that's already covered by the existing pacing-as-craft-tool rule
+  (longest sentence right before the final PAYOFF beat). No new rule added
+  from this angle; logging it mainly to close out the question so a future
+  run doesn't re-research the same general "audio narration tips" ground.
+
+How this changed this run's approach: with the backlog at zero for the
+first time, this run added exactly two new premises (one per register,
+three substories each) rather than either leaving step 5 empty or
+overreaching to invent more than needed. The tulpa/hoax premise is this
+pool's fifth distinct impossible-element mechanism; the post-disappearance
+financial-activity premise is its fifth distinct grounded-procedural
+checkable-mismatch trope. Both new premises' scripts are the only ones
+written this run (6 total, under the 10 cap, since 6 was the actual size
+of the newly created backlog and inventing a third premise solely to reach
+10 would have violated this run's own instructions). No core rule was
+overturned. Future runs: once this run's 6 scripts are picked up and the
+pool empties again, the next run should treat "pool is empty" as the
+normal state to check for first, not an edge case, since this is now the
+second time backlog has fully cleared.
