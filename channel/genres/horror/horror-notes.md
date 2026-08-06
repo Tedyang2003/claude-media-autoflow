@@ -740,3 +740,79 @@ premise) and one grounded-procedural (hotel checkout records, a new
 checkable-mismatch domain), keeping the pool's register balance roughly
 even rather than adding two of the same flavor. No core rule was
 overturned.
+
+## 2026-08-06 research log
+
+No specific gap was flagged in the 08-03 section beyond the hiker-box fix
+already applied there. This run's backlog check turned up something the
+routine's own instructions flag as a possibility but hadn't actually
+happened yet in this pool's history: all 57 existing premise/substory
+combos already had complete files (script, youtube_title, and
+youtube_tags all present and non-empty), so the unscripted backlog was
+zero, not thin. That meant this run needed new premises before step 5 had
+anything to write, so research this pass targeted material for exactly
+two new premises rather than deepening an existing flagged mechanism.
+
+- **Fingerprint uniqueness gives the duplication mechanism a sharper,
+  more definitively "impossible" checkable claim than the existing
+  key/signature framing already in this doc.** General forensic-science
+  write-ups on fingerprint individuality
+  ([Healthline: do identical twins have the same
+  fingerprints](https://healthline.com/health/do-identical-twins-have-the-same-fingerprints),
+  [Medium: identical but inimitable, why twins can't outsmart forensic
+  science](https://medium.com/@spmanage/identical-but-inimitable-why-twins-cant-outsmart-forensic-science-079407f31d60))
+  confirm that no two people, not even identical twins who share nearly
+  all their DNA, have ever been found to share a fingerprint, because the
+  fine-level minutiae that make a print unique form from womb
+  environment, not genetics alone. That's a stronger anchor than a key or
+  signature "still working," which a listener could rationalize as a
+  copy or a coincidence: a biometric match is specifically the kind of
+  claim forensic science treats as categorically ruled out, so a false
+  match reads as impossible on its own terms, not just unlikely. Used to
+  build a new premise this run: a woman's fingerprint keeps clocking her
+  in at a job she quit, on a scanner whose whole premise is that a false
+  match can't happen.
+- **A parallel search for doppelganger/signature folklore (looking for a
+  cultural tradition of a double forging or signing documents) came back
+  inconclusive**, turning up general signature-forgery technique
+  write-ups ([Twingate: what is signature
+  forgery](https://www.twingate.com/blog/glossary/signature%20forgery))
+  but no specific folklore tradition connecting doubles to forged paper
+  records. Logging this as a dead end rather than silently dropping it:
+  a document/signature angle remains available as a future premise, but
+  it would need to be built from the "record data sequenced impossibly"
+  grounded-procedural trope instead of a folklore anchor, not framed as
+  an impossible-element mechanism the way fingerprint duplication now is.
+- **Automated license plate readers and toll transponders give
+  grounded-procedural a checkable-mismatch domain distinct from cell
+  tower data, bank records, postal records, and hotel checkout logs
+  already used in this pool** ([Congress.gov: law enforcement use of
+  automated license plate
+  readers](https://www.congress.gov/crs-product/R48160),
+  [Omnilert: license plate reader
+  guide](https://www.omnilert.com/blog/license-plate-reader)). Two
+  specific, real facts came out of this pass worth naming: toll gantries
+  on many systems capture two images per pass, one of the plate and one
+  of the driver through the windshield, specifically so the citation
+  data holds up in court, which gives a "the camera that never misses,
+  missed" checkable mismatch; and toll billing is typically tied to
+  either a registered transponder account or the vehicle's plate charged
+  to the account on file, which supports a "closed account still
+  charging" mismatch in the same family as the existing closed
+  bank-account trope, just in a new domain. Used to build a second new
+  premise this run: a missing man's toll transponder keeps billing tolls
+  hundreds of miles from where his car was actually found.
+
+How this changed this run's approach: two new premises were added this
+run, one impossible-element (fingerprint/biometric duplication) and one
+grounded-procedural (toll transponder billing), which was necessary this
+time rather than optional, since the backlog was at zero going into this
+run rather than merely thin. All 6 new substories across both premises
+were scripted this run, well under the 10-script cap since that's all the
+new backlog available; none of the 57 previously-scripted combos were
+touched, since they were already complete and rewriting them was out of
+this run's scope. This keeps the pool's register balance at 12
+impossible-element premises to 9 grounded-procedural, still favoring
+impossible-element; a future run with a thin backlog should lean
+grounded-procedural next time to balance it further. No core rule was
+overturned.

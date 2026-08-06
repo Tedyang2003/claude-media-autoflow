@@ -1,0 +1,14 @@
+{
+  "genre": "horror",
+  "premise": "A woman's fingerprint keeps clocking her in at the job she quit months ago, on a biometric scanner that's supposed to make a false match physically impossible.",
+  "substory": "The company deletes her print from the database entirely, and the scanner keeps logging a perfect match anyway, now under an employee ID that was never assigned to anyone.",
+  "youtube_title": "They Deleted My Fingerprint. It Still Clocks In Every Night.",
+  "youtube_tags": [
+    "fingerprint horror",
+    "biometric scanner scare",
+    "identity horror",
+    "workplace ghost story",
+    "duplicate person"
+  ],
+  "script": "I watched them delete my fingerprint myself. It still clocks in every night. I quit my old warehouse job months ago, but payroll kept flagging a shift under my name on the biometric scanner. HR finally agreed to wipe my print from the system for good to make it stop. I sat in the office and watched IT click delete. We watched the field on the screen go empty together, my record gone from the database. Two nights later payroll flagged a match again, same shift, same start time, this time tied to an employee ID that IT swears has never been issued to a single person in the company's history, going back before I was even hired there. I asked them to pull the actual print image filed under that number. It was mine. Every ridge, every whorl, the exact scar across my left thumb from a box cutter three years ago, filed under an ID nobody assigned, on a system that isn't supposed to produce a false match between any two people alive, let alone one that isn't even in the system anymore. HR called it a caching error, said the deletion probably hadn't propagated all the way through, and closed the ticket. I asked if a caching error explains the new field on that log entry, a location tag that had never shown up before. It read onsite, third floor workstation. I never worked the third floor of that building. I don't have a badge for it. Nobody does, they cleared that whole floor out a year before I left. But according to the log, someone with my exact hands is up there working right now."
+}
