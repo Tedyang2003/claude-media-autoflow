@@ -160,3 +160,13 @@ topics:
       - Her sister recognizes the amount immediately as a signal the two of them made up as kids, but the withdrawal locations zigzag across the map in a route that makes no geographic sense for someone actually traveling.
       - The one withdrawal caught clearly on camera shows a woman who matches her exactly, down to a scar investigators never released to the public, wearing the exact clothes her family confirms are still hanging untouched in her closet at home.
       - The withdrawals stop for good, and two years later on the anniversary of her disappearance, the same amount gets declined for insufficient funds at an ATM in her hometown, from an account the bank's own records say had already been closed before the first withdrawal ever went through.
+  - premise: A woman's fingerprint keeps clocking her in at the job she quit months ago, on a biometric scanner that's supposed to make a false match physically impossible.
+    substories:
+      - Payroll shows deposits still landing in a bank account she closed the same week she quit, tied to shifts the scanner logged while she was working a different job across town.
+      - She goes to stand outside the locked office and watches the system log a successful match at the exact second she's staring at the door from outside.
+      - The company deletes her print from the database entirely, and the scanner keeps logging a perfect match anyway, now under an employee ID that was never assigned to anyone.
+  - premise: A missing man's toll transponder keeps billing tolls on a highway hundreds of miles from where his abandoned car was found, weeks after he was reported missing.
+    substories:
+      - The toll account is charged to a credit card that was canceled the same week he vanished, and the payments keep clearing every single time.
+      - State records confirm every toll gantry on that stretch photographs the driver without exception, but his file only ever shows the plate, never a face.
+      - Investigators find the actual transponder still mounted in the abandoned car's windshield, meaning whatever crossed those tolls under his account never carried it at all.
