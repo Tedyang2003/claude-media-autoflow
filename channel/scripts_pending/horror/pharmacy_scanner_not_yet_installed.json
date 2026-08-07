@@ -1,0 +1,14 @@
+{
+  "genre": "horror",
+  "premise": "A missing woman's monthly prescription for a controlled medication keeps getting picked up on schedule after she disappears, and the signature on the pickup log clears a handwriting comparison every single time.",
+  "substory": "The pharmacy switches her prescription to a fingerprint verification system built to stop exactly this, and the very next pickup clears it anyway, logged from a scanner the vendor's own installation record says was still sitting in a shipping crate that entire week.",
+  "youtube_title": "The Scanner That Logged Her Fingerprint Wasn't Installed Yet",
+  "youtube_tags": [
+    "missing person",
+    "cold case",
+    "fingerprint verification",
+    "true crime story",
+    "unsolved case"
+  ],
+  "script": "After nine pickups in a row raised flags, the pharmacy upgraded her prescription to a fingerprint scanner built specifically to stop exactly this. The very next pickup cleared it anyway, a full week before the scanner was even installed.\n\nShe'd been missing two months when the pharmacy's compliance office caught the pattern on a routine audit, a controlled prescription being picked up every twenty eight days under an account tied to an open missing person case. Corporate approved a hardware upgrade the same day, a fingerprint scanner requiring a live match on file, no card or signature accepted.\n\nThe next pickup came through exactly on schedule, twenty eight days after the last one. The transaction log showed a clean fingerprint match, timestamped, serial numbered to the new scanner's unit.\n\nThe store manager pulled the installation paperwork to confirm the timeline before reporting it, expecting a routine record of the tech visit. The vendor's own shipping log told a different story. That specific scanner, serial number matching the one on the transaction, had shipped to the distribution center six days after the pickup it supposedly logged, and sat in its crate in the back office for a full week before a technician ever opened the box.\n\nThe vendor reran the serial number twice, certain it had to be a clerical mix up. Both times it came back to the same device, the same crate, the same six day gap.\n\nThe prescription is still active on the same schedule. What's confirmed is a fingerprint scanner logged a valid match under her account. What's never been explained is how, since every paper trail the vendor keeps says that scanner didn't exist inside the store until a week after it did."
+}

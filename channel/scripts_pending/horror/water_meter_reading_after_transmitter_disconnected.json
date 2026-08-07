@@ -1,0 +1,14 @@
+{
+  "genre": "horror",
+  "premise": "A missing man's smart water meter keeps logging his exact daily routine for weeks after he's reported missing, until a single overnight reading spikes to an amount nothing in the house can explain.",
+  "substory": "The utility shuts the account off for nonpayment, but a new reading appears on the meter three weeks later under the same account number, logged on a night crews confirm the meter's own transmitter had been physically disconnected at the curb.",
+  "youtube_title": "His Water Meter Logged Usage After It Was Physically Disconnected",
+  "youtube_tags": [
+    "missing person",
+    "cold case",
+    "utility records mystery",
+    "true crime story",
+    "unexplained evidence"
+  ],
+  "script": "Three weeks after his water was shut off for nonpayment, the meter logged a new reading under his name.\n\nHe was reported missing by his landlord after two months of unpaid rent and unopened mail piling up at the door. The utility cut his water off on schedule not long after, standard procedure for an account that far behind. A tech disconnected the meter's cellular transmitter at the curb the same day, which is supposed to stop the account from recording anything at all.\n\nThree weeks later, the account showed a new reading. Nineteen gallons, logged over eleven minutes, on a Thursday night.\n\nThe utility's first assumption was a billing error, some old queued reading finally clearing out of the system late. A supervisor pulled the raw transmission logs to check. The timestamp on the reading matched the exact night it came through, not a delayed batch from before the shutoff.\n\nA tech went out to the property to check the hardware itself. The transmitter was still sitting exactly where it had been left, unplugged, disconnected from both the meter and any power source, physically incapable of sending anything.\n\nThe company reran the diagnostic twice. Both times the disconnected unit came back with no fault, no stored queue, nothing that could explain a live reading going out from a device with no way to transmit one.\n\nThe landlord confirmed the water had been physically shut off at the curb valve the same day as the disconnection, a separate step from cutting the transmitter. Nobody has been able to explain how nineteen gallons moved through a valve that records say was closed, read by a transmitter that records say couldn't send anything, under an account that had already been closed for three weeks."
+}
