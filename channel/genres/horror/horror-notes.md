@@ -1008,3 +1008,98 @@ impossible-element premises to 9 grounded-procedural, still favoring
 impossible-element; a future run with a thin backlog should lean
 grounded-procedural next time to balance it further. No core rule was
 overturned.
+
+## 2026-08-07 research log
+
+The 08-06 section didn't flag a specific research gap, only a standing
+balance note (lean grounded-procedural next time to close the
+impossible-element/grounded-procedural gap). This run's backlog check
+found all 75 premise/substory combos across all 25 premises already had
+complete pending files, the second time in a row the pool has cleared
+completely, confirming the 08-05 log's prediction that this is now the
+normal steady state rather than an edge case. A recount of the register
+split (impossible-element vs grounded-procedural, done directly against
+the current `horror.yaml` rather than trusting the running count in prior
+logs, which had drifted slightly) found 14 impossible-element premises to
+11 grounded-procedural. Per the standing balance note, this run's research
+targeted two new grounded-procedural checkable-mismatch domains rather
+than a sixth impossible-element mechanism, since all five existing
+mechanisms (missing time, time slip, changeling/Capgras, duplication in
+three distinct flavors, and tulpa/thoughtform) already have dedicated
+research passes and adding a new premise in either register was going to
+be necessary regardless, this being the second consecutive zero-backlog
+run.
+
+- **Smart water meter data is real, already-used forensic evidence in at
+  least one actual criminal investigation, giving grounded-procedural a
+  sixth checkable-mismatch domain distinct from phone logs, bank/account
+  records, physical entry points, witness testimony, and toll/transponder
+  billing already in this pool** ([Water Online: smart water meter data
+  considered evidence in murder
+  case](https://www.wateronline.com/doc/smart-water-meter-considered-evidence-murder-case-0001),
+  [Slightly Crooked Workshop: how smart utility meter data gets
+  used](https://www.slightlycrookedworkshop.com/not-linked/2025/9/30/how-smart-utility-meter-data-gets-used-and-what-you-can-do-if-its-being-used-against-you)).
+  In the real case, investigators pulled a residence's smart water meter
+  log and found 140 gallons used in a narrow overnight window, evidence
+  used to support a theory that the scene had been cleaned. That's a
+  genuinely new flavor of checkable fact for this pool: not a record that
+  shouldn't exist (closed account, wrong-direction entry) but a record of
+  ordinary utility usage whose pattern itself is the tell, either
+  continuing on an established routine when it shouldn't be able to, or
+  spiking in a single specific, countable window (a gallon count, an hour)
+  that doesn't match any activity the household can explain. Used to build
+  a new premise this run: a missing man's water usage keeps logging the
+  same daily routine for weeks after he's reported missing, until one
+  single overnight reading spikes to an amount that doesn't fit anything
+  the family can account for.
+- **Controlled-substance prescription pickups are governed by a specific,
+  real, checkable paper trail: federal law requires photo ID verification
+  at pickup, and pharmacies keep a Controlled Substance Pickup Log
+  recording the patient's name, the picker's name, their stated
+  relationship to the patient, and a signature** ([Pharmacy Times: showing
+  identification at the pharmacy
+  counter](https://www.pharmacytimes.com/view/showing-identification-at-the-pharmacy-counter),
+  [RedSail: controlled substance customer ID
+  options](https://hub.redsailtechnologies.com/documents/RS/PrimeCare/PrimeCare%20Help%20Center/PrimeCare_Quick_Help_Links/Fill_Prescriptions/Controlled_Substance_Customer_ID_Options.htm)).
+  This gives grounded-procedural a seventh checkable-mismatch domain
+  (medical/pharmacy records), distinct from the existing digital-account
+  and financial domains, and one with more fields to mismatch on than most
+  of the existing tropes: a name, a relationship, a signature, and a scanned
+  ID all have to independently line up, which gives a script more than one
+  option for where the specific, nameable contradiction lives. Used to
+  build a second new premise this run: a missing woman's monthly
+  prescription keeps getting picked up on schedule after she disappears,
+  with a signature that clears a handwriting check but a paper trail that
+  doesn't hold together underneath it.
+- **General audio-narration pacing write-ups surveyed this pass (creepypasta
+  and short-form horror voiceover guides) confirm, but don't add to, the
+  existing pacing rule**: the recommended techniques (a near-whisper for
+  the most intense moment, natural breathing between sentences, a
+  reluctant/measured narrator voice) all depend on control over a human
+  performer's breath, volume, and delivery, which this channel doesn't
+  have since narration is edge-tts rather than a recorded voice actor, the
+  same limitation the 08-05 log already found when it looked into this
+  angle from a different source set. The one piece that does transfer
+  cleanly, intensity spikes should land at specific, deliberate points
+  rather than being spread evenly, is already covered by the existing
+  pacing-as-craft-tool rule (longest sentence right before the final
+  PAYOFF beat, shortest sentence for LOOP). No new rule added; logging this
+  to close out the angle with a second, independent source set reaching
+  the same conclusion.
+
+How this changed this run's approach: two new grounded-procedural premises
+were added this run (smart water meter usage, pharmacy controlled-substance
+pickup log), deliberately choosing both new premises for the same register
+rather than one of each, since the register balance (14 impossible-element
+to 11 grounded-procedural going into this run) and the standing 08-06 note
+both pointed the same direction. This moves the balance to 14
+impossible-element to 13 grounded-procedural, close to even without
+overcorrecting past it. All 6 new substories across both premises were
+scripted this run, under the 10-script cap since that's the full size of
+the new backlog and inventing a third premise solely to reach 10 would
+have violated this run's own instructions the same way the 08-05 and
+08-06 runs reasoned about their own 6-script totals. No core rule was
+overturned. Future runs: if the backlog clears a third consecutive time,
+that's a firm pattern (roughly one full cycle of ~6-10 scripts per run),
+worth treating as the routine's normal cadence rather than continuing to
+flag it as notable each time.

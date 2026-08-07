@@ -170,3 +170,13 @@ topics:
       - The toll account is charged to a credit card that was canceled the same week he vanished, and the payments keep clearing every single time.
       - State records confirm every toll gantry on that stretch photographs the driver without exception, but his file only ever shows the plate, never a face.
       - Investigators find the actual transponder still mounted in the abandoned car's windshield, meaning whatever crossed those tolls under his account never carried it at all.
+  - premise: A missing man's smart water meter keeps logging his exact daily routine for weeks after he's reported missing, until a single overnight reading spikes to an amount nothing in the house can explain.
+    substories:
+      - The daily pattern holds down to the minute, the same seven a.m. shower and eleven p.m. faucet run, for eighteen straight days in a house his family swears has stood empty since the day he was reported gone.
+      - One night the meter logs two hundred and ten gallons between two and four in the morning, enough to fill a small pool, three days before his car turns up wiped down to the seats.
+      - The utility shuts the account off for nonpayment, but a new reading appears on the meter three weeks later under the same account number, logged on a night crews confirm the meter's own transmitter had been physically disconnected at the curb.
+  - premise: A missing woman's monthly prescription for a controlled medication keeps getting picked up on schedule after she disappears, and the signature on the pickup log clears a handwriting comparison every single time.
+    substories:
+      - The photo ID scanned at pickup matches her driver's license number exactly, but that license was reported destroyed by the DMV two months before the first pickup after she vanished.
+      - The log's relationship to patient field names someone investigators recognize immediately, her father, who has been dead for six years.
+      - The pharmacy switches her prescription to a fingerprint verification system built to stop exactly this, and the very next pickup clears it anyway, logged from a scanner the vendor's own installation record says was still sitting in a shipping crate that entire week.
