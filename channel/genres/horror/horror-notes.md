@@ -1008,3 +1008,118 @@ impossible-element premises to 9 grounded-procedural, still favoring
 impossible-element; a future run with a thin backlog should lean
 grounded-procedural next time to balance it further. No core rule was
 overturned.
+
+## 2026-08-08 research log
+
+No specific gap was flagged in the 08-06 section beyond the standing
+register-balance note (12 impossible-element premises to 9
+grounded-procedural at that point, since grown to 14 vs 11 as recorded
+premises accumulated). This run's backlog check found all 75 existing
+premise/substory combos already had complete pending files (verified
+programmatically against `script`/`youtube_title`/`youtube_tags` all
+non-empty), zero backlog for the third time in this pool's history, so new
+premises were mandatory again. Research targeted grounded-procedural
+territory specifically, both to follow the standing balance note and
+because area (b) (grounded true-crime pacing/case tropes) was the area the
+routine's own instructions point to when nothing narrower is flagged,
+alongside a quick pass on (c) (general narrated short-form structure).
+
+- **USPS change-of-address forwarding is a real, documented identity
+  vulnerability, not just a records lookup, which gives grounded-procedural
+  a sixth checkable-mismatch trope distinct from the five already logged
+  (Suspicious Lack of Theft, Wrong-Direction Entry, closed-record
+  sequencing, Conflicting Witness Testimony, post-disappearance financial
+  activity).** A paper or online change-of-address form can be filed
+  without the postal service verifying the filer's identity beyond the
+  form itself, a flaw specifically reported on as still unresolved
+  ([TechCrunch: the life-upending flaw USPS won't
+  fix](https://techcrunch.com/2023/03/01/us-postal-service-change-of-address-fraud/)),
+  and the National Change of Address system that mail carriers and
+  mailers query is a large, real database of these filings
+  ([Wikipedia: National Change of
+  Address](https://en.wikipedia.org/wiki/National_Change_of_Address)).
+  Real process also confirms the postal service is supposed to mail a
+  notification letter to both the old and new address whenever a
+  forwarding request is filed, which gives this trope its specific,
+  checkable failure point: a forwarding request can be real, verified as
+  filed, and still have a missing or unconfirmed notification step behind
+  it. Naming this **"Unverified Forwarding"**: a real, systemically logged
+  redirection (of mail, in this case) that went through without the
+  identity check the system nominally requires. Used to build a new
+  grounded-procedural premise this run: a missing man's mail gets
+  forwarded to a new address filed with the postal service two weeks after
+  he was already reported missing.
+- **Vehicle telematics remote well-being checks are a real, documented
+  concept distinct from the phone/cell-tower and financial tropes already
+  in this pool, giving a seventh checkable-mismatch domain built around
+  active, real-time remote commands rather than only static historical
+  records.** A telematics provider can remotely contact or interact with a
+  vehicle on a family's behalf as part of a wellness check, a concept
+  documented in general telematics/well-being-check technical literature
+  surveyed this pass ([USPTO: vehicle telematics communication for
+  well-being
+  checks](https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/8750943)).
+  That source is a patent filing describing the general concept rather
+  than proof of one specific widespread commercial practice, worth noting
+  honestly rather than overstating, but the underlying idea (a provider
+  that can remotely unlock, start, or locate a car on request) is a
+  familiar, plausible real-world service category. This is a genuinely
+  different shape of checkable mismatch from every existing
+  grounded-procedural trope in this pool: instead of a record that's
+  inconsistent after the fact, it's a live command log that keeps
+  producing fresh, current activity on request, which lets a script stay
+  procedurally tense in present tense rather than only recounting history.
+  Used to build a second new grounded-procedural premise this run: a
+  missing woman's car has an active telematics plan, and every remote
+  well-being check the family requests comes back showing the vehicle
+  already unlocked and idling from a location nobody gave the provider.
+- **A parallel look at employee badge/RFID access logs came back as a dead
+  end for a new premise, not because the domain is thin but because it
+  structurally duplicates the biometric scanner premise this pool already
+  has.** General badge-system write-ups confirm access logs record an
+  identity, a reader location, and a timestamp at each scan, forming an
+  audit trail used in real investigations
+  ([Vantage Space: RFID/badge access
+  logs](https://www.vantagespace.com/en-bb/glossary/occupancy-measurement-methods/rfid-badge-access-logs),
+  [Prudential Associates: digital forensics for HR
+  investigations](https://prudentialassociates.com/feeds/blog/digital-forensics-hr-investigations)).
+  The shape of the checkable mismatch this would produce (a badge logging
+  an entry the badge holder couldn't have made) is close enough to the
+  existing fingerprint-scanner premise's mechanism that building a second
+  premise from it would read as a reskin, not a new domain. Logging this
+  as closed rather than leaving it to be re-searched by a future run; the
+  vocabulary itself (access reader, audit trail) is still fair to reach
+  for if a future script needs precise badge-system language, just not as
+  the anchor for a new premise.
+- **General 2026 YouTube Shorts hook/retention write-ups surveyed this
+  pass mostly confirm existing rules, with one sharper, more specific data
+  point worth logging: a second retention gate around the 14 to 15 second
+  mark, not just the opening 3 seconds.** Several 2026 Shorts guides
+  ([vidiq: viral hooks for YouTube
+  Shorts](https://vidiq.com/blog/post/viral-video-hooks-youtube-shorts/),
+  [Teleprompter.com: trending YouTube Shorts
+  formats](https://www.teleprompter.com/blog/trending-youtube-shorts))
+  describe the best Shorts holding 70 to 90 percent of viewers through the
+  first second, with a second meaningful drop-off point around 14 to 15
+  seconds that benefits from its own secondary hook, not just a strong
+  opening line. Mapped onto this channel's roughly 60 to 120 second
+  scripts, that gate lands somewhere in CONTEXT or the early PAYOFF, which
+  is a specific timing detail for where the existing "sequence of small
+  open loops" guidance in `style_base.txt` should land its first loop, not
+  a new structural rule. Also confirmed but not new: most Shorts are
+  watched muted initially, which is why burned-in captions matter
+  downstream, but that's outside this routine's scope since captions are
+  generated after this script is written, not by this routine.
+
+How this changed this run's approach: two new grounded-procedural premises
+were added this run (mail-forwarding fraud and vehicle telematics
+well-being checks), each with 3 substories, since the backlog was at zero
+going into this run. This moves the pool's register balance from 14
+impossible-element to 11 grounded-procedural, to 14 impossible-element to
+13 grounded-procedural, closer to even per the standing balance note
+without overshooting into grounded-procedural being the majority. All 6
+new substories were scripted this run; none of the 75 previously-scripted
+combos were touched, since they were already complete. No core rule was
+overturned; the 14-to-15-second secondary-hook finding sharpens the
+existing open-loop pacing guidance with a concrete timing detail rather
+than replacing it.
