@@ -170,3 +170,13 @@ topics:
       - The toll account is charged to a credit card that was canceled the same week he vanished, and the payments keep clearing every single time.
       - State records confirm every toll gantry on that stretch photographs the driver without exception, but his file only ever shows the plate, never a face.
       - Investigators find the actual transponder still mounted in the abandoned car's windshield, meaning whatever crossed those tolls under his account never carried it at all.
+  - premise: A missing man's mail starts getting forwarded to a new address, but the change of address request was filed with the postal service two weeks after he was already reported missing.
+    substories:
+      - The forwarding form carries a signature confirmed to match his, but the notification letter the postal service is required to mail back to his old address is never found there, and no one who lives there now admits to ever seeing it arrive.
+      - The forwarding address turns out to be a mailbox rental store, rented in cash the same week the form was filed, under a name that matches no one on the store's own registration paperwork.
+      - A neighbor checks his old mailbox out of habit weeks later and finds one piece of mail still sitting inside it, addressed to him and postmarked three days after everything was supposed to have already been redirected.
+  - premise: A missing woman's car still has an active telematics plan, and every remote well being check her family requests comes back showing the vehicle already unlocked and idling, always from a location nobody gave the provider.
+    substories:
+      - The provider confirms the remote unlock and start command came from her own verified account, an account that had already been locked out for missed payments two months before she disappeared.
+      - Investigators trace the command to a support terminal inside the provider's own call center, logged under an employee ID that matches no one who has ever worked a shift there.
+      - The family requests one final check and the log comes back the same as always, the car already running, except this time the listed location is the exact intersection where her own phone last connected to a cell tower the night she vanished.
