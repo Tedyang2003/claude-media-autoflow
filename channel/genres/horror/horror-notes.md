@@ -1008,3 +1008,74 @@ impossible-element premises to 9 grounded-procedural, still favoring
 impossible-element; a future run with a thin backlog should lean
 grounded-procedural next time to balance it further. No core rule was
 overturned.
+
+## 2026-08-11 research log
+
+The 08-06 section didn't flag a specific research gap beyond noting the
+register balance had drifted further off center (14 impossible-element
+premises to 11 grounded-procedural after that run's additions) and
+recommending a future thin or empty backlog run lean grounded-procedural to
+correct it. This run's backlog check found all 75 existing combos complete
+for a third time (previously 08-05 and 08-06), so per that flag this pass
+researched two brand new grounded-procedural checkable-mismatch domains
+rather than a sixth impossible-element mechanism, plus followed up the one
+loose thread (utility usage records) that hadn't been checked yet.
+
+- **Utility usage records turned out to be a dead end, not a new domain**:
+  general private investigator write-ups on missing-persons search methods
+  ([Phenix Investigations: surveillance in missing persons
+  cases](https://www.phenixinvestigations.com/intelligence-blog/surveillance-in-missing-persons-cases-techniques-and-tools))
+  confirm utility records get checked for new-address activity, but only as
+  one more line item inside the same general "record data" category already
+  covered by this pool's existing bank, phone, toll, and lodging tropes. No
+  new premise was built from this; logging it mainly to close the thread
+  rather than leave it unexamined.
+- **911/CAD dispatch logs give grounded-procedural a sixth checkable-
+  mismatch domain, distinct from the five already in use** ([Wikipedia:
+  Computer-aided dispatch](https://en.wikipedia.org/wiki/Computer-aided_dispatch),
+  [Advocate Magazine: 911 calls, going back to the big
+  bang](https://www.advocatemagazine.com/article/2015-may/911-calls-going-back-to-the-big-bang)).
+  CAD systems independently timestamp every stage of a call (receipt,
+  dispatch, on-scene arrival, closure), and real cold-case timeline work
+  depends on cross-referencing that log against other independent sources
+  (a cell carrier's own call records, a dashcam clock) specifically because
+  any single source can be wrong in ways only detectable against another.
+  That gives a new, sixth checkable-mismatch domain (emergency-dispatch and
+  telecom routing records) alongside Suspicious Lack of Theft,
+  Wrong-Direction Entry, closed-record/impossible sequencing, Conflicting
+  Witness Testimony, and post-disappearance financial activity. Used to
+  build a new premise this run: a woman's 911 call logged by dispatch at a
+  time her neighbor's doorbell camera contradicts by eleven minutes.
+- **Life insurance beneficiary-change and policy-timing red flags give
+  grounded-procedural a seventh checkable-mismatch domain**
+  ([ClaimsBureau: life insurance fraud red
+  flags](https://claimsbureau.com/life-insurance-fraud-red-flags-top-warning-signs-and-how-investigators-uncover-the-truth/),
+  [Life Insurance Attorney: why a company may investigate a
+  claim](https://www.lifeinsuranceattorney.com/blog/2023/may/what-are-the-reasons-for-a-life-insurance-compan/)).
+  Insurers treat a beneficiary change or coverage increase shortly before a
+  death or disappearance as a standard, named fraud-investigation trigger,
+  and most policies carry a real contestability period (commonly two years)
+  during which any claim gets automatically reviewed. This is a genuinely
+  different kind of checkable fact than the existing six domains: it lets a
+  script assert a real institutional process (a forensic document examiner,
+  a fraud database, a contestability review) confirming one specific fact
+  as genuine (a signature, a form) while throwing the actual impossibility
+  onto something adjacent (who witnessed it, where the beneficiary
+  supposedly lives), the same throw-doubt-elsewhere shape the stylometry
+  finding from 08-04 established for the writing-confirmed-genuine trope.
+  Used to build a new premise this run: a missing woman's life insurance
+  payout stalls in review after her coverage doubles and her beneficiary
+  changes three weeks before she vanishes.
+
+How this changed this run's approach: two new premises were added this run,
+both grounded-procedural rather than one of each, deliberately to start
+correcting the register imbalance flagged in the 08-06 log (14
+impossible-element to 11 grounded-procedural going into this run; 14 to 13
+coming out of it, still favoring impossible-element but narrower than
+before). All 6 substories across both new premises were scripted this run
+since that was the entire newly created backlog, and inventing additional
+premises or substories solely to reach the 10-script cap would have
+violated the routine's own instructions against padding. No liminal-space
+premise was reintroduced. No core rule was overturned; both new domains are
+additions to the grounded-procedural checkable-mismatch toolkit, not
+corrections to it.
