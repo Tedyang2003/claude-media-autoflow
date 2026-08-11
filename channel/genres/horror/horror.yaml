@@ -170,3 +170,13 @@ topics:
       - The toll account is charged to a credit card that was canceled the same week he vanished, and the payments keep clearing every single time.
       - State records confirm every toll gantry on that stretch photographs the driver without exception, but his file only ever shows the plate, never a face.
       - Investigators find the actual transponder still mounted in the abandoned car's windshield, meaning whatever crossed those tolls under his account never carried it at all.
+  - premise: A missing woman's life insurance payout gets flagged for investigation once the insurer discovers her coverage was doubled and the beneficiary changed just three weeks before she vanished.
+    substories:
+      - The signature on the change of beneficiary form is confirmed to be hers by a forensic examiner, but the agent required to witness it in person has travel records placing him out of the country the entire week it's dated.
+      - The new beneficiary lists a home address that's been condemned and vacant for two years, and no other address has ever been on file for that name anywhere.
+      - Investigators trace the beneficiary's own tax filings and find the same name already attached to a different life insurance payout, collected eleven years earlier for an unrelated death two states away.
+  - premise: A woman's 911 call from her own home gets logged by dispatch at 2:47 in the morning, but her neighbor's doorbell camera timestamps her driving away eleven minutes before that call was ever placed.
+    substories:
+      - The dispatch center's own CAD log and her cell carrier's call records both timestamp the same call, but the two independent records disagree by exactly the eleven minutes that would put her already gone.
+      - The first officer's dashcam shows the driveway already empty when he pulls up, four minutes before dispatch's own log says the call was still open and connected.
+      - The call is logged as routed through the house's landline, but the phone company confirms that line had been disconnected for nonpayment eleven months earlier and was never reactivated.
