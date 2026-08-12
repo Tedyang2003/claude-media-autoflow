@@ -170,3 +170,13 @@ topics:
       - The toll account is charged to a credit card that was canceled the same week he vanished, and the payments keep clearing every single time.
       - State records confirm every toll gantry on that stretch photographs the driver without exception, but his file only ever shows the plate, never a face.
       - Investigators find the actual transponder still mounted in the abandoned car's windshield, meaning whatever crossed those tolls under his account never carried it at all.
+  - premise: A missing man's house is sold through a power of attorney notarized the same week he's reported missing, and a forensic document examiner confirms the signature is such a perfect copy of his real one that it has to be traced, since no genuine signature is ever that consistent.
+    substories:
+      - The notary's own logbook insists he walked in and signed in person with valid ID, but the office building's separate visitor sign-in sheet shows no one entering within an hour on either side of that time.
+      - The traced signature is eventually matched to a single old document already on file, one that had been sealed inside a safe deposit box only he and his lawyer ever had a key to.
+      - A second, nearly identical power of attorney turns up filed in another state that same week, notarized by someone who has never met him or the first notary.
+  - premise: A missing woman's life insurance beneficiary gets changed six days before her family ever reports her missing, naming someone none of them have ever heard of, and the change passes every security check the insurer has, logged in under her own verified account.
+    substories:
+      - The new beneficiary's mailing address turns out to be a P.O. box already listed on two unrelated life insurance claims filed that same year.
+      - Investigators finally track the beneficiary down, and the name and social security number are both real, but they belong to a woman who died eleven years earlier.
+      - The insurer's login record for the change traces to her own laptop, at her own home address, at a time her family swears she was already three states away.
