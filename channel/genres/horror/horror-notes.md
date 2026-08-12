@@ -1008,3 +1008,97 @@ impossible-element premises to 9 grounded-procedural, still favoring
 impossible-element; a future run with a thin backlog should lean
 grounded-procedural next time to balance it further. No core rule was
 overturned.
+
+## 2026-08-12 research log
+
+The 08-06 section flagged two concrete things rather than a general area:
+(1) a future thin-backlog run should lean grounded-procedural to balance
+the register mix, and (2) an open thread on a document/signature angle for
+duplication, closed as a dead end for the *impossible-element* register but
+flagged as still available if rebuilt from the grounded-procedural
+record-sequenced-impossibly trope instead. This run's backlog check found
+all 75 premise/substory combos already had complete pending files (script,
+youtube_title, youtube_tags all present, verified programmatically), so
+step 4 was mandatory again, the third time this pool has fully cleared.
+Research targeted exactly that flagged document/signature angle, plus a
+second grounded-procedural angle (life insurance) to build two new
+premises, both grounded-procedural per the balance directive.
+
+- **Forensic questioned document examination (QDE) gives the
+  document/signature angle flagged 08-06 a genuine sixth checkable-mismatch
+  trope, distinct from the five already logged (Suspicious Lack of Theft,
+  Wrong-Direction Entry, closed-record/impossible sequencing,
+  Conflicting Witness Testimony, post-disappearance financial activity).**
+  General forensic document examiner write-ups
+  ([Robson Forensic: forged signature
+  expert](https://www.robsonforensic.com/articles/forged-signature-expert),
+  [Norwitch Document Laboratory: signatures &
+  forgery](https://www.questioneddocuments.com/questioned-document-overviews/signatures-forgery/))
+  confirm two specific, checkable, non-visual tells examiners look for: a
+  traced signature shows tremor, unnaturally uniform line width, and slow
+  unnatural pen movement, because copying an existing signature stroke by
+  stroke actually produces *less* natural variation than the genuine
+  writer's own hand, not more. This is a strong sixth trope precisely
+  because it inverts intuition (a "perfect" copy is the tell, not a sloppy
+  one) and it's audio-safe: a narrator or investigator can state a
+  technical finding ("the pen never sped up once, the way a real signature
+  always does somewhere") rather than describing anything visual. Naming
+  this **"Traced Signature Tell."**
+- **Notary procedure write-ups confirm the notary is the specific,
+  named weak point in the system a forged document has to get past**,
+  not a vague "somehow it got approved" ([Domidocs: notary
+  fraud](https://domidocs.com/property-fraud/notary-fraud/), [NCREC Blog:
+  notary fraud alert](https://ncrecblog.com/notary-fraud-deed-fraud-alert/)).
+  A notarization requires the signer to physically appear with ID at a
+  specific place and time, which is exactly the kind of discrete,
+  timestamped transaction the existing checkable-mismatch tropes rely on:
+  a notary log entry that can be checked against other records (a
+  building's own visitor sign-in, a phone location, a hospital admission)
+  for whether the person could actually have been there. Used to build a
+  new premise this run: a missing man's house gets sold through a power of
+  attorney notarized while he was reported missing, the traced-signature
+  tell confirmed by an examiner, but the notary's own log insists he
+  appeared in person with valid ID.
+- **Life insurance fraud red-flag guidance gives a second, structurally
+  different grounded-procedural angle: a suspicious beneficiary change is
+  a motive-timing red flag, not a physical/record mismatch, which makes it
+  a genuinely different tool from the six checkable-mismatch tropes rather
+  than a seventh version of the same idea.** General insurance investigator
+  write-ups ([Claims Bureau: life insurance fraud red
+  flags](https://claimsbureau.com/life-insurance-fraud-red-flags-top-warning-signs-and-how-investigators-uncover-the-truth/),
+  [J.P. Gonzalez-Sirgo: life insurance claims where the insured has
+  disappeared](https://www.jpgonzalez-sirgo.com/blog/life-insurance-claims-where-the-insured-person-has-disappeared-and-cannot-be-found.cfm))
+  name two specific, checkable real-world red flags: a beneficiary change
+  filed in a suspiciously tight window relative to the disappearance, and
+  a named beneficiary with no "insurable interest" (no real relationship to
+  the insured) in the policy. Naming this **"Insurable Interest Red
+  Flag"**: a beneficiary, heir, or transfer recipient named shortly before
+  or after a disappearance who turns out to have no verifiable relationship
+  to the missing person at all. This is a motive-establishing fact rather
+  than a physical mismatch, giving grounded-procedural a checkable detail
+  that points at *why* rather than *how*, which the existing tropes don't
+  cover directly. Used to build a second new premise this run: a missing
+  woman's life insurance beneficiary gets changed six days before anyone
+  reports her missing, naming someone her family has never heard of.
+- **Bank safe deposit box procedure confirms every access requires a
+  signature check at the counter, cross-referenced against a log**
+  ([BankersHub: safe deposit box
+  management](https://www.bankershub.com/blogs/blog/bank-safe-deposit-box-management-how-to-protect-from-suspicious-activity/)),
+  which is the same kind of discrete, checkable, signature-plus-timestamp
+  transaction as a notarization. Logging this as a viable future variant of
+  the Traced Signature Tell (a safe deposit box accessed and signed for
+  after a disappearance) rather than building a third premise from it this
+  run, since two new premises already covered what step 5 needed.
+
+How this changed this run's approach: two new grounded-procedural premises
+were added this run, both surfacing checkable, non-visual, audio-safe
+forensic/investigative facts (a traced-signature examiner finding, an
+insurable-interest red flag) rather than vague unease, consistent with the
+audio-only constraint rule. This directly follows the 08-06 balance
+directive: both new premises are grounded-procedural, bringing the
+register mix from 14 impossible-element to 11 grounded-procedural going
+into this run, to 14 impossible-element to 13 grounded-procedural after
+it, closer to even without overcorrecting past it in one run. No core rule
+was overturned. All 6 scripts written this run come from these two new
+premises (3 substories each); none of the 75 previously-scripted combos
+were touched since they already had complete pending files.

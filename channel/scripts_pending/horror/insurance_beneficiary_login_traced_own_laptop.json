@@ -1,0 +1,14 @@
+{
+  "genre": "horror",
+  "premise": "A missing woman's life insurance beneficiary gets changed six days before her family ever reports her missing, naming someone none of them have ever heard of, and the change passes every security check the insurer has, logged in under her own verified account.",
+  "substory": "The insurer's login record for the change traces to her own laptop, at her own home address, at a time her family swears she was already three states away.",
+  "youtube_title": "The Login That Changed Her Policy Traced Back To Her Own House",
+  "youtube_tags": [
+    "life insurance fraud",
+    "missing person",
+    "digital forensics",
+    "cold case",
+    "unsolved mystery"
+  ],
+  "script": "The login that changed her life insurance beneficiary traced back to her own laptop, inside her own house, at a time her family swears she was already three states away.\n\nShe'd left for a work trip nine days before anyone reported her missing, and her family had the texts, the hotel confirmation, even a photo she'd sent from the airport to prove exactly where she was that week. Six days into the trip, according to those same records, the insurer logged a beneficiary change on her account.\n\nThe insurer's own security team pulled the login details as part of their standard review. The IP address, the device signature, and the browser fingerprint all matched her personal laptop exactly, the same one recovered later from her house, untouched, still sitting on her kitchen counter where her mother said it always sat.\n\nHer family handed investigators the airport photo again, timestamped the same afternoon the login occurred, geotagged eleven hundred miles from her home address.\n\nIT specialists checked the laptop for remote access software, anything that could explain someone else operating it from a distance. They found nothing installed, no signs of tampering, nothing running that shouldn't have been.\n\nThe insurer's system logged one device, in one house, doing one thing, at the exact hour three states of evidence say she couldn't have been anywhere near it."
+}
