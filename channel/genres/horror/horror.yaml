@@ -170,3 +170,13 @@ topics:
       - The toll account is charged to a credit card that was canceled the same week he vanished, and the payments keep clearing every single time.
       - State records confirm every toll gantry on that stretch photographs the driver without exception, but his file only ever shows the plate, never a face.
       - Investigators find the actual transponder still mounted in the abandoned car's windshield, meaning whatever crossed those tolls under his account never carried it at all.
+  - premise: A missing woman's apartment keeps drawing electricity that matches her exact daily routine, months after the landlord confirms the unit was switched to an unoccupied vacancy rate and the power company flags the account for an inspection.
+    substories:
+      - The utility inspector arrives expecting a billing error and instead finds the smart meter logging appliance cycles synced to her old routine, the coffee maker at six, the television off by eleven, going back every day since she vanished.
+      - Investigators subpoena the account's usage log and match every cycle to her known habits except one, a load pulling power at the same hour every night that doesn't match any appliance her family says she ever owned.
+      - The power company finally cuts the account for nonpayment, and the very next morning a new account is opened at the same address under her full legal name, using a form of photo identification her family confirms was in her purse the night she disappeared.
+  - premise: A missing man's chronic prescription keeps getting refilled and picked up in person every month long after his family reports him missing, and the pharmacy's own state-mandated ID log for each pickup doesn't hold up.
+    substories:
+      - The pharmacist confirms the prescription monitoring database logged a valid photo ID for every pickup, but the ID number on file traces to a driver's license that had already expired two years before he went missing.
+      - His sister requests the pharmacy's sign-in log herself, still required for that specific medication, and the handwriting matches his exactly, down to a shaky loop in the signature only their mother ever mentioned noticing.
+      - The refills stop the same week investigators finally get the pharmacy's security footage, and the one surviving month of tape shows a man in his coat at the counter, timestamped for a day the store was closed for inventory with no employee clocked in to run the register.

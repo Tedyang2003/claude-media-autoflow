@@ -1008,3 +1008,99 @@ impossible-element premises to 9 grounded-procedural, still favoring
 impossible-element; a future run with a thin backlog should lean
 grounded-procedural next time to balance it further. No core rule was
 overturned.
+
+## 2026-08-13 research log
+
+No specific gap was flagged in the 08-06 section beyond the hiker-box fix
+already applied there. This run's backlog check found all 75
+premise/substory combos in `horror.yaml` already had complete pending
+files (script, youtube_title, and youtube_tags all present and
+non-empty), so step 4 was mandatory again, same as the last three runs.
+The actual register count (recounted directly from `horror.yaml` rather
+than trusted from the prior note, which appears to have undercounted) was
+14 impossible-element premises to 11 grounded-procedural, still favoring
+impossible-element as the 08-06 note flagged. Rather than research a sixth
+impossible-element mechanism, this run went looking for grounded-procedural
+checkable-mismatch domains not yet used anywhere in the pool, to add two
+new grounded-procedural premises and correct the balance, consistent with
+the 08-06 note's own recommendation.
+
+- **Smart meter electricity usage data is a real, currently-used
+  investigative technique distinct from every checkable-mismatch domain
+  already in this pool** (cell tower, bank/ATM, postal, hotel checkout,
+  DNA, toll transponder, social media login).
+  General reporting on smart meter data in investigations
+  ([Utility Dive: smart meter readings as a warrantless
+  search](https://www.utilitydive.com/news/smart-meter-readings-are-a-valid-warrantless-search-court-rules/530507/),
+  [TechCrunch: warrants and smart electrical meter
+  data](https://techcrunch.com/2018/08/22/court-rules-warrants-are-needed-for-cops-to-access-smart-electrical-meter-data/))
+  confirms utilities log usage in short, granular intervals precise enough
+  to infer whether a residence is occupied, which specific appliances are
+  running, and roughly when, and that this data has already been used in
+  real investigations to fix a timeline (general coverage surveyed this
+  pass described a homicide investigation using a spike in smart water
+  meter usage to time an event; no specific case name or identifying
+  detail is used in these notes or in any script). This gives a genuinely
+  new checkable-mismatch trope, **"Occupied-Vacancy Mismatch"**: a
+  utility account logging a lived-in usage pattern (appliances cycling on
+  a routine schedule) at an address that's independently confirmed
+  empty, which is a different shape than the existing tropes because the
+  mismatch is between two data sources (the meter and the physical
+  vacancy confirmation) rather than one record being internally
+  inconsistent. Worth a caution alongside the finding: access to this
+  data by investigators has real warrant/subpoena requirements that vary
+  by jurisdiction, so a script shouldn't casually assert police just
+  "pulled the data" without at least implying it went through the
+  utility company or a legal request, to stay consistent with the
+  "grounded means checkable/real" premise of this register the way the
+  reverse-PIN myth caution (logged 08-05) already established for this
+  register generally.
+- **Prescription drug monitoring programs (PDMPs) give a second genuinely
+  new checkable-mismatch domain: pharmacy pickup identification records**
+  ([CDC: Prescription Drug Monitoring
+  Programs](https://www.cdc.gov/overdose-prevention/hcp/clinical-guidance/prescription-drug-monitoring-programs.html),
+  general state PDMP ID-verification guidance surveyed this pass). Real
+  PDMP practice requires a dispensing pharmacist to log identifying
+  information, typically a name and the type and issuer of a photo ID,
+  for whoever physically appears to pick up a controlled substance
+  prescription. That gives a concrete, checkable fact distinct from the
+  utility trope above: a specific record tied to a specific real-world
+  moment of someone physically present at a counter, which can be
+  contradicted by a mismatched or expired ID number on file, rather than
+  a pattern mismatch over time. This is a stronger fit for the
+  "escalating specificity, not escalating incident count" fix already
+  established for the hiker-box substory (08-03 log) than a vaguer
+  "someone's been picking up his mail" premise would be, since each
+  pickup can be checked against a different, more specific and more
+  clearly deliberate detail (an ID number, then a handwriting detail only
+  family would know, then camera footage timestamped to a day no
+  employee was on the clock).
+- **General 2026 true-crime short-form retention data confirms, rather
+  than changes, this channel's existing length guidance**
+  ([Virvid: best Shorts length retention
+  breakdown](https://virvid.ai/blog/best-shorts-length-retention-2026)).
+  True-crime-flavored narrated Shorts specifically were reported to
+  perform better in a 75-150 second range than the ultra-short 15-30
+  second range that wins for other content types, which lines up with
+  `style_base.txt`'s existing 150-300 word (roughly 60-120 second) target
+  and its explicit instruction not to cut length to chase a generic
+  short-form benchmark. Logging this as confirmation only, consistent
+  with how prior runs (07-28, 08-04) have treated general pacing/length
+  research that reconfirms rather than changes an existing rule.
+
+How this changed this run's approach: two new grounded-procedural
+premises were added this run using the two new domains above (utility
+smart-meter data and PDMP pharmacy pickup records), rather than one of
+each register, specifically to correct the balance the 08-06 note flagged
+as too impossible-element-heavy; this brings the pool to 14
+impossible-element premises against 13 grounded-procedural, close to even
+rather than a 3-premise gap. Both premises' scripts use the
+escalating-specificity technique (an invalid ID number, then a private
+family-only detail, then a camera timestamp during a day confirmed no
+staff worked) rather than a vaguer repeated-incident structure, consistent
+with the hiker-box lesson from 08-03. The smart-meter premise's scripts
+also include the warrant/subpoena caution above so the account of how
+investigators got the data stays plausible rather than asserted. All 6
+scripts written this run come from these two new premises; none of the 75
+previously-scripted combos needed touching since they were already
+complete. No core rule was overturned.
