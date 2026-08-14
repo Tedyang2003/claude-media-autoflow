@@ -1008,3 +1008,84 @@ impossible-element premises to 9 grounded-procedural, still favoring
 impossible-element; a future run with a thin backlog should lean
 grounded-procedural next time to balance it further. No core rule was
 overturned.
+
+## 2026-08-14 research log
+
+No specific gap was flagged in the 08-06 section. This run's backlog check
+found all 75 premise/substory combos across 25 premises already had
+complete pending files (verified programmatically against
+`script`/`youtube_title`/`youtube_tags` all present and non-empty), the
+third time the pool has cleared completely rather than just run thin, so
+step 4 was mandatory again this run. The register balance going in was 14
+impossible-element premises to 11 grounded-procedural (grown from the 12/9
+split logged 08-06 by runs between then and now), still favoring
+impossible-element as the 08-06 log flagged, so this run's research and new
+premises deliberately targeted the grounded-procedural register only
+rather than a fifth impossible-element mechanism.
+
+- **EXIF/file metadata gives grounded-procedural a sixth checkable-mismatch
+  domain, distinct from the login/IP trace already used for the social
+  media premise.** General digital-forensics write-ups on photo metadata
+  ([EXIFData.org: EXIF forensics](https://exifdata.org/blog/exif-forensics-solving-crimes-through-photo-metadata),
+  [GeoTag.world: EXIF data as court evidence](https://geotag.world/blog/exif-data-forensic-analysis))
+  confirm two specific, real, checkable facts: a photo file carries two
+  distinct timestamps (`DateTimeOriginal`, when the shutter fired, versus
+  `FileModifyDate`, when the file was last saved) that normally match and a
+  mismatch between them is treated as a real forensic red flag, and
+  embedded GPS coordinates can place a device at a specific location and
+  time independent of whatever the photo shows. This is a different kind of
+  checkable fact than the existing login-IP trope (used for the missing
+  grad student's social media premise): that one questions where an account
+  was accessed from, this one questions a single file's own internal,
+  supposedly-consistent data against itself or against known events. Used
+  to build a new premise this run: a missing hiker's photo surfaces in an
+  online marketplace listing, with metadata that places its creation after
+  his own phone was already logged into an evidence locker.
+- **Cadaver dog alerts with no remains recovered are a real, named,
+  genuinely ambiguous investigative fact, not a plot contrivance,** which
+  gives grounded-procedural a checkable anchor from physical search
+  practice rather than a record or data domain (all five existing tropes,
+  Suspicious Lack of Theft, Wrong-Direction Entry, closed-record
+  sequencing, Conflicting Witness Testimony, and post-disappearance
+  financial activity, are record or testimony based). General K9
+  forensics write-ups ([EBSCO Research Starters: cadaver
+  dogs](https://www.ebsco.com/research-starters/science/cadaver-dogs),
+  [PRSAR: cadaver dogs](https://www.prsar.org/cadaver-dogs.html)) confirm a
+  dog can alert on residual human decomposition scent (from something that
+  bled or decayed there previously, or was moved after being there) with no
+  remains ever recovered at that spot, and that a "clear" doesn't rule out
+  remains having been present and later removed. That gap between
+  detection and recovery is a genuinely real, still-debated limitation of
+  the technique, which makes "the dog alerted, twice, years apart, and
+  nothing was ever found" a legitimately unresolved procedural fact rather
+  than an invented mystery, a strong fit for this register's "unresolved
+  mechanism, clear meaning" rule (the alert implies something was there and
+  is no longer, without ever confirming what or how). Used to build a
+  second new premise this run: cadaver dogs alerting on the same patch of
+  ground in a state park across two separate missing person cases two years
+  apart, with neither search recovering remains.
+- **General 2026 true-crime Shorts structure and retention write-ups
+  surveyed this pass reinforce existing rules rather than adding new
+  ones**: a cold open on the case's most dramatic fact before any
+  background, a measured/serious narrator tone rather than sensationalized
+  delivery, and first-30-seconds retention being the dominant driver of a
+  script's performance ([OutlierKit: YouTube script writing
+  2026](https://outlierkit.com/resources/youtube-script-writing/),
+  [ghostshorts.com: storytelling videos that keep viewers
+  hooked](https://ghostshorts.com/blog/how-to-make-storytelling-videos-that-keep-viewers-hooked-2026)).
+  This matches this file's existing HOOK-opens-on-the-dramatic-fact and
+  narrated-tension-not-report-voice rules already logged; nothing new
+  added from this angle, logged mainly to confirm the existing approach is
+  still current.
+
+How this changed this run's approach: both new premises added this run are
+grounded-procedural, not one of each register, a deliberate choice to
+narrow the 14-to-11 imbalance flagged in the 08-06 log rather than grow it
+further (the pool is now 14 impossible-element to 13 grounded-procedural).
+All 6 new substories across both premises were scripted this run, under
+the 10-script cap since that was the entire newly created backlog; none of
+the 75 previously-scripted combos were touched, since rewriting complete
+files was out of this run's scope. No core rule was overturned. Future
+runs: the register balance is now close to even, so the next run finding a
+thin or empty backlog should pick whichever register the research actually
+supports rather than defaulting to grounded-procedural out of habit.
