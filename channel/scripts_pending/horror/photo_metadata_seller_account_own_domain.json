@@ -1,0 +1,14 @@
+{
+  "genre": "horror",
+  "premise": "A missing hiker's photo turns up in an online marketplace listing for used hiking gear months after he disappeared, and the file's embedded metadata places its creation after his own phone was already logged into an evidence locker.",
+  "substory": "The seller's account was created the same morning the photo was uploaded, registered under an email domain that traces back to his own name, purchased two years before he ever went missing.",
+  "youtube_title": "Someone Logged Into His Email Months After He Went Missing",
+  "youtube_tags": [
+    "missing person",
+    "cold case",
+    "true crime",
+    "digital evidence",
+    "unsolved case"
+  ],
+  "script": "The account that sold his gear logged in with his own email, months after he vanished.\n\nHis mother kept checking resale sites out of habit long after the search parties stopped, and that's how she found the listing, his camp gear, photographed on a card table she didn't recognize. She flagged it to the detective mostly out of exhaustion, expecting one more dead end.\n\nInstead the detective pulled the account's registration email, and it wasn't a throwaway. It traced to a private domain purchased two years before her son ever went missing, registered under his own legal name, something he'd apparently bought for a personal blog he never finished building. The registrar's own records showed no shared login, no recovery contact besides him, nobody else with access, ever.\n\nThe seller profile using that email had been created the same morning the listing went up, and closed within days of the photo getting reported. The detective chased the obvious answer first, an old password guessed or cracked somewhere down the line. The registrar's login logs showed no failed attempts before that single successful one. No breach flagged, no reset request, nothing but one clean login on the first try.\n\nWhoever posted that listing signed in correctly, on the first attempt, using credentials that by every record on file should have belonged only to a man who by then had been missing for months."
+}

@@ -170,3 +170,13 @@ topics:
       - The toll account is charged to a credit card that was canceled the same week he vanished, and the payments keep clearing every single time.
       - State records confirm every toll gantry on that stretch photographs the driver without exception, but his file only ever shows the plate, never a face.
       - Investigators find the actual transponder still mounted in the abandoned car's windshield, meaning whatever crossed those tolls under his account never carried it at all.
+  - premise: A missing hiker's photo turns up in an online marketplace listing for used hiking gear months after he disappeared, and the file's embedded metadata places its creation after his own phone was already logged into an evidence locker.
+    substories:
+      - The GPS coordinates baked into the photo place it on a trailhead three states away from where he was last seen, at a lodge with no record of him ever checking in.
+      - The image carries two different embedded timestamps four days apart, and the earlier one lines up exactly with the week cell tower records show his phone going permanently dark.
+      - The seller's account was created the same morning the photo was uploaded, registered under an email domain that traces back to his own name, purchased two years before he ever went missing.
+  - premise: Search and rescue cadaver dogs alert on the same patch of ground in a state park on two separate missing person cases two years apart, but neither search ever turns up remains.
+    substories:
+      - A ground penetrating radar sweep of the alert site finds a disturbed soil pattern consistent with digging, and root growth dates the disturbance to sometime between the two searches.
+      - A hiker later finds a personal item confirmed to belong to the first missing person buried at a completely different site, miles from where the dog alerted both times.
+      - A park ranger's decades old patrol log surfaces, flagging those exact coordinates for an unrelated disappearance that was never officially investigated.

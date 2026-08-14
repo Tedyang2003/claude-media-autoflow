@@ -1,0 +1,14 @@
+{
+  "genre": "horror",
+  "premise": "A missing hiker's photo turns up in an online marketplace listing for used hiking gear months after he disappeared, and the file's embedded metadata places its creation after his own phone was already logged into an evidence locker.",
+  "substory": "The image carries two different embedded timestamps four days apart, and the earlier one lines up exactly with the week cell tower records show his phone going permanently dark.",
+  "youtube_title": "The Photo Of His Camp Stove Was Taken After His Phone Went Dark",
+  "youtube_tags": [
+    "missing person",
+    "digital forensics",
+    "cold case",
+    "true crime",
+    "photo metadata"
+  ],
+  "script": "A photo posted after he disappeared had two timestamps four days apart.\n\nHe'd gone missing after a solo overnight trip, his phone's last cell ping landing near a ridge access road. Weeks later, a stranger listed a used camp stove online, photographed sitting on a picnic table, and someone recognized the dented lid from his own gear list.\n\nThe detective pulled the photo's file details, not expecting much. Every digital photo carries two dates buried in it, the moment the shutter actually fired, and the moment the file was last saved. Normally those two numbers sit seconds apart. On this file they sat four days apart. The earlier one, the shutter date, fell inside the exact week cell tower records showed his phone going dark for good.\n\nThat made the photo older than it had any right to be. By its own timestamp, he was already gone before that stove was ever photographed. The detective ran the obvious explanation first, a camera clock reset wrong, a common enough glitch. But every other file from that device that same week carried clean, consistent dates. Only this one photo carried the split. When they finally reached the seller, the story was a flea market purchase, no idea who'd owned the stove before, no memory of who'd sold it to them.\n\nThe stove sits in an evidence locker now, and the four days between when that photo was actually taken and when the file itself was saved have never once been accounted for."
+}
