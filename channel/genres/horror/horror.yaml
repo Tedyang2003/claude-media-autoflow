@@ -170,3 +170,13 @@ topics:
       - The toll account is charged to a credit card that was canceled the same week he vanished, and the payments keep clearing every single time.
       - State records confirm every toll gantry on that stretch photographs the driver without exception, but his file only ever shows the plate, never a face.
       - Investigators find the actual transponder still mounted in the abandoned car's windshield, meaning whatever crossed those tolls under his account never carried it at all.
+  - premise: A missing hiker's last photo finally syncs to her family's shared cloud album, and the location data buried in the file places her inside a stretch of trail search teams had already cleared days earlier.
+    substories:
+      - The file's timestamp shows it synced six hours after her phone's last cell ping, from a battery investigators calculated had already died by then.
+      - The coordinates land exactly inside a ravine volunteers walked and marked cleared on a paper map the week before the photo appeared.
+      - A second photo syncs from the same account weeks later, same coordinates, timestamped for a moment when her phone was already logged into evidence at the sheriff's office.
+  - premise: A missing man's wife finds a life insurance policy on him with her named as the sole beneficiary, dated three weeks before he vanished, that neither of them remembers applying for.
+    substories:
+      - The agent listed as having sold the policy in person has no insurance license on file with the state for that year or any year before it.
+      - The medical exam attached to the file is signed by a doctor whose practice had already closed two years before the exam's own date.
+      - The premium keeps clearing every month after he disappears, drafted from a bank account under his name that the bank has no record of ever opening.
