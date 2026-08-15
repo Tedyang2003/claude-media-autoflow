@@ -1008,3 +1008,89 @@ impossible-element premises to 9 grounded-procedural, still favoring
 impossible-element; a future run with a thin backlog should lean
 grounded-procedural next time to balance it further. No core rule was
 overturned.
+
+## 2026-08-15 research log
+
+The 08-06 section didn't flag a specific research gap beyond a standing
+instruction: lean grounded-procedural next time to balance the register.
+This run's backlog check found all 75 existing premise/substory combos
+already had complete pending files (verified programmatically), and a
+premise-by-premise count put the pool at 14 impossible-element premises to
+11 grounded-procedural, confirming the imbalance the 08-06 note flagged and
+hadn't yet been corrected. Research this pass targeted two new
+grounded-procedural checkable-mismatch domains beyond the five already
+logged (cell tower, closed bank/postal/lodging records, witness testimony,
+post-disappearance financial activity, toll/license plate), plus a check on
+whether true-crime short-form structure guidance had moved since the 08-02
+pass.
+
+- **Photo EXIF metadata gives grounded-procedural a sixth checkable-mismatch
+  domain, distinct from the existing five: embedded file data rather than
+  an account or transaction log.** General digital-forensics write-ups on
+  EXIF geolocation ([EXIFData.org: EXIF forensics](https://exifdata.org/blog/exif-forensics-solving-crimes-through-photo-metadata),
+  [Forensic OSINT: image metadata analysis](https://www.forensicosint.com/free-tools/image-metadata-analyzer))
+  confirm photos carry embedded GPS coordinates and timestamps that
+  investigators already use in real cases to place a device at a specific
+  location and time, including reopening cleared search areas. The caution
+  worth logging alongside it: EXIF data is described across sources as
+  crossreferenced with other evidence, not trusted alone, since metadata
+  can in principle be edited, which gives a grounded script a built in,
+  factually honest way to address "could this be faked" (a forensic tech
+  confirms the file's metadata itself shows no signs of editing software)
+  without it undercutting the mismatch. Used to build a new premise this
+  run: a missing hiker's last photo syncs to her family's cloud album after
+  she vanishes, with embedded location and timestamp data that contradicts
+  what investigators already know about her phone or the search area.
+- **Life insurance policy timing is a well documented real investigative
+  red flag, but the stronger technique for this pool isn't the timing
+  itself, it's a new sub-trope: a document that's real and processed
+  normally, but whose stated point of origin (an agent's license, a
+  doctor's office) turns out to be impossible for the document's own
+  date.** General insurance-fraud investigation write-ups
+  ([Claims Bureau: life insurance fraud red flags](https://claimsbureau.com/life-insurance-fraud-red-flags-top-warning-signs-and-how-investigators-uncover-the-truth/),
+  [Insure.com: secret life insurance policies](https://www.insure.com/life-insurance-faq/secret-life-insurance-policy-on-you.html))
+  confirm policy timing shortly before a disappearance or death is a real,
+  named red flag investigators specifically look for. But timing alone
+  overlaps with the existing "record data sequenced impossibly" trope from
+  07-30, so the sharper find is naming the new shape directly: **"Impossible
+  Point of Origin"**, a form, exam, or filing that is itself procedurally
+  legitimate (correctly processed, on file, payments clearing) but whose
+  named originator (an unlicensed agent, a already-closed medical practice,
+  an office that stopped existing before the document's own date) could not
+  have actually produced it. This is a different mismatch shape than the
+  existing five, which are all about a record's *activity* being
+  wrong-directioned or impossibly sequenced; this one is about the record's
+  *origin* being impossible, which gives the grounded register a new kind
+  of unresolved question ("who actually did this") rather than only "when
+  did this happen." Used to build a second new premise this run: a missing
+  man's wife finds a life insurance policy naming her sole beneficiary,
+  dated three weeks before he vanished, whose listed agent, medical
+  examiner, and originating bank account each turn out to be impossible in
+  a different way.
+- **True-crime short-form structure guidance surveyed this pass reinforces
+  the existing loop/hook rules with one sharper addition: end on a genuine
+  unresolved question, not a manufactured one** ([Virvid: looping structure
+  in shorts retention](https://virvid.ai/blog/looping-structure-shorts-retention-2026)).
+  Sources describe true-crime audiences specifically as sophisticated
+  enough to disengage from a fake or overstated mystery, which matches this
+  pool's existing "unresolved mechanism, not unresolved stakes" rule
+  (ambiguity has to be anchored to something concrete) but sharpens it for
+  the grounded register specifically: the unresolved question at the end of
+  a grounded script needs to be one a real investigator would actually
+  still be asking, not dread dressed up as a question. Both new premises'
+  LOOP beats this run were written to state a specific, real remaining
+  question (who sold the policy, what completed the sync) rather than a
+  vaguer "it was never explained."
+
+How this changed this run's approach: two new grounded-procedural premises
+were added this run (photo EXIF mismatch, Impossible Point of Origin via
+the insurance policy), moving the register balance from 14 impossible-element
+to 11 grounded-procedural toward 14 to 13, continuing the rebalancing the
+08-06 note called for rather than fully closing the gap in one run. All 6
+scripts written this run (3 substories per new premise) come from these two
+premises, since the backlog was fully empty going into this run, the same
+"pool is empty" state flagged as increasingly normal in prior logs. No core
+rule was overturned; Impossible Point of Origin is a genuinely new
+checkable-mismatch shape (about a record's origin, not its activity or
+sequencing) rather than a restatement of the existing record-sequencing
+trope.
