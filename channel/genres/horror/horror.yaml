@@ -170,3 +170,13 @@ topics:
       - The toll account is charged to a credit card that was canceled the same week he vanished, and the payments keep clearing every single time.
       - State records confirm every toll gantry on that stretch photographs the driver without exception, but his file only ever shows the plate, never a face.
       - Investigators find the actual transponder still mounted in the abandoned car's windshield, meaning whatever crossed those tolls under his account never carried it at all.
+  - premise: A missing woman's mail keeps arriving at a new address for months after she disappears, but the post office has no record of who filed the request to forward it.
+    substories:
+      - The forwarding address turns out to be a P.O. box registered to a name no one in her family recognizes, opened the same day she was last seen.
+      - The postal service confirms the request was filed online from an account that traces back to a device already flagged in an unrelated missing persons case in another state.
+      - The forwarding order quietly expires after six months and resets to her old apartment, but the new tenants say her mail keeps arriving there anyway, addressed in handwriting that matches hers exactly.
+  - premise: A missing teenager's diary is missing its last page, but a forensic document examiner recovers the impression it left on the page underneath.
+    substories:
+      - The recovered writing is dated three days after her last confirmed sighting, in handwriting examiners confirm is unmistakably hers.
+      - The recovered writing describes a conversation with a name that appears nowhere else in her life, and investigators have never been able to connect it to anyone.
+      - A second impression turns up beneath the first, an entirely different message that matches, word for word, a page recovered the same way from an unsolved case filed thirty years earlier.
