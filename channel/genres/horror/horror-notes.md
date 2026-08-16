@@ -1008,3 +1008,97 @@ impossible-element premises to 9 grounded-procedural, still favoring
 impossible-element; a future run with a thin backlog should lean
 grounded-procedural next time to balance it further. No core rule was
 overturned.
+
+## 2026-08-16 research log
+
+This run's backlog check found all 75 premise/substory combos in
+`horror.yaml` (25 premises, all scripted since the last several runs each
+added exactly enough new material to clear whatever backlog existed) with
+complete pending files, verified programmatically against
+`script`/`youtube_title`/`youtube_tags` all present, non-empty, and
+exactly matching a `horror.yaml` entry. Register balance going into this
+run was 14 impossible-element premises to 11 grounded-procedural, more
+skewed toward impossible-element than the 12:9 the 08-06 run left off at,
+and that same 08-06 section explicitly flagged leaning grounded-procedural
+next time to balance it further. It also left one specific open thread: a
+search for doppelganger/signature folklore came back inconclusive, with a
+note that "a document/signature angle remains available as a future
+premise... built from the record-data-sequenced-impossibly grounded
+procedural trope instead." This run followed that flag directly rather
+than researching a topic already covered, and added a second new grounded
+domain alongside it so both new premises this run are grounded-procedural.
+
+- **Electrostatic Detection Apparatus (ESDA) gives grounded-procedural a
+  genuinely new checkable-mismatch domain: recovering the content of a
+  missing or destroyed page from the indentations it left on the page
+  underneath, sometimes several layers down, even years later**
+  ([Microtrace: Electrostatic Detection
+  Apparatus](https://www.microtrace.com/technique/electrostatic-detection-apparatus-esda/),
+  [Esfandi Law Firm: revealing indents using
+  ESDA](https://esfandilawfirm.com/forensic-science-electrostatic-detection-apparatus-esda/)).
+  This is a real, named forensic document examination technique (invented
+  in the early 1970s, in casework since 1977), distinct from the
+  handwriting-comparison and ENF audio-dating tropes already in this pool:
+  it doesn't compare two known samples, it recovers a page nobody
+  currently has, which fits directly into this format's existing "torn
+  out journal page" convention as a literal, real-world mechanism for
+  reading it anyway. Followed up the earlier signature-forgery dead end
+  directly, giving it a working answer: not doppelganger folklore, but a
+  document examination technique. Used to build a new premise this run
+  around a missing teenager's diary, its last page torn out but still
+  readable from the impression on the sheet beneath it.
+- **Important craft guardrail surfaced while drafting the third ESDA
+  substory: a shared-notebook idea almost blended registers by implying
+  the physical paper itself predated its own manufacturing date, a flatly
+  impossible claim that does not belong in the grounded-procedural
+  register per the existing "two valid registers, don't blend them" rule.**
+  Caught and rewritten before finalizing: the anomaly is confined to
+  matching *content* (identical private wording, including a specific
+  misspelling never made public, recovered from two separate unconnected
+  cold cases decades apart) rather than an impossible physical property of
+  the paper, keeping the mismatch checkable and real-world plausible while
+  still unresolved. Worth logging as a concrete example of the blending
+  mistake the core rules warn about, caught during drafting rather than
+  after.
+- **Fraudulent mail forwarding is a second genuinely new grounded-
+  procedural domain, distinct from the postal-record trope already in use
+  (the cold case letter premise, which is about a letter's postmark, not
+  redirected mail)**: change-of-address fraud is a real, rising category
+  of mail fraud, and the U.S. Postal Inspection Service is the actual
+  agency that investigates it
+  ([Postal Inspection Service: how we do
+  it](https://www.uspis.gov/about/how-we-do-it), [Fox News: warning signs
+  your mail has been fraudulently
+  redirected](https://www.foxnews.com/tech/warning-signs-your-mail-has-been-fraudulently-redirected)).
+  USPS requires a Move Validation Letter be sent to the old address to
+  confirm a forwarding request, which gives the trope a concrete,
+  checkable failure point (a confirmation nobody remembers answering, or a
+  request filed through a channel that shouldn't have needed one). Used to
+  build a second new premise this run: a missing woman's mail keeps
+  forwarding to a new address for months, with no record of who filed the
+  request to redirect it.
+- **Both new domains reuse the existing "record data sequenced
+  impossibly relative to a known event" trope family (closed accounts,
+  cell tower logs, hotel checkout, toll billing) rather than inventing a
+  sixth named trope from scratch**, since both are fundamentally the same
+  shape of mismatch (a real system's own record contradicts the known
+  timeline or requires information nobody outside the family could have
+  had) applied to two domains, mail forwarding and document examination,
+  that hadn't been used in this pool before. Logging this as a deliberate
+  choice, not an oversight: the existing named tropes (Suspicious Lack of
+  Theft, Wrong-Direction Entry, closed-record sequencing, Conflicting
+  Witness Testimony, post-disappearance financial activity) already cover
+  the useful shapes of mismatch; what varies run to run is the domain they
+  get applied to, not the underlying mechanic.
+
+How this changed this run's approach: both new premises added this run are
+grounded-procedural (mail forwarding fraud and ESDA-recovered diary
+pages), which was a deliberate choice to correct the register balance per
+the 08-06 flag rather than adding one of each, moving the pool from 14:11
+to 14:13 impossible-element to grounded-procedural. All 6 new substories
+across both premises were scripted this run (6 scripts total, under the
+10-script cap since that's the full size of the newly created backlog);
+none of the 75 previously-scripted combos were touched, since they were
+already complete and out of this run's scope. The paper-manufacturing-date
+near miss caught while drafting is the only correction made mid-run; no
+existing core rule was overturned by either new premise.
